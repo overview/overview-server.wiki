@@ -1,6 +1,14 @@
-Week Ending May 32
-* 
-Week ending May 25:
+### Week Ending June 1
+* Page with query field and Search button
+* Display search result (page 1)
+* Make documentcloud query asynchronous
+* Make documents in search result clickable
+* Embed documentcloud viewer
+* Display next page of search result
+* Display previous page of search result
+
+
+### Week ending May 25
 * ~~finalize paperwork for Jonas~~
     * ~~Check with AP what they need~~
     * ~~Provide W9 and/or other documents~~
@@ -19,4 +27,4 @@ Week ending May 25:
 * ~~working edit/test/commit/deploy loop to server~~
     * ~~Can we stage/test on Heroku?~~
     * ~~Move from test to production~~
-* plan next week's iteration
+* ~~plan next week's iteration~~
