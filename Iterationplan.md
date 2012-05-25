@@ -12,7 +12,7 @@ Week ending May 25:
     * ~~Create a basic Play app~~
     * ~~Commit to Github~~
     * ~~Pull basic app to JS desktop~~
-    * Push to Heroku
+    * ~~Push to Heroku~~
     * Add Jonas to collaborators
 * ~~working edit/test/commit/deploy loop to server~~
     * ~~Can we stage/test on Heroku?~~
