@@ -9,8 +9,8 @@ Week ending May 25:
 * get "Hello world" app running on public server
     * ~~Get "Hello world" app running on local desktop~~
     * ~~Move app to Heroku~~
-    * Create a basic Play app
-    * Commit to Github
+    * ~~Create a basic Play app~~
+    * ~~Commit to Github~~
     * Pull basic app to JS desktop
     * Push to Heroku
     * Add Jonas to collaborators
