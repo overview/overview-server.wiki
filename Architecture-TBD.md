@@ -10,5 +10,5 @@ Things to consider. Not all of these will be features, but, if possible, we'd li
 * how do we transfer the data efficiently to client?
 
 ## Analytics
-* how should we store document vectors?
+* how should we store document vectors? (what type of DB etc.)
 * can we connect to pre-existing search indices?
