@@ -1,0 +1,14 @@
+Things to consider. Not all of these will be features, but, if possible, we'd like our designs to keep our options open
+
+## Document sets
+* what would a document access API look like?
+* how do we handle document set changes?
+* what would be needed to handle a real-time stream of docs?
+
+## UI
+* how do we aggregate/simplify millions of documents in the visualization?
+* how do we transfer the data efficiently to client?
+
+## Analytics
+* how should we store document vectors?
+* can we connect to pre-existing search indices?
