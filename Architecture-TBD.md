@@ -17,5 +17,9 @@ Things to consider. Not all of these will be features, but, if possible, we'd li
 * Access control model
 * best practices for secure web apps? What does this mean for us?
 
+## Staging and Testing
+* what kinds of tests? unit, browser automation...? 
+* what do we use for a testing DB? Periodic replication of production DB?
+
 ## Installation
 * how would someone run Overview behind their firewall? How can we make this easy?
