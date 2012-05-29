@@ -16,3 +16,6 @@ Things to consider. Not all of these will be features, but, if possible, we'd li
 ## Security
 * Access control model
 * best practices for secure web apps? What does this mean for us?
+
+## Installation
+* how would someone run Overview behind their firewall? How can we make this easy?
