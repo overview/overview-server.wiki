@@ -12,3 +12,7 @@ Things to consider. Not all of these will be features, but, if possible, we'd li
 ## Analytics
 * how should we store document vectors? (what type of DB etc.)
 * can we connect to pre-existing search indices to avoid producing our own vectors? (e.g. Solr, Windows Search)
+
+## Security
+* Access control model
+* best practices for secure web apps? What does this mean for us?
