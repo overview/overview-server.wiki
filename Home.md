@@ -2,6 +2,6 @@ Welcome to the overview-server wiki!
 
 * A [[Release Plan | ReleasePlan]]
 * An [[Iteration Plan | IterationPlan]]
-* [[Archictectural Issues|Architecture]]
+* [[Archictectural Issues|Architecture TBD]]
 
-Right now, we just have some [[things to do | ThingsToDo]].
+
