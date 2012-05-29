@@ -1,10 +1,12 @@
 ### Week Ending June 1
-* Display page of Document sets
-* Add Document set by entering a query term 
-* Delete Document Set
-* Store list of document set in database
+* ~~Display page of Document sets~~
+* ~~Add Document set by entering a query term~~ 
+* ~~Delete Document Set~~
+* ~~Store list of document set in database~~
 * View list of documents in a Document Set (p. 1)
-* Make documentcloud query asynchronous
+    * escape query
+    * Handle null result
+* ~~Make documentcloud query asynchronous~~
 * Make documents in search result clickable
 * Embed documentcloud viewer
 * Display next page of search result
