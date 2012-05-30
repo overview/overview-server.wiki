@@ -1,4 +1,4 @@
-# Classic
+**Classic Use Case**
 
 A user obtains a large set of documents, all at once, from FOIA, a leak, a download, a web scrape, on paper, etc. They prepare the documents as needed, including possibly scanning them from paper, splitting large PDFs into individual docs, etc. so that the result is one document per file. They upload these files in bulk to DocumentCloud (although there is no bulk upload tool yet!) and mark them all as belonging to a specific project. 
 
