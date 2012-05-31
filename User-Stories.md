@@ -7,7 +7,7 @@ The document set does not change rapidly or at all, because it originates as an 
 Then they bring this project into Overview. Eventually DC may add a button to do this, but for the moment
 let's say the user logs into Overview and enters either the DC URL for the project or the DC project ID. Overview imports all of these documents, or rather, the text. This is done in a separate worker process and may take a while. The user's document set list shows the processing status and updates automatically (without page refresh) when done. 
 
-Once the document set is processed, the user can explore it using visualizations which are basically the same as the ones in the prototype. Created tags are stored along with the document set. A tag can be turned into a list of document URLs that the user can export into other applications, if desired. The user can also set the document set to public so anyone can explore (but not necessarily alter) the document visualization and tag set. The main analysis process, where the user explores and generates a tag set, probably takes a few days to a few weeks.
+Once the document set is processed, the user can explore it using visualizations which are basically the same as the ones in the prototype. Created tags are stored along with the document set. A tag can be turned into a list of document URLs that the user can export into other applications, if desired. The user can also set the document set to public so anyone can explore (but not necessarily alter) the document visualization and tag set. The main analysis process, where the user explores and generates a tag set, probably takes a few hours to a few weeks.
 
 
   
