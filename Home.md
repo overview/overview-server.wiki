@@ -1,6 +1,6 @@
 Welcome to the overview-server wiki!
 
-* [[User Stories|UserStories]]
+* [[User Stories]]
 * A [[Release Plan | ReleasePlan]]
 * An [[Iteration Plan | IterationPlan]]
 * [[Archictectural Issues|Architecture TBD]]
