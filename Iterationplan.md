@@ -5,7 +5,7 @@
 * Add document set state to model and sync with worker process
 * Live updates of docset state in UI
 * refactor url for viewing documents to not include document set id
-* create new "import DC project" button, ask user for DC credentials, list DC projects
+* ??create new "import DC project" button, ask user for DC credentials, list DC projects
  
 ### Week Ending June 1
 * ~~Display page of Document sets~~
