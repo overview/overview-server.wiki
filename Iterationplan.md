@@ -1,3 +1,11 @@
+### Week Ending June 8
+* Sanitize query
+* Start off worker process to retrieve documents in document set
+* As documents come in, kick off text-processing worker process
+* Dynamically display results as they come in
+* refactor url for viewing documents to not include document set id
+* authenticate with documentcloud
+ 
 ### Week Ending June 1
 * ~~Display page of Document sets~~
 * ~~Add Document set by entering a query term~~ 
@@ -7,8 +15,8 @@
     * escape query
     * Handle null result
 * ~~Make documentcloud query asynchronous~~
-* Make documents in search result clickable
-* Embed documentcloud viewer
+* ~~Make documents in search result clickable~~
+* ~~Embed documentcloud viewer~~
 * Display next page of search result
 * Display previous page of search result
 
