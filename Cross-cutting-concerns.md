@@ -3,6 +3,10 @@
 * back end
 * UI responsiveness
 
+### reliability
+
+* worker failure detection/recovery
+
 ### [[security]]
 
 * access control
