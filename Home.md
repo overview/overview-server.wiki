@@ -5,6 +5,6 @@ Welcome to the overview-server wiki!
 * An [[Iteration Plan | IterationPlan]]
 * [[Archictectural Issues|Architecture TBD]]
 * [[Cross-cutting concerns]]
-* [[Security Plan | SecurityPlan]]
+* [[Security]]
 
 
