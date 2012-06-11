@@ -27,7 +27,7 @@
 * staging server plan
 * easy install behind firewall?
 
-### transactions
+### fine-grained UI transactions
 
 * logging
 * undo
