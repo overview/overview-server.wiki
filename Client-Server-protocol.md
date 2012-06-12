@@ -1,0 +1,20 @@
+## JSON formats
+
+We'll introduce some shortcuts here, rather than type out tons of JSON
+
+    <doclist>: { docids: [...], n: 53 }
+    <tag>: { tagid: "foo", count: 57, doclist: <doclist> }
+    <taglist>: { full: [ "...", ... ], partial: [ "...", ... ] } (not <tag>s: tagids)
+    <document>: { docid: "...", description: "...", tagids: [...] } 
+    <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], taglist: <taglist>, description: "..." }
+
+## API
+
+    GET /root
+    => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
+
+    GET /nodes?root=ROOT&minsize=MINSIZE&depth=DEPTH
+    => { nodes: [ <node>, ... ], documents: [ <document>, ... ] }
+
+    GET /find-documents?tags=...,...,...&nodes=2,3,4&start=20
+    => { documents: [ <document>, ... ], total_items: 55 }
