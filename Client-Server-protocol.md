@@ -7,6 +7,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     <taglist>: { full: [ "...", ... ], partial: [ "...", ... ] } (not <tag>s: tagids)
     <document>: { docid: "...", description: "...", tagids: [...] } 
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], taglist: <taglist>, description: "..." }
+    <selection>: { tags: [ "...", ... ], nodeids: [ ... ], docids: [ ... ] }
 
 ## API
 
@@ -18,3 +19,10 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
 
     GET /find-documents?tags=...,...,...&nodes=2,3,4&start=20
     => { documents: [ <document>, ... ], total_items: 55 }
+
+    POST /tags/create?tag=...&selection=... (POST parameters)
+    => { count: 3 }
+
+    DELETE /tags/...
+    => { }
+
