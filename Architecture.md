@@ -9,7 +9,7 @@ In rough order of priority. Maybe.
 ## Decided. For now.
 
 ### Document sets
-* what would a document access API look like? See "Doc Store" API from [[June 2012 Design Meeting|June 2012 whiteboards]]
+* what would a document access API look like? See "Doc Store" API from [[whiteboards|June 2012 Design Meeting]]
 
 ### UI
 * how do we aggregate/simplify millions of documents in the visualization? 
