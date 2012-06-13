@@ -6,6 +6,7 @@ Welcome to the overview-server wiki!
 
 ## Design documents
 * [[User Stories]]
+* [[Client server protocol]]
 * [[Archictectural Issues|Architecture TBD]]
 * [[Cross-cutting concerns]]
 * [[Security]]
