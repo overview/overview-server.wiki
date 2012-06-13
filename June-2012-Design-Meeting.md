@@ -2,6 +2,8 @@
  
 ### Cross-cutting concerns
 
+This was the original list. Now see [[Cross-cutting concerns]]
+ 
 * Performance/responsiveness
 * Security
 * Localization (both language-processing and presentation)
@@ -9,6 +11,7 @@
 * Deployment
 * Logging
 * Undo
+
 
 ### Process
 
