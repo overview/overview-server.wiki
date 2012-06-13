@@ -1,10 +1,14 @@
 Welcome to the overview-server wiki!
 
-* [[User Stories]]
-* A [[Release Plan | ReleasePlan]]
+## What are we working on?
 * An [[Iteration Plan | IterationPlan]]
+* A [[Release Plan | ReleasePlan]]
+
+## Design documents
+* [[User Stories]]
 * [[Archictectural Issues|Architecture TBD]]
 * [[Cross-cutting concerns]]
 * [[Security]]
+* [[June 2012 Design Meeting]]
 
 
