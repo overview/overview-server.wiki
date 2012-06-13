@@ -1,4 +1,41 @@
-## Whiteboards
+## To discuss
+ 
+### Cross-cutting concerns
+
+* Performance/responsiveness
+* Security
+* Localization (both language-processing and presentation)
+* Scaling/distribution (# of docs, and # of users)
+* Deployment
+* Logging
+* Undo
+
+### Process
+
+* Testing
+* Staging
+* Communication (in the team)
+* Bug/Feature tracking
+* Documentation
+
+### Promotion
+
+* Conferences
+* Blogging
+* Social media
+* Find users
+* Support users
+* User feedback/interviews
+
+### Design
+
+* User stories
+* Feature breakdown
+* Schedule
+* Client/server protocol(s)
+* Document set API
+
+## Whiteboard photos
 
 Login and Create Document Set
 ![Login and Create Document Set](http://jonathanstray.com/papers/overview/login%20and%20create%20docset%200.1%20whiteboard.jpg)
