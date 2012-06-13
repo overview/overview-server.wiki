@@ -11,5 +11,5 @@ More specifically,
 * initialize postgres: `initdb /usr/local/var/postgres`
 * start postgres: `pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start`. Maybe set this to run on login, as the link above describes for mac.
 * create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter a  password
-* create the Overview db, owned by that user: `createdb -h localhost -O overview overview`
+* create the Overview db, owned by that user: `createdb -h localhost -O overview overviewDB`
 * You'll want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
