@@ -4,6 +4,9 @@ Welcome to the overview-server wiki!
 * An [[Iteration Plan | IterationPlan]]
 * A [[Release Plan | ReleasePlan]]
 
+## Hopefully useful documentation
+* [[Setting up a development environment]]
+
 ## Design documents
 * [[User Stories]]
 * [[Client server protocol]]
@@ -11,5 +14,4 @@ Welcome to the overview-server wiki!
 * [[Cross-cutting concerns]]
 * [[Security]]
 * [[June 2012 Design Meeting]]
-
 
