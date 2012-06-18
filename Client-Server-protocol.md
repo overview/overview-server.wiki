@@ -3,9 +3,9 @@
 We'll introduce some shortcuts here, rather than type out tons of JSON
 
     <doclist>: { docids: [...], n: 53 }
-    <tag>: { tagid: "foo", count: 57, doclist: <doclist> }
+    <tag>: { id: "foo", count: 57, doclist: <doclist> }
     <taglist>: { full: [ "...", ... ], partial: [ "...", ... ] } (not <tag>s: tagids)
-    <document>: { docid: "...", description: "...", tagids: [...] } 
+    <document>: { id: "...", description: "...", tagids: [...] } 
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], taglist: <taglist>, description: "..." }
     <selection>: { tags: [ "...", ... ], nodeids: [ ... ], docids: [ ... ] }
 
