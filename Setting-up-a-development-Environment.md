@@ -13,3 +13,12 @@ More specifically,
 * create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter a  password
 * create the Overview db, owned by that user: `createdb -h localhost -O overview overviewDB`
 * You'll want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
+
+## JavaScript unit-testing
+
+If you plan on hacking HTML and JavaScript, do this:
+
+* Install CoffeeScript from http://coffeescript.org/ and make sure `coffee` is in your `PATH`
+* From the project root, run `tests/assets/javascripts/test-server.sh` and leave it open
+* Browse to `http://localhost:9876/capture` in every web browser you wish to test with, and keep the tabs open (these can be on different computers)
+* Run `./tests/assets/javascripts/test-runner.sh`
