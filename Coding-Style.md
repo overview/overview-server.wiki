@@ -4,6 +4,8 @@ We don't write JavaScript. We write CoffeeScript. Our only JavaScript is in `app
 
 ## CoffeeScript
 
+We aim for concise, maintainable, testable code.
+
 * Indent with two spaces, not tabs
 * Use parentheses in most function calls: `func(arg)`, not `func arg`, to stay consistent with zero-argument function calls.
 * Don't use parentheses when passing a function as an argument, such as `func arg -> ...`, when the function goes to another line. This avoids a line that's just `)`.
