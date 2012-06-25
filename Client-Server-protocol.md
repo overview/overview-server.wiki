@@ -9,7 +9,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], taglist: <taglist>, description: "..." }
     <selection>: { tags: [ "...", ... ], nodeids: [ ... ], docids: [ ... ] }
 
-## API (mostly within /documentsets/[id]/tree/[id])
+## API (mostly within /tree/[id])
 
     GET /root
     => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
