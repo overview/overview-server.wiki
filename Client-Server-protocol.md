@@ -17,7 +17,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     GET /nodes?root=ROOT&minsize=MINSIZE&depth=DEPTH
     => { nodes: [ <node>, ... ], documents: [ <document>, ... ] }
 
-    GET /find-documents?tags=...,...,...&nodes=2,3,4&start=20
+    GET /documents?tags=...,...,...&nodes=2,3,4&start=20
     => { documents: [ <document>, ... ], total_items: 55 }
 
     POST /tags/create?tag=...&selection=... (POST parameters)
