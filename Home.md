@@ -12,6 +12,7 @@ Welcome to the overview-server wiki!
 * [[Client server protocol]]
 * [[Archictectural Issues|Architecture]]
 * [[Cross-cutting concerns]]
+* [[Coding Style]]
 * [[Security]]
 * [[June 2012 Design Meeting]]
 
