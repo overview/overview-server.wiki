@@ -18,3 +18,4 @@ Unit tests:
 
 * Avoid the DOM whenever possible. (Views are an exception.)
 * Are written in Jasmine BDD style.
+* Can be skipped for controllers, if you can honestly say, "these tests are more trouble than they're worth." (Controller unit tests need mocked views and models. That means the tests will easily survive refactors, even when the controllers themselves will break. Tests will pass when code fails, so these tests have lower-than-usual value. Move as much code as possible from controllers into to models and views so that controller code is just glue. Cover the important controller functionality with functional tests.)
