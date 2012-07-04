@@ -7,3 +7,5 @@ We only use this log to study metrics and usability. As a design requirement, no
 All this logging is done in CoffeeScript in the `controllers`. To log:
 * Add `log = require('globals').logger.for_component('my_controller')` at the top of the file
 * Call `log(action, details)` in the controller whenever something happens
+
+[controllers/log_controller.coffee](https://github.com/overview/overview-server/blob/master/app/assets/javascripts/controllers/log_controller.coffee) polls the global `logger` variable and updates as needed. It sends updates to [controllers/LogEntryController.scala](https://github.com/overview/overview-server/blob/master/app/controllers/LogEntryController.scala).
