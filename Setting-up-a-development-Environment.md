@@ -15,6 +15,17 @@ More specifically,
 * create the Overview test db, also owned by overview: `createdb -h localhost -U overview overview-test`
 * You'll want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
 
+## Eclipse setup
+* Run `play compile`
+* Run `play eclipsify`
+* Startup Eclipse
+* Follow directions at http://scala-ide.org/docs/tutorials/play20scalaide20/index.html 
+** Setup the workspace to refresh automatically (but leave build automatically unchecked)
+** Use Scala editor for html files
+** Import overview-server, overview-worker, overview-common as 3 separate projects (in that order).
+** Remove the `classes_managed` references, but do not add the `src_managed` directory
+It's not perfect.
+
 ## JavaScript unit-testing
 
 If you plan on hacking HTML and JavaScript, do this:
