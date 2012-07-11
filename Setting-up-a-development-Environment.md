@@ -10,8 +10,9 @@ More specifically,
 * on Mac, [install homebrew](https://github.com/mxcl/homebrew/wiki/installation). Then `brew install postgres`. On other OSes, figure it out and write it here!
 * initialize postgres: `initdb /usr/local/var/postgres`
 * start postgres: `pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start`. Maybe set this to run on login, as the link above describes for mac.
-* create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter a  password
-* create the Overview db, owned by that user: `createdb -h localhost -O overview overviewDB`
+* create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter password 'overview'
+* create the Overview dev db, owned by that user: `createdb -h localhost -U overview overview-dev`
+* create the Overview test db, also owned by overview: `createdb -h localhost -U overview overview-test`
 * You'll want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
 
 ## JavaScript unit-testing
