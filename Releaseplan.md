@@ -1,5 +1,44 @@
 # Steps to (approximately) replicate prototype functionality
-Roughly week-long iterations?
+Roughly week-long iterations? Date indicates iteration end.
+
+## July 18
+Current design of tree view on randomly generated tree. Includes model redesign
+* DocSet Viewer: Tree View
+* Client API: /root, /nodes
+
+## July 25
+Tree generated in worker process, communicating via RabbitMQ, handling errors related to worker not completing a request. Generates random tree if real code not complete.
+
+## August 1
+Tags can be added, renamed, and removed. System can be deployed to staging server.
+* Client API: tags
+* Staging Server
+
+## August 8
+User authentication system introduced, with hardcoded user(s). Acceptance test framework selected.
+* Login feature
+* Write Selenium tests
+
+## August 15
+User can see associated Document cloud project and start analysis on them.
+* Import from document cloud
+* Doc-list page
+* Worker: Tree generation
+
+## August 22
+Users can create new accounts
+* Create "new login" feature
+
+## August 29
+User can undo actions. 
+* Undo
+
+
+## September 5
+## September 12
+## September 19
+## September 26
+
 
 
 # User Stories
@@ -71,6 +110,7 @@ Roughly week-long iterations?
 * Figure out how to get and deal with Document Cloud credentials.
 * Return list of user projects
 * Create new Overview project from Document Cloud project (kicking off worker process)
+* Associate trees, nodes, documents with document set (project?)
 * Are there any issues with sending document cloud credentials to worker process (cleartext password in our database)?
 
 ### Write Selenium tests https://github.com/overview/overview-server/issues/29
