@@ -137,4 +137,3 @@ User can undo actions.
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 * Concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
 * Intermittent NumberFormatException errors https://github.com/overview/overview-server/issues/36
-ermittent NumberFormatException errors https://github.com/overview/overview-server/issues/36
