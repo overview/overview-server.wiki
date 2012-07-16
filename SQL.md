@@ -30,4 +30,30 @@
 
 Notes:
 * Replace `1` with the node ID in the above query.
-* The final `ORDER BY` is only to produce the example output below. It shouldn't be included in a programmatic query. The inner `ORDER BY` is important, because it keeps the tree ordering consistent.
+* The final `ORDER BY` is only to produce the example output below. It shouldn't be included in a programmatic query. (The inner `ORDER BY` keeps the tree ordering consistent, but it's not strictly necessary either, if the caller is going to sort the lists by other criteria.)
+
+## Node IDs to document counts
+
+    SELECT node_document.node_id, COUNT(*) AS document_count
+    FROM node_document
+    WHERE node_id IN (1,2,4,5,6,10,12,17,18,19,24,30...)
+    GROUP BY node_document.node_id
+    ORDER BY node_document.node_id;
+
+### Example output
+
+     node_id | document_count 
+    ---------+----------------
+           1 |           2200
+           2 |             48
+           4 |              5
+           5 |              2
+           6 |              2
+          10 |              3
+          12 |              2
+          17 |             36
+    ...
+
+Notes:
+* Replace `1,2,...` with the node IDs.
+* The final `ORDER BY` is only to produce the example output below. It shouldn't be included in a programmatic query.
