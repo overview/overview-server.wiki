@@ -2,7 +2,7 @@
 
 ## Node ID to list of node IDs and children at a certain depth:
 
-    SELECT nodes.node_id, ARRAY_AGG(nodes.child_id)
+    SELECT nodes.node_id, ARRAY_AGG(nodes.child_id) AS child_ids
     FROM (
         SELECT DISTINCT n6.parent_id AS node_id, n6.id AS child_id
         FROM node n1
@@ -17,3 +17,15 @@
     ORDER BY nodes.node_id;
 
 (Replace `1` with the node ID in the above query.)
+
+### Example output
+
+     node_id |              child_ids               
+    ---------+--------------------------------------
+           1 | {2,91,171,799}
+           2 | {3,4,17,82,83,89,90}
+           4 | {5,10}
+           5 | {6}
+           6 | {7}
+          10 | {11,12}
+    ...
