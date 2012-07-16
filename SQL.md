@@ -71,4 +71,4 @@ Notes:
 Notes:
 * Replace `1,2,...` with the node IDs.
 * The final `ORDER BY` is only to produce the example output below. It shouldn't be included in a programmatic query.
-* This iterates over all documents in all nodes. If the root node is included in the query (which is common), that means it iterates over all documents in the document set. It also sorts all document IDs from all nodes; we may want to change this to sort by document title, which would mean another table join and a more complex sort. We can avoid all these problems by pre-computing values and storing them on the `node` table.
+* This iterates over all documents in all nodes. If the root node is included in the query (which is common), that means it iterates over all documents in the document set. It also sorts all document IDs from all nodes; we may want to change this to sort by document title, which would mean another table join and a more complex sort. We can avoid all these problems by pre-computing values and storing them in the `node` table.
