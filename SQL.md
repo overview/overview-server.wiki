@@ -16,8 +16,6 @@
     GROUP BY nodes.node_id
     ORDER BY nodes.node_id;
 
-(Replace `1` with the node ID in the above query.)
-
 ### Example output
 
      node_id |              child_ids               
@@ -29,3 +27,7 @@
            6 | {7}
           10 | {11,12}
     ...
+
+Notes:
+* Replace `1` with the node ID in the above query.
+* The final `ORDER BY` is only to produce the example output below. It shouldn't be included in a programmatic query. The inner `ORDER BY` is important, because it keeps the tree ordering consistent.
