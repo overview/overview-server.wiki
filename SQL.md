@@ -50,8 +50,7 @@ Notes:
            2 |            172 |          53
            2 |            172 |          85
            2 |            172 |         117
-
-...
+    ...
 
 Notes:
 * Replace `1,2,...` with the node IDs.
