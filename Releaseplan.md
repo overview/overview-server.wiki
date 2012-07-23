@@ -8,15 +8,18 @@ Current design of tree view on randomly generated tree. Includes model redesign
 
 ## July 25
 Tree generated in worker process, communicating via RabbitMQ, handling errors related to worker not completing a request. Generates random tree if real code not complete.
+* Client: tree view with pan and zoom
 
 ## August 1
 Tags can be added, renamed, and removed. System can be deployed to staging server.
 * Client API: tags
+* Client: tagging UI
 * Staging Server
 
 ## August 8
 User authentication system introduced, with hardcoded user(s). Acceptance test framework selected.
 * Login feature
+* Client: let users log in 
 * Write Selenium tests
 
 ## August 15
@@ -33,8 +36,9 @@ Users can create new accounts
 User can undo actions. 
 * Undo
 
-
 ## September 5
+* Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
+
 ## September 12
 ## September 19
 ## September 26
