@@ -40,3 +40,13 @@ If you plan on hacking HTML and JavaScript, do this:
 * From the project root, run `tests/assets/javascripts/test-server.sh` and leave it open
 * Browse to `http://localhost:9876/capture` in every web browser you wish to test with, and keep the tabs open (these can be on different computers)
 * Run `./tests/assets/javascripts/test-runner.sh`
+
+## Launching Overview on your development machine
+
+From two different command prompts in the repo root:
+`play run`
+`play overview-worker/run`
+
+Then browse to `localhost:9000/documentsets`
+
+For testing, do `play test` and `play overview-worker/test`
