@@ -55,3 +55,19 @@ Notes:
 Notes:
 * Replace `1,2,...` with the node IDs.
 * This iterates over all documents in all nodes. If the root node is included in the query (which is common), that means it iterates over all documents in the document set. It also sorts all document IDs from all nodes; we may want to change this to sort by document title, which would mean another table join and a more complex sort. We can avoid all these problems by pre-computing values and storing them in the `node` table.
+
+
+## Document Ids from Selection(nodes, tags, documents)
+
+    SELECT id, title, text_url, view_url FROM document
+    WHERE document.id IN (SELECT document_id FROM node_document WHERE node_id IN ({nodeIdList}) AND
+    WHERE document.id IN (SELECT document_id FROM document_tag WHERE tag_id IN ({tagList}) AND
+    WHERE document.id IN ({documentIdList})
+    ORDER BY id
+    LIMIT {end - start} OFFSET {start}
+
+Notes:
+* If nodes, tags, or documents are not specified in selection, associated WHERE clause is removed.
+* Removed sorting by title
+* 0 <= start <= end
+* start == 0 means first row is included
