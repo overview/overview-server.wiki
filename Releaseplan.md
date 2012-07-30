@@ -17,10 +17,11 @@ Tags can be added, renamed, and removed. System can be deployed to staging serve
 
 ## August 15
 User authentication system introduced, with hardcoded user(s). Acceptance test framework selected.
-* Login feature https://github.com/overview/overview-server/issues/2
-* Client: let users log in 
+* Server: Login feature https://github.com/overview/overview-server/issues/2
+* Client: Let users log in 
+* Worker: retrieve document set asynchronously https://github.com/overview/overview-server/issues/31
 * Write Selenium tests https://github.com/overview/overview-server/issues/29
-* Worker: retrieve document set asynchronously (via Future.select()?)
+* Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## August 22
 User can see associated Document cloud project and start analysis on them.
@@ -49,7 +50,6 @@ User can undo actions.
 
 ### Unscheduled issues
 * DocSetView: selection term list https://github.com/overview/overview-server/issues/9
-* Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 * Intermittent NumberFormatException errors https://github.com/overview/overview-server/issues/36
 
 # User Stories
