@@ -4,14 +4,15 @@ Roughly week-long iterations? Date indicates iteration end.
 
 ## August 1
 * Complete model redesign, for node, selection, PersistentDocumentList queries
-* Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
-* Worker: unit tests for document retrieval and parsing
+* Server: API for /root, /nodes https://github.com/overview/overview-server/issues/11
+* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
+* Pretty document set list page https://github.com/overview/overview-server/issues/42
  
 ## August 8
 Tags can be added, renamed, and removed. System can be deployed to staging server.
-* Client API: tags https://github.com/overview/overview-server/issues/10
-* Client: tagging UI
-* Staging Server https://github.com/overview/overview-server/issues/20
+* Server: tags API https://github.com/overview/overview-server/issues/10
+* Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
+* Staging Server: https://github.com/overview/overview-server/issues/20
 * Worker: edge sampling / cluster generation  https://github.com/overview/overview-server/issues/14
 
 ## August 15
@@ -29,11 +30,14 @@ User can see associated Document cloud project and start analysis on them.
 
 ## August 29
 Users can create new accounts
-* Create "new login" feature https://github.com/overview/overview-server/issues/1
+* Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
+* Client: pretty new user registration page https://github.com/overview/overview-server/issues/41 
+* Client: pretty main page https://github.com/overview/overview-server/issues/39
 
 ## September 5
 User can undo actions. 
 * Undo  https://github.com/overview/overview-server/issues/18
+* Client: basic help page https://github.com/overview/overview-server/issues/43
 
 ## September 12
 * Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
@@ -44,14 +48,8 @@ User can undo actions.
 
 
 ### Unscheduled issues
-* Client API: /root, /nodes https://github.com/overview/overview-server/issues/11
-* DocSetView: tag list https://github.com/overview/overview-server/issues/7
-* DocSetView: selection tag list https://github.com/overview/overview-server/issues/8
 * DocSetView: selection term list https://github.com/overview/overview-server/issues/9
-* worker: language processing https://github.com/overview/overview-server/issues/15
-* Create test document set from prototype data https://github.com/overview/overview-server/issues/26
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
-* Concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
 * Intermittent NumberFormatException errors https://github.com/overview/overview-server/issues/36
 
 # User Stories
@@ -66,4 +64,3 @@ User can undo actions.
 ### Deployment
 * Document process for deploying to live server
 * Manage database changes
-
