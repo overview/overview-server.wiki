@@ -1,4 +1,5 @@
 **ONA Release**
+
 overviewproject.org has a welcoming main page which asks for a login, or allows the creation of a new login. Once logged in, the user sees their document sets, with a button to create. 
 
 DocumentSet creation page displays a DocumentCloud search field and results, allowing the user to refine their query using the DC search syntax. It also allows the user to log in to DC, if they have a login, and once logged in lists the user's projects. Users can either choose the result of a DC search or a DC project to create a docset. A name must be provided to create a document set.
@@ -7,7 +8,7 @@ When the user clicks create, they return to the document set list page with a me
  
 Choosing a docset from the docset list page goes to tree view. Tree view has tree, tag UI, document list, and document viewer. Tree has pan, zoom, expand/collapse nodes.
 
-All pages (incl tree view) have a consistent visual style, with "home" button, username display, logout control.
+All pages (incl tree view) have a consistent visual style, with home,  help, logout buttons, plus username display. The help screen gives basic instructions incl a video tutorial and links to further reading, plus contact information and a support request form which sends an email to the team.
 
 All docsets are private to each user, and accessible via fixed URL. ??should we make public instead? or allow private/public switch?
  
