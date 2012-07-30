@@ -1,48 +1,44 @@
 # Steps to (approximately) replicate prototype functionality
 Roughly week-long iterations? Date indicates iteration end.
 
-## July 18
-Current design of tree view on randomly generated tree. Includes model redesign
-* DocSet Viewer: Tree View
-* Client API: /root, /nodes
 
-## July 25
-Tree generated in worker process, communicating via RabbitMQ, handling errors related to worker not completing a request. Generates random tree if real code not complete.
+## August 1
+* Complete model redesign, for node, selection, PersistentDocumentList queries
 * Client: tree view with pan and zoom
 * Worker: unit tests for document retrieval and parsing
  
-## August 1
+## August 8
 Tags can be added, renamed, and removed. System can be deployed to staging server.
 * Client API: tags
 * Client: tagging UI
 * Staging Server
 * Worker: edge sampling / cluster generation
 
-## August 8
+## August 15
 User authentication system introduced, with hardcoded user(s). Acceptance test framework selected.
 * Login feature
 * Client: let users log in 
 * Write Selenium tests
 * Worker: retrieve document set asynchronously (via Future.select()?)
 
-## August 15
+## August 22
 User can see associated Document cloud project and start analysis on them.
 * Import from document cloud
 * Doc-list page
 * Worker: Error handling / propagate state back to server
 
-## August 22
+## August 29
 Users can create new accounts
 * Create "new login" feature
 
-## August 29
+## September 5
 User can undo actions. 
 * Undo
 
-## September 5
-* Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
-
 ## September 12
+* Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
+* Communicate via RabbitMQ, handling errors related to worker not completing a request. 
+
 ## September 19
 ## September 26
 
