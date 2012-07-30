@@ -1,3 +1,17 @@
+**ONA Release**
+overviewproject.org has a welcoming main page which asks for a login, or allows the creation of a new login. Once logged in, the user sees their document sets, with a button to create. 
+
+DocumentSet creation page displays a DocumentCloud search field and results, allowing the user to refine their query using the DC search syntax. It also allows the user to log in to DC, if they have a login, and once logged in lists the user's projects. Users can either choose the result of a DC search or a DC project to create a docset. A name must be provided to create a document set.
+
+When the user clicks create, they return to the document set list page with a message saying "pending..." The new document set is listed with an icon showing that it is loading. When the load completes, the icon goes away and it can be clicked.
+ 
+Choosing a docset from the docset list page goes to tree view. Tree view has tree, tag UI, document list, and document viewer. Tree has pan, zoom, expand/collapse nodes.
+
+All pages (incl tree view) have a consistent visual style, with "home" button, username display, logout control.
+
+All docsets are private to each user, and accessible via fixed URL. ??should we make public instead? or allow private/public switch?
+ 
+
 **Classic Use Case**
 
 A user obtains a large set of documents, all at once, from FOIA, a leak, a download, a web scrape, on paper, etc. They prepare the documents as needed, including possibly scanning them from paper, splitting large PDFs into individual docs, etc. so that the result is one document per file. They upload these files in bulk to DocumentCloud (although there is no bulk upload tool yet!) and mark them all as belonging to a specific project. 
