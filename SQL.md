@@ -71,3 +71,12 @@ Notes:
 * Removed sorting by title
 * 0 <= start <= end
 * start == 0 means first row is included
+
+## Count of documents in Selection(nodes, tags, documents)
+
+    SELECT COUNT(*) FROM document
+    WHERE document.id IN (SELECT document_id FROM node_document WHERE node_id IN ({nodeIdList}) AND
+    WHERE document.id IN (SELECT document_id FROM document_tag WHERE tag_id IN ({tagList}) AND
+    WHERE document.id IN ({documentIdList})
+
+
