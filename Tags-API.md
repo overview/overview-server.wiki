@@ -22,9 +22,9 @@ ADAM's response
 
 which is an improvement because:
 
-# it follows REST rules, syntactically if not semantically; it's easy for a developer to guess (correctly) exactly what happens when these URLs are called.
-# the REST rules imply a better controller layout: TagController.create(documentSetId, tagName, selection) and TagController.delete(documentSetId, tagName, selection)
-# it removes questions 1.1-1.2.
+* it follows REST rules, syntactically if not semantically; it's easy for a developer to guess (correctly) exactly what happens when these URLs are called.
+* the REST rules imply a better controller layout: TagController.create(documentSetId, tagName, selection) and TagController.delete(documentSetId, tagName, selection)
+* it removes questions 1.1-1.2.
 
 1.3: Assume no. We may need to revisit this if the server forbids "%2f" ("/") from showing up in URLs. (Apache+Rails has serious problems with this kind of thing.)
 1.4: What would we gain from making it async on the server side? Freeing up an HTTP connection? I don't think that will gain us anything, because it's the DB connection that's killing us.
