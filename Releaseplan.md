@@ -5,13 +5,13 @@ Roughly week-long iterations? Date indicates iteration end.
 ## August 1
 * Complete model redesign, for node, selection, PersistentDocumentList queries
 * Server: API for /root, /nodes https://github.com/overview/overview-server/issues/11
-* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
 * Pretty document set list page https://github.com/overview/overview-server/issues/42
  
 ## August 8
 Tags can be added, renamed, and removed. System can be deployed to staging server.
 * Server: tags API https://github.com/overview/overview-server/issues/10
 * Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
+* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
 * Staging Server: https://github.com/overview/overview-server/issues/20
 * Worker: edge sampling / cluster generation  https://github.com/overview/overview-server/issues/14
 
