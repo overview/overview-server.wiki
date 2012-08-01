@@ -1,6 +1,6 @@
 API to support:
 
-1. POST /tags/create?tag=...&selection=... (POST parameters)
+POST /tags/create?tag=...&selection=... (POST parameters)
 
     => { count: 3 }
 
@@ -14,7 +14,7 @@ QUESTIONS
 1.4 Will the addition of tags take long enough time that this call should be asynchronous?
 
 
-2. DELETE /tags/...
+DELETE /tags/...
 
     => { }
 
@@ -27,7 +27,7 @@ QUESTIONS
 
 
 
-3. query methods 
+QUERY METHODS 
 
     GET /trees/:id/root 
     GET /trees/:id/nodes/:nodeId 
