@@ -66,14 +66,23 @@ QUESTIONS
 3.2 Do we return all tagids/tags associated with each node/document, or just the tags for the first 10 documents? 
 3.3 It seems like there will be a lot redundant information going across the wire (tags both in documents and ids), is this ok?
 
+ADAM's response:
+
+3.1 Let's go with strings. I'll change the wiki page.
+3.2 All, with document counts if it's fast enough (we'll *make* it fast enough, eventually)
+3.3 That's why we pass tag IDs, not names. Only "documents" is redundant; the client only uses it to speed up interaction. (It's incomplete information, so we can't use it for anything else.)
+
 4. GET /documents/:id 
 
 Also includes tagids in returned document
+
+ADAM's response: nod.
 
 5. GET /trees/:id/documents (with selection criteria)
 
 Now includes tagids as part of selection criteria, and in the returned documents
 
+ADAM's response: nod.
 
 
 OVERALL QUESTIONS
@@ -82,3 +91,8 @@ OVERALL QUESTIONS
 10.2 Do we need to associate tags with DocumentSets?
 10.3 What new tables do we need? Can we get by with a tag table (columns: id, name, document_set_id) and a document_tag table?
 10.4 What new queries will we need for selection/insert? (depends on the answers to the above).
+
+10.1 Active Record can help with creating/deleting/finding Tag objects. For other stuff it won't be particularly helpful. Do what you feel is best. Squeryl won't handle relationships, but you can use anorm for that.
+10.2. Yes, AFAICS for 0.1 release our only top-level objects are User and DocumentSet.
+10.3. Yes. If (when) we find slowdowns, we can make a node_tag table, which will cache counts. To create the table: SELECT dt.id, n.id, COUNT(*) FROM node n INNER JOIN node_document nd ON n.id = nd.node_id INNER JOIN document_tag dt ON nd.document_id = dt.document_id.
+10.4. We need to include tag/counts in existing node queries.
