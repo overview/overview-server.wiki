@@ -1,6 +1,6 @@
 API to support:
 
-POST /tags/create?tag=...&selection=... (POST parameters)
+    POST /tags/create?tag=...&selection=... (POST parameters)
 
     => { count: 3 }
 
@@ -13,6 +13,21 @@ QUESTIONS
 1.3 are there limitations on the characters used in tags?
 1.4 Will the addition of tags take long enough time that this call should be asynchronous?
 
+ADAM's response
+
+    POST /documentsets/:id/tags/:name?selection=...
+    DELETE /documentsets/:id/tags/:name?selection=...
+
+    => { count: 3 }
+
+which is an improvement because:
+
+# it follows REST rules, syntactically if not semantically; it's easy for a developer to guess (correctly) exactly what happens when these URLs are called.
+# the REST rules imply a better controller layout: TagController.create(documentSetId, tagName, selection) and TagController.delete(documentSetId, tagName, selection)
+# it removes questions 1.1-1.2.
+
+1.3: Assume no. We may need to revisit this if the server forbids "%2f" ("/") from showing up in URLs. (Apache+Rails has serious problems with this kind of thing.)
+1.4: What would we gain from making it async on the server side? Freeing up an HTTP connection? I don't think that will gain us anything, because it's the DB connection that's killing us.
 
 DELETE /tags/...
 
@@ -24,8 +39,9 @@ QUESTIONS
 2.2 how are tags passed in? by name or by id?
 2.3 do we need to delete tags no longer used on any documents from the database completely?
 
+Adam's response
 
-
+After the response to #1, only 2.3 applies. Yes, delete unused tags.
 
 QUERY METHODS 
 
