@@ -79,4 +79,14 @@ Notes:
     WHERE document.id IN (SELECT document_id FROM document_tag WHERE tag_id IN ({tagList}) AND
     WHERE document.id IN ({documentIdList})
 
+## Nodes to tags and tag document counts
 
+    SELECT nd.node_id, dt.tag_id, COUNT(*)
+    FROM node_document nd
+    INNER JOIN document_tag dt ON nd.document_id = dt.document_id
+    WHERE ...
+
+Notes:
+
+* This query will be slow with large document sets. Perhaps we should cache the results in a new node_tag table?
+* If no documents in a node match a given tag, that tag will not show up in the results.
