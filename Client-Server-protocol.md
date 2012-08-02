@@ -28,4 +28,4 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     DELETE /tags/:tag?tags=[tagid] will remove the tag from all documents, but leave it in the database (since a selection is specified).
 
     POST /tags/:tag/node-counts?nodes=... (it should be GET, but the URL would be too long)
-    => { "1": 10000, "2": 2321, "3": 3124, ... }
+    => [ 1, 10000, 2, 2321, 3, 3124 ] (pairs of nodeid -> count)
