@@ -9,7 +9,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], taglist: <taglist>, description: "..." }
     <selection>: { tags: [ "...", ... ], nodeids: [ ... ], docids: [ ... ] }
 
-## API (mostly within /tree/[id])
+## API (mostly within /documentsets/[id])
 
     GET /root
     => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
@@ -20,9 +20,9 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     GET /documents?tags=...,...,...&nodes=2,3,4&start=20
     => { documents: [ <document>, ... ], total_items: 55 }
 
-    POST /tags/create?tag=...&selection=... (POST parameters)
-    => { count: 3 }
+    POST /tags/:tag?tags=...&nodes=...&documents=... (POST parameters)
+    DELETE /tags/:tag?tags=...&nodes=...&documents=... (POST parameters)
+    => { id: 88, count: 3 }
 
-    DELETE /tags/...
-    => { }
-
+    DELETE /tags/:tag will remove the tag from the database, since no selection is specified.
+    DELETE /tags/:tag?tags=[tagid] will remove the tag from all documents, but leave it in the database (since a selection is specified).
