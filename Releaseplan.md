@@ -28,7 +28,7 @@ User authentication system introduced, with hardcoded user(s). Acceptance test f
 User can see associated Document cloud project and start analysis on them.
 * Import from document cloud https://github.com/overview/overview-server/issues/21
 * Doc-list page https://github.com/overview/overview-server/issues/3
-* Worker: Error handling / propagate state back to server
+* Worker: Error handling / propagate state back to server https://github.com/overview/overview-server/issues/55
 * Staging Server: https://github.com/overview/overview-server/issues/20
 
 ## August 29
