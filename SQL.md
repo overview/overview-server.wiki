@@ -97,7 +97,9 @@ Notes:
     FROM node_document nd
     LEFT JOIN document_tag dt ON nd.document_id = dt.document_id AND dt.tag_id = {tagid}
     WHERE nd.node_id IN (...)
+    GROUP BY nd.node_id
 
 Notes:
 
 * Returns 0 for all nodes which do not include the given tag
+* Omits nodes which do not contain documents (which should never happen)
