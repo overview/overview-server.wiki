@@ -6,6 +6,7 @@ Welcome to the overview-server wiki!
 
 ## Hopefully useful documentation
 * [[Setting up a development environment]]
+* [[Heroku commands]]
 
 ## Design documents
 * [[User Stories]]
