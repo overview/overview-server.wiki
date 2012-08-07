@@ -90,3 +90,14 @@ Notes:
 
 * This query will be slow with large document sets. Perhaps we should cache the results in a new node_tag table?
 * If no documents in a node match a given tag, that tag will not show up in the results.
+
+## Nodes and a single tag to document counts
+
+    SELECT nd.node_id, COUNT(dt.tag_id)
+    FROM node_document nd
+    LEFT JOIN document_tag dt ON nd.document_id = dt.document_id AND dt.tag_id = {tagid}
+    WHERE nd.node_id IN (...)
+
+Notes:
+
+* Returns 0 for all nodes which do not include the given tag
