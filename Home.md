@@ -1,7 +1,6 @@
 Welcome to the overview-server wiki!
 
 ## What are we working on?
-* An [[Iteration Plan | IterationPlan]]
 * A [[Release Plan | ReleasePlan]]
 
 ## Hopefully useful documentation
