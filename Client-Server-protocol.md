@@ -3,7 +3,7 @@
 We'll introduce some shortcuts here, rather than type out tons of JSON
 
     <doclist>: { docids: [ ... ], n: 53 }
-    <tag>: { id: 13, name: "foo", count: 57, doclist: <doclist> } (The ID is to avoid repeating strings)
+    <tag>: { id: 13, name: "foo", doclist: <doclist> } (The ID is to avoid repeating strings)
     <document>: { id: "...", title: "...", tagids: [ ... ] } 
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], tagcounts: { "17": 32, ... }, description: "..." }
     <selection>: { tagids: [ ... ], nodeids: [ ... ], docids: [ ... ] }
