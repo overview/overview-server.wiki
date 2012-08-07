@@ -103,3 +103,15 @@ Notes:
 
 * Returns 0 for all nodes which do not include the given tag
 * Omits nodes which do not contain documents (which should never happen)
+
+## Find all tag IDs for given document IDs
+
+    SELECT dt.document_id, dt.tag_id
+    FROM document_tag dt
+    INNER JOIN tag t ON dt.tag_id = t.id
+    WHERE dt.document_id IN ([subselect])
+    ORDER BY dt.document_id, t.name
+
+Notes:
+
+* the `tag` table is only included to give the proper `ORDER`.
