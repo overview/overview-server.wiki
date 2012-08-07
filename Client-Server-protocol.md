@@ -20,9 +20,9 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     => { documents: [ <document>, ... ], total_items: 55 }
 
     POST /documentset/:id/tags/:tag/add?tags=...&nodes=...&documents=... (POST parameters)
-     => { id: 88, num_added: 4, num_total: 13 }
+     => { id: 88, num_added: 4, count: 13, doclist: <doclist> }
     POST /documentset/:id/tags/:tag/remove?tags=...&nodes=...&documents=... (POST parameters)
-    => { id: 88, num_removed: 4, num_total: 9 }
+    => { id: 88, num_removed: 4, count: 9, doclist: <doclist> }
 
     DELETE /documentset/:id/tags/:tag 
     => ?
