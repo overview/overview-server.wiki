@@ -10,9 +10,7 @@ Roughly week-long iterations? Date indicates iteration end.
 ## August 8
 Tags can be added, renamed, and removed. System can be deployed to staging server.
 * Server: tags API https://github.com/overview/overview-server/issues/10
-* Worker: save generated trees to DB https://github.com/overview/overview-server/issues/50
-* Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
-* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
+* Worker: save generated trees to DB https://github.com/overview/overview-server/issues/50* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
 * Worker: retrieve document set asynchronously https://github.com/overview/overview-server/issues/31
 
 ## August 15
@@ -28,6 +26,7 @@ User authentication system introduced, with hardcoded user(s). Acceptance test f
 User can see associated Document cloud project and start analysis on them.
 * Import from document cloud https://github.com/overview/overview-server/issues/21
 * Doc-list page https://github.com/overview/overview-server/issues/3
+* Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
 * Worker: Error handling / propagate state back to server https://github.com/overview/overview-server/issues/55
 * Staging Server: https://github.com/overview/overview-server/issues/20
 
