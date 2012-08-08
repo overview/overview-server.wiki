@@ -56,6 +56,29 @@ Notes:
 * Replace `1,2,...` with the node IDs.
 * This iterates over all documents in all nodes. If the root node is included in the query (which is common), that means it iterates over all documents in the document set. It also sorts all document IDs from all nodes; we may want to change this to sort by document title, which would mean another table join and a more complex sort. We can avoid all these problems by pre-computing values and storing them in the `node` table.
 
+## DocumentSet Id to all tags, their document counts and the top 10 documents in each
+
+    SELECT
+        tag_id,
+        tag_name,
+        document_count,
+        document_id
+    FROM (
+        SELECT
+            t.id AS tag_id,
+            t.name AS tag_name,
+            COUNT(dt.document_id) OVER (PARTITION BY dt.tag_id) AS document_count,
+            dt.document_id,
+            RANK() OVER (PARTITION BY dt.tag_id ORDER BY dt.document_id) AS pos
+        FROM tag t
+        INNER JOIN document_tag dt ON t.id = dt.tag_id
+        WHERE t.document_set_id = {document_set_id}
+        ORDER BY t.name, dt.document_id
+        ) ss
+    WHERE ss.pos < 11
+
+Notes:
+* When a Tag has no Documents, this query will return one row for it. `tag_id` and `tag_name` will be what they should be; `document_count` will be `0` and `document_id` will be `NULL`.
 
 ## Document Ids from Selection(nodes, tags, documents)
 
