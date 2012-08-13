@@ -28,7 +28,7 @@ User can see associated Document cloud project and start analysis on them.
 * Import from document cloud https://github.com/overview/overview-server/issues/21
 * Doc-list page https://github.com/overview/overview-server/issues/3
 * Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
-* Worker: Error handling / propagate state back to server https://github.com/overview/overview-server/issues/55
+* Document set progress reporting / error handling / propagate state back to server / display for client https://github.com/overview/overview-server/issues/55 https://github.com/overview/overview-server/issues/58
 * Staging Server: https://github.com/overview/overview-server/issues/20
 
 ## August 29
