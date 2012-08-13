@@ -19,6 +19,7 @@ User authentication system introduced, with hardcoded user(s). Acceptance test f
 * Client: Let users log in 
 * Client: delete document set https://github.com/overview/overview-server/issues/51 
 * Worker: sparse edge sampling  https://github.com/overview/overview-server/issues/14
+* Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
 * Write Selenium tests https://github.com/overview/overview-server/issues/29
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
