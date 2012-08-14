@@ -10,7 +10,8 @@ Roughly week-long iterations? Date indicates iteration end.
 ## August 8
 Tags can be added, renamed, and removed. System can be deployed to staging server.
 * Server: tags API https://github.com/overview/overview-server/issues/10
-* Worker: save generated trees to DB https://github.com/overview/overview-server/issues/50* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
+* Worker: save generated trees to DB https://github.com/overview/overview-server/issues/50
+* Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
 * Worker: retrieve document set asynchronously https://github.com/overview/overview-server/issues/31
 
 ## August 15
