@@ -13,6 +13,7 @@ More specifically,
 * create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter password 'overview'
 * create the Overview dev db, owned by that user: `createdb overview-dev --owner=overview`
 * create the Overview test db, also owned by overview: `createdb overview-test --owner=overview`
+* enable crypto support (for user passwords) in both dbs: `echo "CREATE EXTENSION pgcrypto;" | psql overview-dev && echo "CREATE EXTENSION pgcrypto;" | psql overview-test`
 * You'll want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
 
 ## Eclipse setup
