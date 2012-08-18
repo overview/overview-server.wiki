@@ -26,6 +26,7 @@ More specifically,
 * enable crypto support (for user passwords) in both dbs. As postgres superuser, run: `echo "CREATE EXTENSION pgcrypto;" | psql overview-dev && echo "CREATE EXTENSION pgcrypto;" | psql overview-test`
 
 ## Eclipse setup
+* Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
 * Run `play compile`
 * Run `play eclipsify`
 * Startup Eclipse
