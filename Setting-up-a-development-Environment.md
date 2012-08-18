@@ -21,8 +21,8 @@ More specifically,
 
 ### On all platforms (after the above steps)
 * create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter password 'overview'
-* create the Overview dev db, owned by that user: `createdb overview-dev --owner=overview`
-* create the Overview test db, also owned by overview: `createdb overview-test --owner=overview`
+* create the Overview dev db, owned by that user: `createdb -h localhost overview-dev --owner=overview`
+* create the Overview test db, also owned by overview: `createdb -h localhost overview-test --owner=overview`
 * enable crypto support (for user passwords) in both dbs. As postgres superuser, run: `echo "CREATE EXTENSION pgcrypto;" | psql overview-dev && echo "CREATE EXTENSION pgcrypto;" | psql overview-test`
 
 ## Eclipse setup
