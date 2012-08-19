@@ -11,6 +11,7 @@
 Basically, follow the directions at http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x .
 More specifically,
 * on Mac, [install homebrew](https://github.com/mxcl/homebrew/wiki/installation). Then `brew install postgres`.
+* Do NOT install the adminpack extension.
 * initialize postgres: `initdb /usr/local/var/postgres`
 * Edit /usr/local/var/postgres/postgresql.conf, to set max_connections = 48
 * Increase shared memory:
