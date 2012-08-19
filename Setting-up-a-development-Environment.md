@@ -12,8 +12,15 @@ Basically, follow the directions at http://russbrooks.com/2010/11/25/install-pos
 More specifically,
 * on Mac, [install homebrew](https://github.com/mxcl/homebrew/wiki/installation). Then `brew install postgres`.
 * initialize postgres: `initdb /usr/local/var/postgres`
+* Edit /usr/local/var/postgres/postgresql.conf, to set max_connections = 48
+* Increase shared memory:
+```
+   sudo sysctl -w kern.sysv.shmmax=8388608
+   sudo sysctl -w kern.sysv.shmall=2048
+```
 * start postgres: `pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start`. Maybe set this to run on login, as the link above describes for mac.
 * You may want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
+
 
 ### On Ubuntu
 * `sudo apt-get install postgresql-9.1 postgresql-contrib-9.1`
