@@ -22,12 +22,9 @@ User can see associated Document cloud project and start analysis on them.
 * Server: Login feature https://github.com/overview/overview-server/issues/2
 * [Adam] Client: Let users log in 
 * [Adam] Client: delete document set https://github.com/overview/overview-server/issues/51 
-* Worker: sparse edge sampling  https://github.com/overview/overview-server/issues/14
 * Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
-* Write Selenium tests https://github.com/overview/overview-server/issues/29
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 * Import from document cloud https://github.com/overview/overview-server/issues/21
-* [Adam] Doc-list page https://github.com/overview/overview-server/issues/3
 * [Adam] Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
 * [Adam,Jonas,Jonathan] Document set progress reporting / error handling / propagate state back to server / display for client https://github.com/overview/overview-server/issues/55 https://github.com/overview/overview-server/issues/58
 * Staging Server: https://github.com/overview/overview-server/issues/20
