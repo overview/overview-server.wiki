@@ -16,6 +16,9 @@ Tags can be added, renamed, and removed. System can be deployed to staging serve
 
 ## August 15
 User authentication system introduced, with hardcoded user(s). Acceptance test framework selected.
+
+## August 22
+User can see associated Document cloud project and start analysis on them.
 * Server: Login feature https://github.com/overview/overview-server/issues/2
 * Client: Let users log in 
 * Client: delete document set https://github.com/overview/overview-server/issues/51 
@@ -23,9 +26,6 @@ User authentication system introduced, with hardcoded user(s). Acceptance test f
 * Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
 * Write Selenium tests https://github.com/overview/overview-server/issues/29
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
-
-## August 22
-User can see associated Document cloud project and start analysis on them.
 * Import from document cloud https://github.com/overview/overview-server/issues/21
 * Doc-list page https://github.com/overview/overview-server/issues/3
 * Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
