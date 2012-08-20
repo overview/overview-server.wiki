@@ -42,4 +42,4 @@ Connect to the database:
 
 Delete database:
 
-    heroku pg:psql DATABASE
+    heroku pg:reset DATABASE
