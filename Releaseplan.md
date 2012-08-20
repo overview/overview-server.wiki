@@ -19,7 +19,7 @@ User authentication system introduced, with hardcoded user(s). Acceptance test f
 
 ## August 22
 User can see associated Document cloud project and start analysis on them.
-* Server: Login feature https://github.com/overview/overview-server/issues/2
+* [Jonas] Server: Server-side authentication https://github.com/overview/overview-server/issues/2
 * [Adam] Client: Let users log in 
 * [Adam] Client: delete document set https://github.com/overview/overview-server/issues/51 
 * Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
