@@ -23,7 +23,6 @@ User can see associated Document cloud project and start analysis on them.
 * [Adam] Client: Login on main page. Use bootstrap, proper page.
 * [Adam] Client: delete document set https://github.com/overview/overview-server/issues/51 
 * Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
-* Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 * [Adam] Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
 * [Adam,Jonas,Jonathan] Document set progress reporting / error handling / propagate state back to server / display for client https://github.com/overview/overview-server/issues/55 https://github.com/overview/overview-server/issues/58
 * Staging Server: https://github.com/overview/overview-server/issues/20
@@ -34,6 +33,7 @@ Users can create new accounts
 * Client: pretty new user registration page https://github.com/overview/overview-server/issues/41 
 * Client: pretty main page https://github.com/overview/overview-server/issues/39
 * Import from document cloud https://github.com/overview/overview-server/issues/21
+* Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## September 5
 * Undo  https://github.com/overview/overview-server/issues/18
