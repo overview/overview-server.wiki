@@ -21,7 +21,7 @@ Tags can be added, renamed, and removed. System can be deployed to staging serve
 User can see associated Document cloud project and start analysis on them.
 * [Jonas] Server: Server-side authentication https://github.com/overview/overview-server/issues/2
 * ✓ [Adam] Client: Login on main page. Use bootstrap, proper page.
-* [Adam] Client: delete document set https://github.com/overview/overview-server/issues/51 
+* ✓ [Adam] Client: delete document set https://github.com/overview/overview-server/issues/51 
 * Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
 * [Adam] Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
 * [Adam,Jonas,Jonathan] Document set progress reporting / error handling / propagate state back to server / display for client https://github.com/overview/overview-server/issues/55 https://github.com/overview/overview-server/issues/58
