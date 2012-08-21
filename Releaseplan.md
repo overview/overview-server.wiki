@@ -29,21 +29,21 @@ User can see associated Document cloud project and start analysis on them.
 
 ## August 29
 Users can create new accounts
-* Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
-* Client: pretty new user registration page https://github.com/overview/overview-server/issues/41 
-* Client: pretty main page https://github.com/overview/overview-server/issues/39
-* Import from document cloud https://github.com/overview/overview-server/issues/21
+* [Adam,Jonas] Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
+* [Adam] Client: pretty new user registration page https://github.com/overview/overview-server/issues/41 
+* [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
+* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## September 5
-* Undo  https://github.com/overview/overview-server/issues/18
-* Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
-* Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
+* [Adam,Jonas] Undo  https://github.com/overview/overview-server/issues/18
+* [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
+* [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
 * Visual design https://github.com/overview/overview-server/issues/52
 
 ## September 12
-* Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
-* Client: Style all pages https://github.com/overview/overview-server/issues/53
+* [Adam] Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
+* [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
 * Communicate via RabbitMQ, handling errors related to worker not completing a request. 
 
 ## September 19
