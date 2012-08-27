@@ -37,6 +37,8 @@ Users can create new accounts
 * Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## September 5
+* [Jonathan] Buy SSL certificate
+* [Jonas] Put SSL certificate onto server
 * [Adam,Jonas] Undo  https://github.com/overview/overview-server/issues/18
 * [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
