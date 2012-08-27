@@ -51,7 +51,6 @@ Users can create new accounts
 
 
 ### Unscheduled issues
-* DocSetView: selection term list https://github.com/overview/overview-server/issues/9
 * Intermittent NumberFormatException errors https://github.com/overview/overview-server/issues/36
 
 
