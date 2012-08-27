@@ -29,6 +29,7 @@ User can see associated Document cloud project and start analysis on them.
 ## August 29
 Users can create new accounts
 * [Adam] Client: tree view with pan and zoom https://github.com/overview/overview-server/issues/4
+* [Adam] Figure out emailing
 * [Adam,Jonas] Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
 * [Adam] Client: pretty new user registration page https://github.com/overview/overview-server/issues/41 
 * [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
