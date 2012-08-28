@@ -45,7 +45,6 @@ Users can create new accounts
 * Visual design https://github.com/overview/overview-server/issues/52
 
 ## September 12
-* [Adam] Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
 * [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
 * Communicate via RabbitMQ, handling errors related to worker not completing a request. 
 
@@ -54,7 +53,7 @@ Users can create new accounts
 
 
 ### Unscheduled issues
-* Intermittent NumberFormatException errors https://github.com/overview/overview-server/issues/36
+* [Adam] Client: concatenate CoffeeScript files https://github.com/overview/overview-server/issues/33
 
 
 ### Errors
