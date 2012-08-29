@@ -1,22 +1,6 @@
 # Steps to (approximately) replicate prototype functionality
 Roughly week-long iterations? Date indicates iteration end.
 
-
-## August 1
-* ✓ Complete model redesign, for node, selection, PersistentDocumentList queries
-* ✓ Server: API for /root, /nodes https://github.com/overview/overview-server/issues/11
-* ✓ Pretty document set list page https://github.com/overview/overview-server/issues/42
- 
-## August 8
-Tags can be added, renamed, and removed. System can be deployed to staging server.
-* ✓ Server: tags API https://github.com/overview/overview-server/issues/10
-* ✓ Worker: save generated trees to DB https://github.com/overview/overview-server/issues/50
-* ✓ Client: tagging UI https://github.com/overview/overview-server/issues/7  https://github.com/overview/overview-server/issues/8
-* ✓ Worker: retrieve document set asynchronously https://github.com/overview/overview-server/issues/31
-
-## August 15
-✓ User authentication system introduced, with hardcoded user(s). Acceptance test framework selected.
-
 ## August 22
 User can see associated Document cloud project and start analysis on them.
 * ✓ [Jonas] Server: Server-side authentication https://github.com/overview/overview-server/issues/2
