@@ -31,17 +31,17 @@ Users can create new accounts
 * ✓ [Adam] TreeView: mouse-wheel zoom https://github.com/overview/overview-server/issues/71
 * ✓ [Adam] TreeView: make scrollbar draggable https://github.com/overview/overview-server/issues/72
 * ✓ [Adam] TreeView: style scrollbar https://github.com/overview/overview-server/issues/73
-* [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
 * ✓ [Adam] Figure out emailing
 * [Adam,Jonas] Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
 * ✓ [Adam] Client: pretty new user registration page https://github.com/overview/overview-server/issues/41
-* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 * ✓ Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## September 5
 * [Jonathan] Buy SSL certificate
 * [Jonas] Put SSL certificate onto server
+* [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
 * [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
+* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 * [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
 * [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
