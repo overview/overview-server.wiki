@@ -28,9 +28,9 @@ User can see associated Document cloud project and start analysis on them.
 
 ## August 29
 Users can create new accounts
-* [Adam] TreeView: mouse-wheel zoom https://github.com/overview/overview-server/issues/71
-* [Adam] TreeView: make scrollbar draggable https://github.com/overview/overview-server/issues/72
-* [Adam] TreeView: style scrollbar https://github.com/overview/overview-server/issues/73
+* ✓ [Adam] TreeView: mouse-wheel zoom https://github.com/overview/overview-server/issues/71
+* ✓ [Adam] TreeView: make scrollbar draggable https://github.com/overview/overview-server/issues/72
+* ✓ [Adam] TreeView: style scrollbar https://github.com/overview/overview-server/issues/73
 * [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
 * ✓ [Adam] Figure out emailing
 * [Adam,Jonas] Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
