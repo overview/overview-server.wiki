@@ -34,7 +34,7 @@ Users can create new accounts
 * [Adam] Client: pretty new user registration page https://github.com/overview/overview-server/issues/41 
 * [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
 * [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
-* Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
+* ✓ Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## September 5
 * [Jonathan] Buy SSL certificate
