@@ -16,7 +16,7 @@ Users can create new accounts
 * ✓ [Adam] TreeView: make scrollbar draggable https://github.com/overview/overview-server/issues/72
 * ✓ [Adam] TreeView: style scrollbar https://github.com/overview/overview-server/issues/73
 * ✓ [Adam] Figure out emailing
-* [Adam,Jonas] Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
+* ✓ [Adam,Jonas] Server: Create "new login" feature https://github.com/overview/overview-server/issues/1
 * ✓ [Adam] Client: pretty new user registration page https://github.com/overview/overview-server/issues/41
 * ✓ Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
