@@ -36,7 +36,10 @@ Users can create new accounts
 ## September 12
 * [Adam,Jonas] Undo  https://github.com/overview/overview-server/issues/18
 * [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
+* [Adam] Style blog so it looks like overviewproject.org
+* [Jonathan] Make blog link back to overviewproject.org
 * Communicate via RabbitMQ, handling errors related to worker not completing a request. 
+
 
 ## September 19
 ## September 26
