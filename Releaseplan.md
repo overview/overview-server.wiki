@@ -20,7 +20,7 @@ Users can create new accounts
 * ✓ Create test document set, project, and account in DocumentCloud https://github.com/overview/overview-server/issues/27
 
 ## September 5
-* [Jonathan] Buy SSL certificate
+* ✓ [Jonathan] Buy SSL certificate
 * [Jonathan] Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
 * [Jonas] Put SSL certificate onto server
 * [Jonas] Ensure controllers redirect http calls to https on production server
