@@ -38,6 +38,7 @@ Users can create new accounts
 * [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
 * [Adam] Style blog so it looks like overviewproject.org
 * [Jonathan] Make blog link back to overviewproject.org
+* [Adam] Node descriptions on client https://github.com/overview/overview-server/issues/80
 * Communicate via RabbitMQ, handling errors related to worker not completing a request. 
 
 
