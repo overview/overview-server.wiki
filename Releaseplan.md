@@ -6,7 +6,6 @@ User can see associated Document cloud project and start analysis on them.
 * ✓ [Jonas] Server: Server-side authentication https://github.com/overview/overview-server/issues/2
 * ✓ [Adam] Client: Login on main page. Use bootstrap, proper page.
 * ✓ [Adam] Client: delete document set https://github.com/overview/overview-server/issues/51 
-* Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
 * [✓ Adam,Jonas,Jonathan] Document set progress reporting / error handling / propagate state back to server / display for client https://github.com/overview/overview-server/issues/55 https://github.com/overview/overview-server/issues/58 https://github.com/overview/overview-server/issues/65
 * ✓ [Jonas] Staging Server: https://github.com/overview/overview-server/issues/20
 
@@ -22,6 +21,7 @@ Users can create new accounts
 
 ## September 5
 * [Jonathan] Buy SSL certificate
+* [Jonathan] Worker: generate node descriptions https://github.com/overview/overview-server/issues/57
 * [Jonas] Put SSL certificate onto server
 * [Jonas] Ensure controllers redirect http calls to https on production server
 * [Jonas] Get confirmation email working on overviewproject.org
