@@ -23,6 +23,8 @@ Users can create new accounts
 ## September 5
 * [Jonathan] Buy SSL certificate
 * [Jonas] Put SSL certificate onto server
+* [Jonas] Ensure controllers redirect http calls to https on production server
+* [Jonas] Get confirmation email working on overviewproject.org
 * [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
 * [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
 * [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
