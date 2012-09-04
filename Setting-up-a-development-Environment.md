@@ -32,7 +32,6 @@ More specifically,
 * create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter password 'overview'
 * create the Overview dev db, owned by that user: `createdb -h localhost overview-dev --owner=overview`
 * create the Overview test db, also owned by overview: `createdb -h localhost overview-test --owner=overview`
-* enable crypto support (for user passwords) in both dbs. As postgres superuser, run: `echo "CREATE EXTENSION pgcrypto;" | psql overview-dev && echo "CREATE EXTENSION pgcrypto;" | psql overview-test`
 
 ## Eclipse setup
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
