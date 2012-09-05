@@ -25,24 +25,24 @@ Users can create new accounts
 * [Jonas] Put SSL certificate onto server
 * [Jonas] Ensure controllers redirect http calls to https on production server
 * [Jonas] Get confirmation email working on overviewproject.org
-* [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
-* [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
-* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
+* ✓ [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
+* [✓ Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
+
+## September 12
+* [Jonathan] Make blog link back to overviewproject.org
+* [Adam] Visual design https://github.com/overview/overview-server/issues/52
+* [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
 * [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
 * [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
-* Visual design https://github.com/overview/overview-server/issues/52
-
-## September 12
-* [Adam,Jonas] Undo  https://github.com/overview/overview-server/issues/18
-* [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
-* [Adam] Style blog so it looks like overviewproject.org
-* [Jonathan] Make blog link back to overviewproject.org
-* [Adam] Node descriptions on client https://github.com/overview/overview-server/issues/80
+* [Adam] Client: node descriptions https://github.com/overview/overview-server/issues/80
+* [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
 * Communicate via RabbitMQ, handling errors related to worker not completing a request. 
 
-
 ## September 19
+* [Adam] Style blog so it looks like overviewproject.org
+* [Adam,Jonas] Undo  https://github.com/overview/overview-server/issues/18
+
 ## September 26
 
 
