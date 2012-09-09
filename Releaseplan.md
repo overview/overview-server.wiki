@@ -31,9 +31,9 @@ Users can create new accounts
 * [Jonathan] Make blog link back to overviewproject.org
 * [Jonathan] Worker: generate node/doc descriptions https://github.com/overview/overview-server/issues/57
 * [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
-* [Adam] display node descriptions
-* [Adam] display document descriptions
-* Communicate via RabbitMQ, handling errors related to worker not completing a request. 
+* [Adam] TreeView: display node descriptions https://github.com/overview/overview-server/issues/80
+* [Adam] Doclist: display document descriptions https://github.com/overview/overview-server/issues/106
+* [Jonas] Worker: save node and document descriptions to DB  https://github.com/overview/overview-server/issues/105
 
 ## September 19
 * [Adam] Visual design https://github.com/overview/overview-server/issues/52
@@ -43,4 +43,3 @@ Users can create new accounts
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
 * [Adam] Client: node descriptions https://github.com/overview/overview-server/issues/80
 * [Adam] Style blog so it looks like overviewproject.org
-
