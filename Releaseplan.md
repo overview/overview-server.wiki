@@ -25,7 +25,6 @@ Users can create new accounts
 * [Jonas] Ensure controllers redirect http calls to https on production server
 * [Jonas] Get confirmation email working on overviewproject.org
 * ✓ [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
-* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 
 ## September 12
 * [Jonathan] Make blog link back to overviewproject.org
@@ -34,6 +33,7 @@ Users can create new accounts
 * [Adam] TreeView: display node descriptions https://github.com/overview/overview-server/issues/80
 * [Adam] Doclist: display document descriptions https://github.com/overview/overview-server/issues/106
 * [Jonas] Worker: save node and document descriptions to DB  https://github.com/overview/overview-server/issues/105
+* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 
 ## September 19
 * [Adam] Visual design https://github.com/overview/overview-server/issues/52
