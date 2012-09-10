@@ -41,3 +41,4 @@ Users can create new accounts
 * [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
 * [Adam] Style blog so it looks like overviewproject.org
+* [Adam] Test DocumentCloud import with IE9
