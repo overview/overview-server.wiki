@@ -31,7 +31,6 @@ Users can create new accounts
 * [Jonathan] Worker: generate node/doc descriptions https://github.com/overview/overview-server/issues/57
 * [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
 * [Adam] TreeView: display node descriptions https://github.com/overview/overview-server/issues/80
-* [Adam] Doclist: display document descriptions https://github.com/overview/overview-server/issues/106
 * [Jonas] Worker: save node and document descriptions to DB  https://github.com/overview/overview-server/issues/105
 * [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 
