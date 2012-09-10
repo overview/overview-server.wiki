@@ -41,5 +41,4 @@ Users can create new accounts
 * [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
 * [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
-* [Adam] Client: node descriptions https://github.com/overview/overview-server/issues/80
 * [Adam] Style blog so it looks like overviewproject.org
