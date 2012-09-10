@@ -21,20 +21,21 @@ Users can create new accounts
 
 ## September 5
 * ✓ [Jonathan] Buy SSL certificate
-* [✓ Jonas] Put SSL certificate onto server
-* [Jonas] Ensure controllers redirect http calls to https on production server
-* [Jonas] Get confirmation email working on overviewproject.org
+* ✓ [Jonas] Put SSL certificate onto server
+* ✓ [Jonas] Ensure controllers redirect http calls to https on production server
+* ✓ [Jonas] Get confirmation email working on overviewproject.org
 * ✓ [Adam] TreeView: show tag counts https://github.com/overview/overview-server/issues/74
 
 ## September 12
-* [Jonathan] Make blog link back to overviewproject.org
-* [Jonathan] Worker: generate node/doc descriptions https://github.com/overview/overview-server/issues/57
+* ✓ [Jonathan] Worker: generate node/doc descriptions https://github.com/overview/overview-server/issues/57
 * [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
 * [Adam] TreeView: display node descriptions https://github.com/overview/overview-server/issues/80
 * [Jonas] Worker: save node and document descriptions to DB  https://github.com/overview/overview-server/issues/105
 * [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
-
+* [Jonas] Import stress testing -- multiple accounts, out of memory errors
+ 
 ## September 19
+* [Jonathan] Make blog link back to overviewproject.org
 * [Adam] Visual design https://github.com/overview/overview-server/issues/52
 * [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
 * [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
