@@ -65,6 +65,12 @@
 1. Cross scripting 
 1. Use http
 
+### Hosting
+1. Redirects to https://www.overviewproject.org
+    1. overview-project.org
+    1. overview-project.com
+    1. overviewproject.com
+    1. www variants
 
 ### Main flow
 1. Login 
