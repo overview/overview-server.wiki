@@ -64,6 +64,7 @@
 1. Direct database access
 1. Cross scripting 
 1. Use http
+1. All urls lead to login page if not logged in (except /register)
 
 ### Hosting
 1. Redirects to https://www.overviewproject.org
