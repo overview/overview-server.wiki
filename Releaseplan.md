@@ -16,7 +16,7 @@ Roughly week-long iterations? Date indicates iteration end.
 
 ## September 12
 * ✓ [Jonathan] Worker: generate node/doc descriptions https://github.com/overview/overview-server/issues/57
-* [Jonas] Worker: save node and document descriptions to DB  https://github.com/overview/overview-server/issues/105
+* ✓ [Jonas] Worker: save node and document descriptions to DB  https://github.com/overview/overview-server/issues/105
 * [Jonas] Import stress testing -- multiple accounts, out of memory errors
 
 ## September 5
