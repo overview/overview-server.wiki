@@ -2,6 +2,70 @@
 
 (A start. More detail is needed)
 
+### Registration
+1. Invalid registration
+    1. Bad email format
+    1.Weak password
+    1. Mismatched passwords
+1. Valid registration
+    1. New email
+    1. Previously registered email
+
+### Confirmation
+1. Click on link in email
+1. Paste in token in form
+1. Invalid token
+1. Previously confirmed token
+
+### Login
+1. Non-existing account
+1. Bad password
+1. Unconfirmed account
+1. Unconfirmed account with bad password
+
+### DocumentSet management
+1. Import public document set
+1. Import private document set
+1. Advanced query
+1. Delete imported document set
+1. Queue multiple imports
+1. Delete NOT_STARTED imports
+1. Delete IN_PROGRESS imports
+
+### DocumentSet View
+1. Open Nodes
+1. Select Nodes
+1. View public documents
+1. View private documents
+1. Add tags to nodes
+1. Remove tags from nodes
+1. Add tags to documents
+1. Remove tags from documents
+1. Select tags
+
+### Mixables
+1. Multiple concurrent users
+    1. Importing document sets
+    1. Deleting document sets
+    1. Viewing document sets
+1. View different document sets in multiple windows
+1. View the same document set in different windows
+    1. Add tags
+    1. Remove tags
+1. View the same list of document sets in different windows
+    1. Import document sets
+    1. Delete document sets
+
+### Security
+1. View other documentsets and documents via direct http calls
+1. Register accounts with improper emails and weak password
+1. DoS attack
+1. SQL insertion in fields
+1. Direct database access
+1. Cross scripting 
+1. Use http
+
+
 ### Main flow
 1. Login 
 1. Try different queries: Giraffe, Gorilla, Cousin (~800 docs), Sister (~2,000 docs).
