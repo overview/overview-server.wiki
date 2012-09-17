@@ -6,7 +6,6 @@
 
 ## Local postgresql db
 
-
 ### On Mac OS X
 Basically, follow the directions at http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x .
 More specifically,
@@ -22,7 +21,6 @@ More specifically,
 * start postgres: `pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start`. Maybe set this to run on login, as the link above describes for mac.
 * You may want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
 
-
 ### On Ubuntu
 * `sudo apt-get install postgresql-9.1`
 * To start postgres: `sudo /etc/init.d/postgresql start`
@@ -33,7 +31,14 @@ More specifically,
 * create the Overview dev db, owned by that user: `createdb -h localhost overview-dev --owner=overview`
 * create the Overview test db, also owned by overview: `createdb -h localhost overview-test --owner=overview`
 
-## Eclipse setup
+## Developing
+
+### On the command-line
+
+* Run `play test` to run unit-tests
+* Run `play run` to run the website, which will listen at http://localhost:9000
+
+### On Eclipse
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
 * The Scala IDE Set Diagnostic tool may recommend increasing memory. See http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse for details. To edit eclipse.ini, right click on the Eclipse icon and select "Show Package Contents". Eclipse.ini is in the Contents/MacOS folder.
 * Run `play compile`
