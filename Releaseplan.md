@@ -3,7 +3,7 @@ Roughly week-long iterations? Date indicates iteration end.
 
 ## September 19
 * [Jonathan] Make blog link back to overviewproject.org
-* [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
+* ✓ [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
 * [Adam] TreeView: display node descriptions https://github.com/overview/overview-server/issues/80
 * [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
 * [Adam] Visual design https://github.com/overview/overview-server/issues/52
