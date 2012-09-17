@@ -24,7 +24,7 @@ More specifically,
 
 
 ### On Ubuntu
-* `sudo apt-get install postgresql-9.1 postgresql-contrib-9.1`
+* `sudo apt-get install postgresql-9.1`
 * To start postgres: `sudo /etc/init.d/postgresql start`
 * The installation creates a 'postgres' superuser
 
