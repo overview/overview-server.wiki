@@ -5,10 +5,10 @@ Roughly week-long iterations? Date indicates iteration end.
 * [Jonathan] Make blog link back to overviewproject.org
 * ✓ [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
 * ✓ [Adam] TreeView: display node descriptions https://github.com/overview/overview-server/issues/80
-* [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
-* [Adam] Visual design https://github.com/overview/overview-server/issues/52
-* [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
-* [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
+* ✓ [Adam,Jonas] Import from document cloud https://github.com/overview/overview-server/issues/21
+* ✓ [Adam] Visual design https://github.com/overview/overview-server/issues/52
+* ✓ [Adam] Client: Style all pages https://github.com/overview/overview-server/issues/53
+* ✓ [Adam] Client: pretty main page https://github.com/overview/overview-server/issues/39
 * ✓ [Adam] Client: Add nav bar to all pages https://github.com/overview/overview-server/issues/54
 * [Adam] Client: basic help and contact page page https://github.com/overview/overview-server/issues/43
 * [Adam] Style blog so it looks like overviewproject.org
