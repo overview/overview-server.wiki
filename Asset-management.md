@@ -23,3 +23,13 @@ Play fails these:
 * The ability to refer to a .png file within .less files
 * Bundling/minifying CoffeeScript.
 * Web server compatibility. Web servers are expected to ask Play to serve up the files. This is a waste of Play threads.
+
+### Jammit
+
+Jammit is a nontrivial Ruby gem and program. It relies on Yaml configuration files.
+
+In its Ruby incarnation, it fails at having a simple development workflow and simple deployment workflow. Instead we would need a "code-compile-run" loop in development and an extra SBT step in production (probably using JRuby).
+
+### Custom code
+
+SBT allows plugins for this sort of thing, and people have written CoffeeScript/Less plugins. For our specific needs, we'd need to write something custom.
