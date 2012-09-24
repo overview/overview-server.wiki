@@ -18,4 +18,5 @@ Welcome to the overview-server wiki!
 * [[Unit Testing]]
 * [[Security]]
 * [[Asset management]]
+* [[Internationalization]] (also known as "i18n")
 * [[June 2012 Design Meeting]]
