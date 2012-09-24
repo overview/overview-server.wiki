@@ -17,5 +17,5 @@ Welcome to the overview-server wiki!
 * [[SQL]]
 * [[Unit Testing]]
 * [[Security]]
+* [[Asset management]]
 * [[June 2012 Design Meeting]]
-
