@@ -7,6 +7,8 @@ Welcome to the overview-server wiki!
 * [[Setting up a development environment]]
 * [[Heroku commands]]
 * [[Deployment Process]]
+    * [[Tagging Policy]]
+    * [[Manual Integration Tests]]
 
 ## Design documents
 * [[User Stories]]
