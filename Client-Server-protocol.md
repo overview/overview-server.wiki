@@ -3,7 +3,7 @@
 We'll introduce some shortcuts here, rather than type out tons of JSON
 
     <doclist>: { docids: [ ... ], n: 53 }
-    <tag>: { id: 13, name: "foo", doclist: <doclist> } (The ID is to avoid repeating strings)
+    <tag>: { id: 13, name: "foo", color: "#01fa02", doclist: <doclist> } (The ID is to avoid repeating strings)
     <document>: { id: "...", title: "...", tagids: [ ... ] } 
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], tagcounts: { "17": 32, ... }, description: "..." }
     <selection>: { tagids: [ ... ], nodeids: [ ... ], docids: [ ... ] }
@@ -22,10 +22,9 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
      => { num_added: 4, tag: <tag>, documents: [ <document>, ... ] }
     POST /tags/:tag/remove?tags=...&nodes=...&documents=... (POST parameters)
     => { num_removed: 4, tag: <tag>, documents: [ <document>, ... ] }
+    POST /tags/:tag?name=name2&color=#cabfd3 (POST parameters)
+    => <tag>
     POST /tags/:tag/node-counts?nodes=... (it should be GET, but the URL would be too long)
     => [ 1, 10000, 2, 2321, 3, 3124 ] (pairs of nodeid -> count)
-    POST /tags/:tag
-      (name: "name2", color: "#cabfd3")
-    => { id: 4, name: "name2", color: "#cabfd3" }
     DELETE /tags/:tag
     => { id: 4, name: "tag", color: "#cabfd3" }
