@@ -4,11 +4,12 @@
 * The staging and production servers need to be added as git remote repositories:
 
          git remote add heroku git@heroku.com:overview.git 
-         git remote add stagin git@heroku.com:overview-test.git
+         git remote add staging git@heroku.com:overview-test.git
 
 * We need to figure out how to backup the databases: https://devcenter.heroku.com/articles/pgbackups
 
 ## Deploy on Staging Server
+1. Tag the release using the [[Tagging Policy]]
 1. If you want to delete the database: `heroku pg:reset DATABASE`
 1. Push the code to the server: `git push staging master`
 1. Start up the worker dyno: `heroku ps:scale worker=1 --app overview-test`
