@@ -5,7 +5,7 @@
 ### Registration
 1. Invalid registration
     1. Bad email format
-    1.Weak password
+    1. Weak password
     1. Mismatched passwords
 1. Valid registration
     1. New email
