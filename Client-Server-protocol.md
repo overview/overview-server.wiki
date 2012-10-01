@@ -25,7 +25,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     => { num_removed: 4, tag: <tag>, documents: [ <document>, ... ] }
 
     DELETE /documentset/:id/tags/:tag 
-    => ?
+    => { id: 4, name: "tag", color: "#cabfd3" }
 
     POST /tags/:tag/node-counts?nodes=... (it should be GET, but the URL would be too long)
     => [ 1, 10000, 2, 2321, 3, 3124 ] (pairs of nodeid -> count)
