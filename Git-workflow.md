@@ -3,10 +3,10 @@
 * Maintain a coherent commit history
 
 ### Principles
-1. Commit early and often.  By committing as soon as your unit-tests pass, you establish a baseline to which you can return in case the next step in development crashes and burn. The baseline gives you freedom to explore and try new approaches, without worrying about destroying working code. Frequent commits also makes it easier to determine which code change introduced a bug (see [git bisect](http://git-scm.com/book/en/Git-Tools-Debugging-with-Git)).
+1. Commit early and often.  By committing as soon as your unit-tests pass, you establish a baseline to which you can return in case the next step in development crashes and burns. The baseline gives you freedom to explore and try new approaches, without worrying about destroying working code. Frequent commits also makes it easier to determine which code change introduced a bug (see [git bisect](http://git-scm.com/book/en/Git-Tools-Debugging-with-Git)).
 1. Maintain a deployable master branch. Being able to checkout the latest version of the code and get a working system is a good thing.
-1. Develop on a branch. Separating your in-progress development helps to keep the master branch clean and makes it easier to work on different features concurrently. 
-1. Use `rebase` rather than `pull` or `merge`. Rebase will insert any new code in the repository in your local copy, and then apply your changes. Using `rebase` ensures that all your commits stay grouped together, making the git commit history easier to comprehend. Using `merge` may intermingle commits from different developers, making the history less understandable. While developing, `fetch` and `rebase` frequently, to minimize the difference between your development branch and master.
+1. Develop on a branch (usually a local branch). Separating your in-progress development helps to keep the master branch clean and makes it easier to work on different features concurrently. 
+1. Use `rebase` rather than `pull` or `merge`. Rebase will insert any new code from the repository into your local copy and then apply your changes. Using `rebase` ensures that all your commits stay grouped together, making the git commit history easier to comprehend. Using `merge` may intermingle commits from different developers, making the history less understandable. While developing, `fetch` and `rebase` frequently, to minimize the difference between your development branch and master.
 1. When ready to push your changes to the repository, merge the development branch with the local master, and then push the code. 
 
 ### Examples
