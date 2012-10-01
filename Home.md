@@ -5,6 +5,7 @@ Welcome to the overview-server wiki!
 
 ## Hopefully useful documentation
 * [[Setting up a development environment]]
+* [[Git Workflow]]
 * [[Heroku commands]]
 * [[Deployment Process]]
     * [[Tagging Policy]]
