@@ -13,7 +13,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     GET /tree/root
     => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
 
-    GET /tree/nodes?root=ROOT&minsize=MINSIZE&depth=DEPTH
+    GET /tree/nodes/:id
     => { nodes: [ <node>, ... ], documents: [ <document>, ... ] }
 
     GET /documents?tags=...,...,...&nodes=2,3,4&start=20
