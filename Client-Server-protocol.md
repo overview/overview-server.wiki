@@ -8,12 +8,12 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], tagcounts: { "17": 32, ... }, description: "..." }
     <selection>: { tagids: [ ... ], nodeids: [ ... ], docids: [ ... ] }
 
-## API (mostly within /documentsets/[id])
+## API (all within /documentsets/:id])
 
-    GET /root
+    GET /tree/root
     => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
 
-    GET /nodes?root=ROOT&minsize=MINSIZE&depth=DEPTH
+    GET /tree/nodes?root=ROOT&minsize=MINSIZE&depth=DEPTH
     => { nodes: [ <node>, ... ], documents: [ <document>, ... ] }
 
     GET /documents?tags=...,...,...&nodes=2,3,4&start=20
