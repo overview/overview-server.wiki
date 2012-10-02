@@ -4,7 +4,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
 
     <doclist>: { docids: [ ... ], n: 53 }
     <tag>: { id: 13, name: "foo", color: "#01fa02", doclist: <doclist> } (The ID is to avoid repeating strings)
-    <document>: { id: "...", title: "...", tagids: [ ... ] } 
+    <document>: { id: "...", title: "...", tagids: [ ... ], nodeids: [ ... ] } 
     <node>: { id: 1, doclist: <doclist>, children: [ 2, 3, ... ], tagcounts: { "17": 32, ... }, description: "..." }
     <selection>: { tagids: [ ... ], nodeids: [ ... ], docids: [ ... ] }
 
