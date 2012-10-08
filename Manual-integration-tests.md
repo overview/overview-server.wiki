@@ -42,6 +42,9 @@
 1. Add tags to documents
 1. Remove tags from documents
 1. Select tags
+1. Rename tags
+1. Change tag color
+1. Delete tags
 
 ### Mixables
 1. Multiple concurrent users
