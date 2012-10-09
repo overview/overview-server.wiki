@@ -12,8 +12,11 @@ Welcome to the overview-server wiki!
     * [[Manual Integration Tests]]
 
 ## Design documents
+
 * [[User Stories]]
 * [[Client server protocol]]
+* [[Transaction model]]
+** [[Deltas]]
 * [[Archictectural Issues|Architecture]]
 * [[Cross-cutting concerns]]
 * [[Coding Style]]
