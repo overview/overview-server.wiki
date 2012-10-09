@@ -1,6 +1,8 @@
 # Steps to (approximately) replicate prototype functionality
 Roughly week-long iterations? Date indicates iteration end.
 
+**We've moved to Trello.** https://trello.com/board/overview-feature-planning/505bcefa33b66cd2162519be
+
 ## September 19
 * [Jonathan] Make blog link back to overviewproject.org
 * ✓ [Adam] TreeView: try pretty-printing https://github.com/overview/overview-server/issues/75
