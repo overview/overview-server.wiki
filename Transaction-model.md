@@ -11,3 +11,5 @@ The **model** is all the data in a single document set. It is too _big_ to be co
 We alter the model (client, server or complete) via a **transaction** (**client transaction**, **server transaction** and **database transaction**). Conceptually, transactions are applied to models one-at-a-time, that is, in serial. So each transaction brings a model from one **version** to the next.
 
 Transactions behave differently in the client, server and database. They all share the concept of a **delta**, which contains all the information we need to transition the model from one version to another.
+
+A delta can be too large for the client to transmit to the server and too large for the server to transmit to the database. (Tagging 5 million documents, each with an 8-byte ID, will consume 40MB.) So we introduce the notion of a **compressed delta**, which is quick to transmit (i.e., "add tag 3 to node 7"), and a **expanded delta**, which is what the database works with.
