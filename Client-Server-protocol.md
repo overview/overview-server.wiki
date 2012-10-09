@@ -14,6 +14,8 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
     GET /tree/nodes/:id
     => { nodes: [ <node>, ... ], documents: [ <document>, ... ] }
+    POST /tree/nodes/:id?description=... (POST parameters)
+    => { node: <node> }
 
     GET /documents?tags=...,...,...&nodes=2,3,4&start=20
     => { documents: [ <document>, ... ], total_items: 55 }
