@@ -16,7 +16,7 @@ Welcome to the overview-server wiki!
 * [[User Stories]]
 * [[Client server protocol]]
 * [[Transaction model]]
-** [[Deltas]]
+  * [[Deltas]]
 * [[Archictectural Issues|Architecture]]
 * [[Cross-cutting concerns]]
 * [[Coding Style]]
