@@ -18,6 +18,8 @@ Compressed:
 
 Expanded: (same)
 
+Inverted: (same)
+
 ## Tags
 
 ### tag-edit
@@ -29,6 +31,8 @@ Compressed:
     { tagid: <Int>, name: <String>, color: <7-char hex String> }
 
 Expanded: (same)
+
+Inverted: (same)
 
 ### tag-add
 
@@ -46,6 +50,8 @@ Expanded:
 
     { tagid: <Int>, docids: [<Int>] }
 
+Inverted: (same)
+
 ### tag-remove
 
 Removes a tag from some documents.
@@ -57,3 +63,19 @@ Compressed:
 Expanded:
 
     { tagid: <Int>, docids: [<Int>] }
+
+Inverted: (same)
+
+### tag-delete
+
+Deletes a tag.
+
+Compressed:
+
+    { tagid: <Int> }
+
+Expanded: (same)
+
+Inverted:
+
+    { tagid: <Int>, name: <String>, color: <7-char hex String> }
