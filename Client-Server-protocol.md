@@ -10,7 +10,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
 
 ## API (all within /documentsets/:id])
 
-    GET /tree/root
+    GET /tree/nodes
     => { nodes: [ <node>, ... ], tags: [ <tag>, ... ], documents: [ <document>, ... ] }
     GET /tree/nodes/:id
     => { nodes: [ <node>, ... ], documents: [ <document>, ... ] }
