@@ -8,7 +8,7 @@ To recap from [[Transaction model]]: a delta brings the model (either on the ser
 
 These are deltas that can be applied to a node.
 
-### Edit
+### node-edit
 
 Renames a node.
 
@@ -20,7 +20,7 @@ Expanded: (same)
 
 ## Tags
 
-### Edit
+### tag-edit
 
 Changes a tag's name and color.
 
@@ -30,7 +30,7 @@ Compressed:
 
 Expanded: (same)
 
-### Apply a tag
+### tag-add
 
 Adds a tag to some documents.
 
@@ -46,7 +46,7 @@ Expanded:
 
     { tagid: <Int>, docids: [<Int>] }
 
-### Remove a tag
+### tag-remove
 
 Removes a tag from some documents.
 
