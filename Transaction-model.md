@@ -59,24 +59,25 @@ A transaction involves a delta. For details on what data these deltas contain, s
 
 ### Client transactions
 
-The client maintains a **trunk** version and an **outbox**. Combined, they create a **divergent version**.
+The client maintains a **trunk** version and an **outbox**. Combined, they create a **divergent version**. It also maintains a client-side **delta archive**, which comes in handy for undo operations.
 
 When the user makes a change, the client:
 
-1. Creates a delta, attaching a GUID
+1. Creates a delta, creating and attaching a GUID (which must be globally unique)
 2. Expands the delta
 3. Applies the expanded delta to its divergent version
 4. Adds the expanded delta to the outbox
 5. Sends the compressed delta to the server
 
-When the server broadcasts a delta to the client, it will contain a version number. The client:
+When the server broadcasts a delta to the client, it will contain a version number and the GUID. The client:
 
 1. (optimization) Compares the delta's GUID with the first GUID in the outbox. Removes the item from the outbox and returns, if they are equal.
 2. Inverts all expanded deltas in the outbox and applies them all to the divergent version (returning the divergent version to trunk, temporarily)
 3. Expands the delta from the server
 4. Applies the expanded delta to its divergent version (trunk), updating trunk
-5. Updates the trunk version number
-6. For each delta in the outbox, re-expands the delta (re-storing it in the outbox) and re-applies it
+5. Adds the expanded delta and its GUID to the delta archive
+6. Updates the trunk version number
+7. For each delta in the outbox, re-expands the delta (re-storing it in the outbox) and re-applies it
 
 The client can tell when the server is not up to speed with the latest changes, by checking the length of the outbox.
 
@@ -110,3 +111,31 @@ After a database transaction is complete, the server must broadcast the result t
 3. The database responds with an ordered list of (version number, client GUID, compressed delta)
 4. The server returns the list to the client
 5. The client handles each delta
+
+## Undo
+
+For undo, the client needs a bit more machinery:
+
+* An **undo list**, a list which only stores the user's own deltas. (This mimics the outbox more than it does the delta archive.)
+* An **undo list pointer**, which helps us manage "redo" as well.
+
+When the client performs a transaction, it:
+
+1. Truncates the undo list, removing everything after the undo list pointer
+2. Appends the expanded delta and its GUID to the undo list
+3. Increments the undo list pointer
+
+When the user hits "undo", the client:
+
+1. Creates a compressed delta for the "undo" action, which consists of the GUID of the delta the undo list pointer points to
+2. Decrements the undo pointer
+3. Follows the steps in "client transactions"
+
+When the user hits "redo", the client:
+
+1. Returns, if the undo list pointer points to the end of the list
+2. Increments the undo pointer
+3. Creates a compressed delta for the "redo" action, which consists of the GUID of the delta the undo list pointer points to
+4. Follows the steps in "client transactions"
+
+When the client receives a (compressed) "undo" or "redo" delta, it applies it in the same manner as it would any other delta the server broadcasts. It refers to its delta archive to expand it.
