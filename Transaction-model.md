@@ -52,7 +52,7 @@ It's not too hard to expand this into broad error-handling policy, too:
 
 If the client can't connect to the server, the user will be notified; if the server can't connect to the database, the user can be notified, as well. If the server can't broadcast to clients, the client can detect the issue (by polling, for instance) and notify the user.
 
-== Transactions on client, server and database
+## Transactions on client, server and database
 
 A transaction involves a delta. For details on what data these deltas contain, see [[Deltas]].
 
