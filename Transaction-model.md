@@ -10,7 +10,7 @@ The **model** is all the data in a single document set. It is too _big_ to be co
 
 We alter the model (client, server or complete) via a **transaction** (**client transaction**, **server transaction** and **database transaction**). Conceptually, transactions are applied to models one-at-a-time, that is, in serial. So each transaction brings a model from one **version** to the next. A version is a snapshot of the complete model; for each complete version, each client will hold a **client version**, which is a subset of the complete version.
 
-As users edit the model, client versions will diverge from server versions. On the client, we have the concept of a **trunk** version, which is what the client version would look like if no edits were ever made by the user.
+As users edit the model, client versions will diverge from server versions. On the client, we have the concept of a **trunk** version, which is what the client version would look like if no edits were ever made by the user, and a **divergent version**, which is what the user wants the trunk version to become.
 
 Transactions behave differently in the client, server and database. They all share the concept of a **delta**, which contains all the information we need to transition the model from one version to another.
 
@@ -20,7 +20,7 @@ A compressed delta can only be expanded when it is combined with a version.
 
 An expanded delta can be **inverted**, which gives "undo" behavior. A compressed delta cannot be inverted (because it would depend upon the version it means to revert to).
 
-We can also categorize deltas as **client delta**, **server delta** and **database delta**. (Client deltas and server deltas are always compressed; database deltas can be both.)
+We can also categorize deltas as **client delta**, **server delta** and **database delta**. (Server deltas are always compressed; client and database deltas can be both, but they cannot be transmitted when expanded.)
 
 There will be lots of deltas flying around in the rest of this page, as tricky chains of events play out. Remember that each delta can be traced back to one action on a client.
 
@@ -46,8 +46,9 @@ We can combine these requirements to make more design decisions explicit:
 
 It's not too hard to expand this into broad error-handling policy, too:
 
-* (_No logical errors_) Because transactions are write-only, they never throw errors.
-* (_Programmer errors_) If a delta fails to apply correctly, it will not be applied to the database.
+* (_No logical errors_) Because transactions are write-only, the database cannot throw errors.
+* (_No user errors_) Because the database cannot throw errors, the user cannot *cause* errors. Everything the user does is accepted. (The client may provide interaction before creating a delta--such as an "are you sure?"--and the server may throw an error if a buggy client generates a syntactically incorrect delta.)
+* (_Programmer errors_) If a delta fails to apply correctly in its entirety, it will not be applied at all.
 * (_Connection errors_) If the client fails to communicate to the server, the server fails to communicate to the database, or the server fails to broadcast to clients, the affected transactions will stall.
 
 If the client can't connect to the server, the user will be notified; if the server can't connect to the database, the user can be notified, as well. If the server can't broadcast to clients, the client can detect the issue (by polling, for instance) and notify the user.
@@ -56,4 +57,56 @@ If the client can't connect to the server, the user will be notified; if the ser
 
 A transaction involves a delta. For details on what data these deltas contain, see [[Deltas]].
 
-[ to be completed... ]
+### Client transactions
+
+The client maintains a **trunk** version and an **outbox**. Combined, they create a **divergent version**.
+
+When the user makes a change, the client:
+
+1. Creates a delta, attaching a GUID
+2. Expands the delta
+3. Applies the expanded delta to its divergent version
+4. Adds the expanded delta to the outbox
+5. Sends the compressed delta to the server
+
+When the server broadcasts a delta to the client, it will contain a version number. The client:
+
+1. (optimization) Compares the delta's GUID with the first GUID in the outbox. Removes the item from the outbox and returns, if they are equal.
+2. Inverts all expanded deltas in the outbox and applies them all to the divergent version (returning the divergent version to trunk, temporarily)
+3. Expands the delta from the server
+4. Applies the expanded delta to its divergent version (trunk), updating trunk
+5. Updates the trunk version number
+6. For each delta in the outbox, re-expands the delta (re-storing it in the outbox) and re-applies it
+
+The client can tell when the server is not up to speed with the latest changes, by checking the length of the outbox.
+
+This loop can be run on a batch of deltas at a time, for an enormous speedup. Remember to apply step 1 to every incoming delta.
+
+### Server transactions
+
+When the client submits a compressed delta (or list of compressed deltas), the server:
+
+1. Checks that the user has access to the given document set
+2. Validates the delta for syntax and semantics (not checking anything on the database)
+3. Transcribes the compressed delta to a compressed delta in a format the database understands (e.g., an SQL instruction)
+4. Submits the delta to the database
+5. Returns "Ok"
+
+### Database transactions
+
+When the server submits a compressed delta to the database, the database:
+
+1. Expands the delta
+2. Applies the expanded delta to the complete version
+3. Increments the **complete version number** (a natural number starting at 0)
+4. Stores the compressed delta, the expanded delta, the client's GUID and the complete version number in the **delta archive**
+
+## Broadcasts
+
+After a database transaction is complete, the server must broadcast the result to clients. For now, we do this by polling:
+
+1. The client polls the server for changes, sending its trunk version number
+2. The server queries the database for all compressed deltas with a higher version number, in order
+3. The database responds with an ordered list of (version number, client GUID, compressed delta)
+4. The server returns the list to the client
+5. The client handles each delta
