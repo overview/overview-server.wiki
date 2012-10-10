@@ -54,6 +54,6 @@ If the client can't connect to the server, the user will be notified; if the ser
 
 == Transactions on client, server and database
 
-A transaction involves a delta. For details on what data these deltas contain, see [[Transaction deltas]].
+A transaction involves a delta. For details on what data these deltas contain, see [[Deltas]].
 
 [ to be completed... ]
