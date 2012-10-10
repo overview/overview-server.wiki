@@ -26,6 +26,8 @@ There will be lots of deltas flying around in the rest of this page, as tricky c
 
 ## The challenge
 
+(This is the "why". Skip this section to arrive at the "how".)
+
 We want a collaborative workspace with undo. That means:
 
 * (_Multiple clients_) Many users, all editing at once
@@ -49,3 +51,9 @@ It's not too hard to expand this into broad error-handling policy, too:
 * (_Connection errors_) If the client fails to communicate to the server, the server fails to communicate to the database, or the server fails to broadcast to clients, the affected transactions will stall.
 
 If the client can't connect to the server, the user will be notified; if the server can't connect to the database, the user can be notified, as well. If the server can't broadcast to clients, the client can detect the issue (by polling, for instance) and notify the user.
+
+== Transactions on client, server and database
+
+A transaction involves a delta. For details on what data these deltas contain, see [[Transaction deltas]].
+
+[ to be completed... ]
