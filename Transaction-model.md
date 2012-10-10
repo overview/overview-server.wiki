@@ -138,4 +138,8 @@ When the user hits "redo", the client:
 3. Creates a compressed delta for the "redo" action, which consists of the GUID of the delta the undo list pointer points to
 4. Follows the steps in "client transactions"
 
-When the client receives a (compressed) "undo" or "redo" delta, it applies it in the same manner as it would any other delta the server broadcasts. It refers to its delta archive to expand it.
+Aside from this, "undo" and "redo" transactions are identical to any other. The compressed delta consists solely of a GUID, and both the client and the server can expand it, based on their delta archives.
+
+## Visibility and Scope
+
+[ TODO: expound here. Sometimes a client won't be able to expand a delta perfectly. For instance, when documents that one client doesn't see are tagged, the client won't be able to update its nodes' tag counts. We need to introduce the concept of "scope", so clients will know what information they're missing and how to query for it. ]
