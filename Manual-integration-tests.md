@@ -45,6 +45,8 @@
 1. Rename tags
 1. Change tag color
 1. Delete tags
+1. Rename Nodes
+1. Multiple select
 
 ### Mixables
 1. Multiple concurrent users
