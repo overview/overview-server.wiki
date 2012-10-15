@@ -16,7 +16,9 @@ Compressed:
 
     { nodeid: <Int>, description: <String> }
 
-Expanded: (same)
+Expanded:
+
+    { nodeid: <Int>, old: { description: <String> }, new: { description: <String> } }
 
 Inverted: (same)
 
@@ -24,13 +26,15 @@ Inverted: (same)
 
 ### tag-edit
 
-Changes a tag's name and color.
+Changes a tag's name and/or color.
 
 Compressed:
 
     { tagid: <Int>, name: <String>, color: <7-char hex String> }
 
-Expanded: (same)
+Expanded:
+
+    { tagid: <Int>, old: { name, color }, new: { name, color } }
 
 Inverted: (same)
 
@@ -74,8 +78,10 @@ Compressed:
 
     { tagid: <Int> }
 
-Expanded: (same)
+Expanded:
+
+    { tagid: <Int>, name: <String>, color: <7-char hex String> }
 
 Inverted:
 
-    { tagid: <Int>, name: <String>, color: <7-char hex String> }
+    (same)
