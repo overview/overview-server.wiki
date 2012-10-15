@@ -76,7 +76,7 @@ When the server broadcasts a delta to the client, it will contain a version numb
 3. Expands the delta from the server
 4. Applies the expanded delta to its divergent version (trunk), updating trunk
 5. Adds the expanded delta and its GUID to the delta archive
-6. Updates the trunk version number
+6. Updates the trunk version number to the one the server sent (incrementing it by one)
 7. For each delta in the outbox, re-expands the delta (re-storing it in the outbox) and re-applies it
 
 The client can tell when the server is not up to speed with the latest changes, by checking the length of the outbox.
