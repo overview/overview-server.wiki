@@ -71,7 +71,7 @@ When the user makes a change, the client:
 
 When the server broadcasts a delta to the client, it will contain a version number and the GUID. The client:
 
-1. (optimization) Compares the delta's GUID with the first GUID in the outbox. Removes the item from the outbox and returns, if they are equal.
+1. (optimization) Compares the delta's GUID with the oldest GUID in the outbox. Removes the item from the outbox and returns, if they are equal.
 2. Inverts all expanded deltas in the outbox and applies them all to the divergent version (returning the divergent version to trunk, temporarily)
 3. Expands the delta from the server
 4. Applies the expanded delta to its divergent version (trunk), updating trunk
