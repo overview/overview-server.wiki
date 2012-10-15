@@ -10,6 +10,7 @@ Welcome to the overview-server wiki!
 * [[Deployment Process]]
     * [[Tagging Policy]]
     * [[Manual Integration Tests]]
+* [[Unit Testing]]
 
 ## Design documents
 
@@ -19,9 +20,10 @@ Welcome to the overview-server wiki!
   * [[Deltas]]
 * [[Archictectural Issues|Architecture]]
 * [[Cross-cutting concerns]]
+* Client
+  * [[Asset management]]
 * [[Coding Style]]
 * [[SQL]]
-* [[Unit Testing]]
 * [[Security]]
 * [[Asset management]]
 * [[Internationalization]] (also known as "i18n")
