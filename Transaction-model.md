@@ -197,11 +197,12 @@ The server can only respond to a refresh with the current version of the model, 
 
 When the client receives a refresh response, it will:
 
-1. Compare the version in the response with its own version of trunk. If its trunk's version is behind the response's version, it will apply deltas from the server until the versions match. (This will potentially add to the out-of-scope portion.)
-2. Compare the version in the response with its own version of trunk. If its trunk's version if ahead of the response's version, it will rewind the outbox. (This will potentially add to the out-of-scope portion.)
+1. Compare the version in the response with its own version of trunk. If the client trunk version is behind the response's version, it will apply deltas from the server until the versions match. (This will potentially add to the out-of-scope portion.)
+2. Compare the version in the response with its own version of trunk. If the client trunk version is ahead of the response's version, it will rewind using the delta archive. (This will potentially add to the out-of-scope portion.)
+3. Rewind the outbox. (This will potentially add to the out-of-scope portion.)
 3. Replace all nodes, tags and documents with the data specified in the response.
 4. Remove all nodes, tags and documents in the response from its out-of-scope portion.
-5. Fast-forward the outbox. (This will potentially add to the out-of-scope portion.)
+5. Fast-forward the outbox. (This will re-expand and re-apply deltas, potentially adding to the out-of-scope portion.)
 6. Check if the out-of-scope portion is not empty. If it is not empty, queue another refresh.
 
-It would make sense for implementations to combine refreshes with polls. Not only would this entail fewer server requests; it would also remove steps 2 and 5 from the above list, which would reduce the size and likelihood of a subsequent refresh.
+It would make sense for implementations to combine refreshes with polls. Not only would this entail fewer server requests; it would also remove 2 and 5 from the above list, which would reduce the size and likelihood of a subsequent refresh.
