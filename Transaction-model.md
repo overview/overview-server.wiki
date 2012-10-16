@@ -14,11 +14,13 @@ As users edit the model, client versions will diverge from server versions. On t
 
 Transactions behave differently in the client, server and database. They all share the concept of a **delta**, which contains all the information we need to transition the model from one version to another.
 
-A delta can be too large for the client to transmit to the server and too large for the server to transmit to the database. (Tagging 5 million documents, each with an 8-byte ID, will consume 40MB.) So we introduce the notion of a **compressed delta**, which is quick to transmit (i.e., "add tag 3 to node 7"), and a **expanded delta**, which represends "what changed"--akin to a diff.
+A delta can be too large for the client to transmit to the server and too large for the server to transmit to the database. (Tagging 5 million documents, each with an 8-byte ID, will consume 40MB.) So we introduce the notion of a **compressed delta**, which is quick to transmit (i.e., "add tag 3 to node 7"), and a **expanded delta**, which represents "what changed"--akin to a diff.
 
 A compressed delta can only be expanded when it is combined with a version.
 
 An expanded delta can be **inverted**, which gives "undo" behavior. A compressed delta cannot be inverted (because it would depend upon the version it means to revert to).
+
+Because an expanded delta is invertible, it sometimes holds information about the previous state. For instance, an expanding delta representing "rename tag 'foo' to 'bar'" will need to contain both 'bar' (to apply it forwards) and 'foo' (to apply it backwards). It also can't claim to make changes it can't make. For instance, "tag these 15 documents with tag 'foo'", when expanded, won't contain any documents that already have the tag 'foo'.
 
 We can also categorize deltas as **client delta**, **server delta** and **database delta**. (Server deltas are always compressed; client and database deltas can be both, but they cannot be transmitted when expanded.)
 
