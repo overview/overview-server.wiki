@@ -154,7 +154,7 @@ Within a delta, here's the meaning of each:
 
 * **guids**: a list of GUIDs the delta requires. For instance, a client can only apply an "undo" delta if it has the original delta in its delta archive.
 * **documents**: a list of (IDs of) documents changed. This will be non-empty when tagging or renaming documents. It will not appear when the compressed delta has no documents--for example, when tagging a node.
-* **nodes**: a list of nodes changed. This _will_ appear when tagging documents, because tagging documents changes nodes' tag counts. Each node is specified as an ordered list of IDs, from the deepest ID to the root. (Other clients may not have each node loaded, which is why we need lists.)
+* **nodes**: a list of nodes changed. This _will_ appear when tagging documents (or tags), because tagging documents (or tags) changes nodes' tag counts. Each node is specified as an ordered list of IDs, from the deepest ID to the root. (Other clients may not have each node loaded, which is why we need lists.)
 * (Tags are not part of scope calculations: we assume all clients always load all tags.)
 
 Only the database can calculate the **complete scope** of a delta, because nodes' parents can change. The client calculates its own **incomplete scope** when expanding deltas.
@@ -168,10 +168,38 @@ Each time the client applies a delta, there is an implicit scope:
 A delta is out-of-scope on a client when any of the following applies to its scope:
 
 * The client does not have one of the needed guids in its delta archive.
-* The delta contains a node the client has not loaded, **and** the delta cannot be applied without it.
+* The delta contains a node or document the client has not loaded **and** the delta cannot be applied without it.
 
-As that last sentence implies, there is some per-delta logic here. When renaming a document, it does not matter whether the document or its nodes are loaded. When tagging a single document, it does not matter which nodes are loaded: given a complete scope, the client can adjust nodes' tag counts as needed. When tagging multiple documents, it sometimes does matter which nodes are loaded.
+As that last point implies, there is some per-delta logic here. For example:
 
-When the client expands a node, it adjusts what is **visible** to the user. It must recalculate all incomplete scopes.
+* When renaming a document, it does not matter whether the document or its nodes are loaded.
+* When tagging a single document using a delta with a complete scope, it does not matter which nodes are loaded: given a complete scope, the client has all the information it needs to adjust nodes' tag counts. (Remember, the complete scope would not contain any documents or nodes if nothing was tagged, regardless of the contents of the delta.)
+* When tagging multiple documents, it sometimes does matter which nodes are loaded.
+* When tagging a single document using a delta with an incomplete scope, it does matter which nodes are loaded: if nodes are loaded below the incomplete scope's leaf node, their counts must be updated.
 
-[ TODO: expound here. Sometimes a client won't be able to expand a delta perfectly. For instance, when documents that one client doesn't see are tagged, the client won't be able to update its nodes' tag counts. We need to introduce the concept of "scope", so clients will know what information they're missing and how to query for it. ]
+When the user expands or contracts a node on the client, it adjusts what is **visible** to the user. When {new visible scope} ⊄ {old visible scope}, the client must recalculate all incomplete scopes. (On the client, {deltas with incomplete scopes} ⊆ {deltas in outbox}.)
+
+Clients must apply out-of-scope deltas. (As a degenerate catch-all, applying an out-of-scope delta can be a no-op.) Then they must queue a **refresh** for the visible portions of their divergent version which intersect with any delta's scope.
+
+### Refresh
+
+The **out-of-date portion** of a divergent version (or trunk) is intersection of the visible portion of the divergent version with the union of all delta scopes.
+
+Intuitively, it is the set of all documents and nodes that are visible on the client which are potentially stale. As intuition suggests, it may be a superset but it may not be a strict subset; practically, we want to keep this set as small as possible.
+
+The out-of-date portion on the client only grows when more out-of-scope deltas are found; it never shrinks. It is undesirable for the client to have any out-of-date portion, since the user is not seeing accurate information.
+
+To resolve this issue, the client must request a **refresh**. A refresh is an _expanded_ description of the out-of-date portion. For instance, in the degenerate case (a missing guid) the out-of-date portion is encoded as all document IDs and all node IDs.
+
+The server can only respond to a refresh with the current version of the model, since only the current version is available to it. The response will contain the version number and descriptions of all requested documents and nodes.
+
+When the client receives a refresh response, it will:
+
+1. Compare the version in the response with its own version of trunk. If its trunk's version is behind the response's version, it will apply deltas from the server until the versions match. (This will potentially add to the out-of-scope portion.)
+2. Compare the version in the response with its own version of trunk. If its trunk's version if ahead of the response's version, it will rewind the outbox. (This will potentially add to the out-of-scope portion.)
+3. Replace all nodes and documents with the data specified in the response.
+4. Remove all nodes and documents in the response from its out-of-scope portion.
+5. Fast-forward the outbox. (This will potentially add to the out-of-scope portion.)
+6. Check if the out-of-scope portion is not empty. If it is not empty, queue another refresh.
+
+It would make sense for implementations to combine refreshes with polls. Not only would this entail fewer server requests; it would also remove steps 2 and 5 from the above list, which would in turn reduce the chances of a subsequent refresh.
