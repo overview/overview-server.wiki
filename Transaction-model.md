@@ -142,4 +142,36 @@ Aside from this, "undo" and "redo" transactions are identical to any other. The 
 
 ## Visibility and Scope
 
+This section answers the question: what does the client do when it doesn't have enough information to fully apply a compressed delta from the server?
+
+### Scope
+
+More fundamentally, how do we know when client _does_ have enough information to fully apply a delta?
+
+Each compressed delta in the database has a **scope**, which consists of **guids**, **documents** and **nodes**. These refer to all the objects that must be read to expand the delta or must be written to while applying the delta.
+
+Within a delta, here's the meaning of each:
+
+* **guids**: a list of GUIDs the delta requires. For instance, a client can only apply an "undo" delta if it has the original delta in its delta archive.
+* **documents**: a list of (IDs of) documents changed. This will be non-empty when tagging or renaming documents. It will not appear when the compressed delta has no documents--for example, when tagging a node.
+* **nodes**: a list of nodes changed. This _will_ appear when tagging documents, because tagging documents changes nodes' tag counts. Each node is specified as an ordered list of IDs, from the deepest ID to the root. (Other clients may not have each node loaded, which is why we need lists.)
+* (Tags are not part of scope calculations: we assume all clients always load all tags.)
+
+Only the database can calculate the **complete scope** of a delta, because nodes' parents can change. The client calculates its own **incomplete scope** when expanding deltas.
+
+Each time the client applies a delta, there is an implicit scope:
+
+* When the user changes something, the client calculates the incomplete scope as it expands the delta.
+* When the user hits "undo", the client uses the incomplete scope from its delta archive.
+* When the server broadcasts a change, the client uses the complete scope provided by the server. (It also replaces its own incomplete scope, as this can help with later operations.)
+
+A delta is out-of-scope on a client when any of the following applies to its scope:
+
+* The client does not have one of the needed guids in its delta archive.
+* The delta contains a node the client has not loaded, **and** the delta cannot be applied without it.
+
+As that last sentence implies, there is some per-delta logic here. When renaming a document, it does not matter whether the document or its nodes are loaded. When tagging a single document, it does not matter which nodes are loaded: given a complete scope, the client can adjust nodes' tag counts as needed. When tagging multiple documents, it sometimes does matter which nodes are loaded.
+
+When the client expands a node, it adjusts what is **visible** to the user. It must recalculate all incomplete scopes.
+
 [ TODO: expound here. Sometimes a client won't be able to expand a delta perfectly. For instance, when documents that one client doesn't see are tagged, the client won't be able to update its nodes' tag counts. We need to introduce the concept of "scope", so clients will know what information they're missing and how to query for it. ]
