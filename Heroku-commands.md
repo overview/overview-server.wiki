@@ -1,8 +1,18 @@
 If you have both overview and overview-test setup, you need to use `--app overview` or `--app overview-test` at the end of the commands to disambiguate.
 
+## References
+[Heroku getting started guide](https://devcenter.heroku.com/articles/quickstart) 
+
+[Managing SSH keys](https://devcenter.heroku.com/articles/keys)
+
 ## Getting started
 
-See [Heroku getting started guide](https://devcenter.heroku.com/articles/quickstart) to install tools.
+
+Create an account on [Heroku](https://api.heroku.com/signup/devcenter) and ask another developer to add you as a collaborator to the Overview and Overview-test applications.
+
+Install the [Heroku toolbelt](https://toolbelt.heroku.com/)
+
+Login to Heroku, using `heroku login`. You will be prompted for your Heroku credentials and your public key will be uploaded Heroku (see [Managing SSH keys](https://devcenter.heroku.com/articles/keys) for details on how to control which keys Heroku uses.)
 
 Setup remote repositories:
 
