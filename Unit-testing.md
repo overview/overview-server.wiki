@@ -1,8 +1,5 @@
-
 Unit tests that require accessing the database, need to:
 * Create and start a Play FakeApplication
-* Call `Ebean.beginTransaction()` before the test
-* Call `Ebean.endTransaction()` after the test
 
 There are helper classes to take care of these details:
 
