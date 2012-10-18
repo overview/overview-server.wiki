@@ -75,3 +75,23 @@ From two different command prompts in the repo root:
 Then browse to `localhost:9000/documentsets`
 
 For testing, do `play test` and `play overview-worker/test`
+
+To run the server and worker in production mode, first run:
+
+    play stage
+
+[[Deployment environment]] describes the environment variables that 
+are expected to be set, and the commands used to run the system.
+
+To just run the processes with the same memory limits as when deployed,
+run the commands
+
+    target/start -Xmx384m -Xss512k -XX:+UseCompressedOops
+    java -cp "target/staged/*" -Xmx384m -Xss512k -XX:+UseCompressedOops  -Ddatasource.default.url="postgres://overview:overview@localhost/overview-dev"   -Ddatasource.default.driver=org.postgresql.Driver JobHandler
+
+Note that `play stage` copies all the files needed for deployment into the `target` 
+directory. To ensure that no old files are still present in `target`, run
+`play clean` first.
+
+
+    
