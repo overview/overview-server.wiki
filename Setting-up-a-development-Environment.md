@@ -70,11 +70,11 @@ If you plan on hacking HTML and JavaScript, do this:
 
 From two different command prompts in the repo root:
 `play run`
-`play overview-worker/run`
+`play worker/run`
 
 Then browse to `localhost:9000/documentsets`
 
-For testing, do `play test` and `play overview-worker/test`
+For testing, do `play test` and `play worker/test` or `play all/test`
 
 To run the server and worker in production mode, first run:
 
