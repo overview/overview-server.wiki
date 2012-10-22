@@ -1,7 +1,9 @@
 Welcome to the overview-server wiki!
 
 ## What are we working on?
-* A [[Release Plan | ReleasePlan]]
+* Releases are planned on [Trello](https://trello.com/b/9Q0eJvBd)
+* Issues tracked on [Github](https://github.com/overview/overview-server/issues?state=open)
+* Weekly Release [[Change Logs]]
 
 ## Hopefully useful documentation
 * [[Setting up a development environment]]
