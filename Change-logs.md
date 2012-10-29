@@ -1,5 +1,25 @@
 In reverse chronological order:
 
+## 2012-10-29
+### Features
+* Faster clustering using edge sampling
+* Faster load times for web pages
+
+### Bugs fixed
+* [[client] Tags can be renamed to currently existing tag names](https://github.com/overview/overview-server/issues/164)
+* [[server] a tag can be renamed to have the same name as another](https://github.com/overview/overview-server/issues/167)
+* [Track users last login](https://github.com/overview/overview-server/issues/102 )
+* [Polyfill (JavaScript) parse error](https://github.com/overview/overview-server/issues/147)
+* [Exceptions aren't logged or emailed to us](https://github.com/overview/overview-server/issues/180)
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Tags don't show up in IE9 after reload](https://github.com/overview/overview-server/issues/204)
+* [DocumentCloud import of private documents is either unreliable or slow](https://github.com/overview/overview-server/issues/203)
+* [DocumentCloudSource retrieval continues after user deletes job](https://github.com/overview/overview-server/issues/198)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
+
 ## 2012-10-22
 ### Features
 * Improved efficiency of worker process memory usage
