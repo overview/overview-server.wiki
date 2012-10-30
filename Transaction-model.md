@@ -4,122 +4,162 @@ To support undo and concurrent editing, we update our model following a set of "
 
 ## Definitions
 
-The **server** is our cluster of web servers. They communicate with a **database**, another cluster.
+The **client** is the JS code running on the user's browser.
+ 
+The **server** is our cluster of web servers. They communicate with the **datahorse**, another cluster. We call it a datahorse to distinguish it from the database, which is the actual persistent storage layer, currently PostgreSQL.
 
 The **model** is all the data in a single document set. It is too _big_ to be copied between the database and the server, so only the _database_ can see the **complete model**. But the server, being a crafty proxy, can query for any parts of the complete model that it needs, whenever it wants, so as far as the client is concerned, the **server model** is complete. The **client model** is at the lower end of the food chain.
 
-We alter the model (client, server or complete) via a **transaction** (**client transaction**, **server transaction** and **database transaction**). Conceptually, transactions are applied to models one-at-a-time, that is, in serial. So each transaction brings a model from one **version** to the next. A version is a snapshot of the complete model; for each complete version, each client will hold a **client version**, which is a subset of the complete version.
+The model contains several different types of objects: Documents, Tags, and Visualization Objects. Documents and tags are built-in, while visualization objects are created and processed by a visualization plug-in, running on worker, server, and client.
 
-As users edit the model, client versions will diverge from server versions. On the client, we have the concept of a **trunk** version, which is what the client version would look like if no edits were ever made by the user, and a **divergent version**, which is what the user wants the trunk version to become.
+### Documents
+We model a document object as something with:
+- a method to retrieve the text
+- a method to display in browser
+- metadata, which is an arbitrary set of key:value pairs
 
-Transactions behave differently in the client, server and database. They all share the concept of a **delta**, which contains all the information we need to transition the model from one version to another.
+Maybe the metadata also allows recursive structures ala JSON. Would be nice. Then it would be easy to model applied tags as an array of tag IDs in the document metadata, which would make tags not a special case from the point of view of the transaction system.
 
-A delta can be too large for the client to transmit to the server and too large for the server to transmit to the database. (Tagging 5 million documents, each with an 8-byte ID, will consume 40MB.) So we introduce the notion of a **compressed delta**, which is quick to transmit (i.e., "add tag 3 to node 7"), and a **expanded delta**, which represents "what changed"--akin to a diff.
+### Tags
+A tag is a top level object, currently containing a tag name and color. Tags can only be applied to documents. The tag list on a document is distinct from the tag object itself. Ideally, the tag list on a document is modelled using the general document metadata system.
 
-A compressed delta can only be expanded when it is combined with a version.
 
-An expanded delta can be **inverted**, which gives "undo" behavior. A compressed delta cannot be inverted (because it would depend upon the version it means to revert to).
+### Visualization objects
+A visualization object is generated from a document set by a visualization plugin. I imagine it as  something like a case class or JSON object, with a unique ID.
 
-Because an expanded delta is invertible, it sometimes holds information about the previous state. For instance, an expanding delta representing "rename tag 'foo' to 'bar'" will need to contain both 'bar' (to apply it forwards) and 'foo' (to apply it backwards). It also can't claim to make changes it can't make. For instance, "tag these 15 documents with tag 'foo'", when expanded, won't contain any documents that already have the tag 'foo'.
+For the current tree view, nodes would be the only visualization object (documents are built in to the system, tags are metadata). For a scatterplot view, individual dots in the plot might be visualization objects, each with document ID, position, size, color, first visible zoom level, etc.
 
-We can also categorize deltas as **client delta**, **server delta** and **database delta**. (Server deltas are always compressed; client and database deltas can be both, but they cannot be transmitted when expanded.)
+## Visualization plugins
+There are three parts to a visualization plugin. These provide the following APIs:
 
-There will be lots of deltas flying around in the rest of this page, as tricky chains of events play out. Remember that each delta can be traced back to one action on a client.
+Worker:
+- CreateViz: document set => visualization objects in the DB. 
 
-## The challenge
+Datahorse:
+- applyDelta: compressed delta => changed objects and expanded delta in DB
+- changedObjects: version number, object list, view => returns set of objects that have been changed in the DB since version, or created within the given view, with newest values for each object  
 
-(This is the "why". Skip this section to arrive at the "how".)
+Client
+- Manages UI drawing and interaction,
+- generates compressed deltas when a makes a change
+- generates expanded deltas from compressed deltas so that changes can be applied (predictively) on the client side
 
-We want a collaborative workspace with undo. That means:
+## Transactions
+All changes are executed in atomic operations called "transactions."  The server maintains the definitive current **server version** and orders transactions received by all clients editing the same document set.
 
-* (_Multiple clients_) Many users, all editing at once
-* (_Divergent clients_) As users make changes, applying deltas to their client versions, their versions will not be the same as the complete version or each other's client versions.
-* (_Eventual consistency_) If every user takes a deep breath (or two) and waits for all transactions to complete, every client version will again be a subset of the server version.
-* (_Serialized versions_) If two users send a delta at the exact same time, the server will pick one to run first.
-* (_Atomicity_) There is no intermediate state between versions.
-* (_Asynchronous transactions_) Any delta must apply successfully to any version of the model. (Otherwise we'd create user-interface hell when serializing versions.) If a delta makes no sense when applied to a version, it should silently become a no-op.
-* (_Undo_) If every database delta is undone in order, the model will return to its initial version.
+A transaction is expressed as a delta, a change with respect to the current state. Deltas are initially generated as **compressed deltas** which allows shorthand lists of changed objects, as compressed scopes (see below.) A compressed delta can be expanded with respect to a current version, on either the client or a server. An **expanded delta** is a complete list of all objects changed, and their changes. It contains enough information to be inverted, that is, undone. It does not reference any objects that are not changed.
+ 
+### Compressed scopes
+A compressed scope is a way to refer to a list of objects (documents, tags, visobjs.) A compressed scope is a list of "scope elements", each of which is one of
+- a literal list of object IDs
+- an object query, which selects objects based object type, a set of fields to match exactly, and given match values
+- visualization scopes: these have arbitrary payload and are interpreted by the visualization plugin
 
-We can combine these requirements to make more design decisions explicit:
+For the tree viz, a compressed scope is akin to the current selection object, which is a set of nodes, tags, docs. There could also be a visualization-specific scope for the tree which selects a subtree rooted at a node, down to N levels. A scatterplot viz could use selection rectangle coordinates as viz-scope query
 
-* (_Invertible deltas_) Any expanded delta must have an inverse.
-* (_Non-commutative_) Sometimes, reordering deltas (as we must do, for serialized versions) produces different results. That's okay.
-* (_Write-only transactions_) Since deltas travel from a single user to the server, and from the server to all users, there is no need for the server to fetch data from the database in a transaction ("transaction" in our lingo--not in the SQL sense). The client can write and forget, and the server can write and forget.
+Conceptually, a compressed scope always expands to a set of objects. 
 
-It's not too hard to expand this into broad error-handling policy, too:
+### View
+A view is an object that defines "where the user is looking" in a visualization. The precise definition is that a view is sufficient to determine whether a newly created visualization object would be visible to a client with that view. Views are represented as visualization scopes.
 
-* (_No logical errors_) Because transactions are write-only, the database cannot throw errors.
-* (_No user errors_) Because the database cannot throw errors, the user cannot *cause* errors. Everything the user does is accepted. (The client may provide interaction before creating a delta--such as an "are you sure?"--and the server may throw an error if a buggy client generates a syntactically incorrect delta.)
-* (_Programmer errors_) If a delta fails to apply correctly in its entirety, it will not be applied at all.
-* (_Connection errors_) If the client fails to communicate to the server, the server fails to communicate to the database, or the server fails to broadcast to clients, the affected transactions will stall.
+Each visualization has its own current view. 
 
-If the client can't connect to the server, the user will be notified; if the server can't connect to the database, the user can be notified, as well. If the server can't broadcast to clients, the client can detect the issue (by polling, for instance) and notify the user.
+For the tree, the view is the set of open nodes. For the scatter plot, the view is the bounding box and zoom level of the region of the scatterplot currently displayed.  
 
-## Transactions on client, server and database
+Because a view is a visualization scope, the server side plugin can answer the question, is a given visualization object visible in this view? 
 
-A transaction involves a delta. For details on what data these deltas contain, see [[Deltas]].
 
-### Client transactions
+### Loading objects 
+The client can ask the server to send any set objects over the wire, specifying the objects via a compressed scope.
 
-The client maintains a **trunk** version and an **outbox**. Combined, they create a **divergent version**. It also maintains a client-side **delta archive**, which comes in handy for undo operations.
 
-When the user makes a change, the client:
+## Client transaction handling
+The client always has a current local version. It is based on the last server version that the client knew of, the **base version**. The client maintains several ordered lists of transactions:
 
-1. Creates a delta, creating and attaching a GUID (which must be globally unique)
-2. Expands the delta
-3. Applies the expanded delta to its divergent version
-4. Adds the expanded delta to the outbox
-5. Sends the compressed delta to the server
+- outbox: locally applied changes yet to be sent to the server
+- diffbox: locally applied changes that have been sent to the server but not yet acknowledged as applied on the server side. If the diffbox is not empty, the client version is divergent.  
+- delta archive: an ordered list of all expanded deltas applied to the local version. It may overlap with outbox, divergent and the undo stack.
 
-When the server broadcasts a delta to the client, it will contain a version number and the GUID. The client:
+### Client transaction generation
+The user can make changes to the model either through built-in UI (e.g. the document list) or the visualization. When this happens, the client
 
-1. (optimization) Compares the delta's GUID with the oldest GUID in the outbox. Removes the item from the outbox and returns, if they are equal.
-2. Inverts all expanded deltas in the outbox and applies them all to the divergent version (returning the divergent version to trunk, temporarily)
-3. Expands the delta from the server
-4. Applies the expanded delta to its divergent version (trunk), updating trunk
-5. Adds the expanded delta and its GUID to the delta archive
-6. Updates the trunk version number to the one the server sent (incrementing it by one)
-7. For each delta in the outbox, re-expands the delta (re-storing it in the outbox) and re-applies it
+1. Creates a compressed delta, and assigns it GUID (which must be globally unique.)  
+2. Expands the delta against the client version, which produces a list of objects and their changes.
+3. Applies the expanded delta to the client version as best it can (a predictive update)
+4. Adds the compressed delta to the outbox
+5. Adds the expanded delta to the delta archive. 
 
-The client can tell when the server is not up to speed with the latest changes, by checking the length of the outbox.
+Steps 1, 2, and 3 may involve calling a client-side visualization plugin, if the change was made through the visualization UI and/or references visualization objects.
 
-This loop can be run on a batch of deltas at a time, for an enormous speedup. Remember to apply step 1 to every incoming delta.
 
-### Server transactions
+### Predictive updates
+The client produces a predictive update when it expands a delta locally. The client cannot always completely update the local state after a transaction, because the transaction may alter the state in ways the client cannot compute. 
 
-When the client submits a compressed delta (or list of compressed deltas), the server:
+Suppose Alice adds a tag T to all documents in a node N.  This requires the following updates to the client state:
+1. Update the count of documents with tag T on all parents and children of N. This can be computed locally because we knew the tag count for T on N before tagging, and now that is the number of docs in N. So we can add the difference to all loaded parents of N.
+2. Update the count of documents tagged with T. Again, we can use the difference between the old and new counts.
+3. Tag indicators on individual documents. Because each document on the client currently has associated with it the complete path (set of nodes that include the doc) we can do this.
+4. Document list for T. The client caches the first ten documents with tag T, ordered by description. This list can change if more documents are tagged, but the client does not have the full list of documents so it cannot make this change.
+
+So, Alice's client can update 1-3 immediately, but must contact the server to update 4. The update of items 1-3 is called  "predictive update," and it must be designed to match exactly what the server will produce. 
+
+When the client expands a delta, it produces a predictive update. In some cases the client expanded delta will be "complete" in sense it updates all necessary state, but in others, such as this case, we will need to get a later definitive update from the server. 
+
+A correct predictive update method will produce exactly the same values that the server eventually broadcasts. This is a great integration test.
+
+
+### Sending transactions to the server
+Periodically (but with high priority) the client sends all compressed deltas in the outbox to the server, in order. (They may be batched into a single POST, but the order must always be preserved.) 
+
+
+## Server transaction handling
+When the server receives a delta from a client, it 
 
 1. Checks that the user has access to the given document set
-2. Validates the delta for syntax and semantics (not checking anything on the database)
-3. Transcribes the compressed delta to a compressed delta in a format the database understands (e.g., an SQL instruction)
-4. Submits the delta to the database
-5. Returns "Ok"
+2. Validates the delta for syntax and semantics (not checking anything on the database). 
+3. Forwards the still compressed delta to the database worker
+4. Returns OK
 
-### Database transactions
+After the server acknowledges receipt of each delta, that delta is moved from the outbox to the diffbox.
 
-When the server submits a compressed delta to the database, the database:
+The database worker is (potentially) a different process on a different machine. The point is to decouple server response from database execution, and provide a clear synchronization point that orders the transactions from multiple clients. We'll call this the datahorse. When the datahorse receives a transaction from a server, it:
 
-1. Expands the delta
-2. Applies the expanded delta to the complete version
-3. Increments the **complete version number** (a natural number starting at 0)
-4. Stores the compressed delta, the expanded delta, the client's GUID and the complete version number in the **delta archive**
+1. Queues the transaction, if it's busy. This produces the definitive ordering of the transactions. There is one queue per document set. 
+2. Translates the compressed delta into instructions for the database (e.g. SQL) to generate and apply an expanded delta
+3. Submits these instructions to the database and ensures they execute.
+4. Increments the server version by one
 
-## Broadcasts
+Steps 2 and 3 may involve calling a visualization plugin, if the delta references visualization objects. The visualization plugin translates the compressed delta into database manipulations on visualization objects, sufficient to apply and store an expanded delta.
 
-After a database transaction is complete, the server must broadcast the result to clients. For now, we do this by polling:
 
-1. The client polls the server for changes, sending its trunk version number
-2. The server queries the database for all compressed deltas with a higher version number, in order
-3. The database responds with an ordered list of (version number, client GUID, compressed delta)
-4. The server returns the list to the client
-5. The client handles each delta
+## Updates
+Periodically, the client polls the server to check for updates from other clients, and to complete updates of the local state which cannot be computed locally. This is the most complicated step in transaction handling, and is executed as follows:
+
+1. The client sends the server a complete list of all locally cached objects, plus the current view for all visualizations, plus the number of the client's base version (this is the last server version seen before divergence.) 
+2. The server sends a list of expanded deltas representing the changes made by all clients (including the calling client) since that version. Each expanded delta includes the (changed) contents of all objects which were listed in step 1, plus any newly created (or moved) visualization objects are in the client view.
+3. If the first (oldest) delta send by the client is not the same as the first (oldest) delta in the diffbox, the client rewinds to its last server version by inverting all expanded deltas in its diffbox and applying them in reverse order. The returns the divergent version to the server version.
+4. Then the client applies each delta from the server, in version number order, and applies it to the local state. The base version number is set to the server version number of each applied delta.
+5. During this process, it compares the GUID of each delta with those in its diffbox, and removes any matching deltas from the diffbox.
+6. Each applied expanded delta is added to the delta archive.
+ 
+The updates retrieved from the server during this process are known as "definitive" updates, as opposed to client-only "predictive" updates.
+
+### How the server determines which objects to send in an update
+
+The server forwards the request to the datahorse. This includes the set of objects {C} that the client set, plus a set of views {V} which determine where each visualization is looking, plus the last server version V that the client had.
+
+The datahorse walks through each expanded delta in the database, for all transactions applied after V, in order. For each transaction it intersects {C} with the set of objects in the expanded delta, and accumulates into a final set of updated objects {U}  
+
+At each transaction which involves the creation of visualization objects, the datahorse calls the visualization plugin for each view in {V} to ask it whether any of the newly created objects are in view. If so, the objects in view are added to {U}
+
+Finally, the datahorse returns the current (latest) value of each object in {U} to the server, for forwarding to the client.
+
 
 ## Undo
-
 For undo, the client needs a bit more machinery:
 
-* An **undo list**, a list which only stores the user's own deltas. (This mimics the outbox more than it does the delta archive.)
-* An **undo list pointer**, which helps us manage "redo" as well.
+An undo list, a list which only stores the user's own expanded deltas. (This mimics the outbox more than it does the delta archive.)
+An undo list pointer, which helps us manage "redo" as well.
 
 When the client performs a transaction, it:
 
@@ -131,80 +171,42 @@ When the user hits "undo", the client:
 
 1. Creates a compressed delta for the "undo" action, which consists of the GUID of the delta the undo list pointer points to
 2. Decrements the undo pointer
-3. Follows the steps in "client transactions"
+3. Processes this delta using the normal steps in "client transactions."
 
+The actual user-visible undo on the client side is handled by step 3 of client transaction processing, the predictive update. However, we still trigger an update cycle on the server, because (for example) the view may have changed, meaning that objects changed by the undo are newly in scope and we need their values from the server.
+
+Note that for the server to interpret this compressed delta which represents undo, the server must already have received the original delta that is being undone. This is guaranteed by ensuring that the outbox preserves order of submitted transactions.
+  
 When the user hits "redo", the client:
 
-1. Returns, if the undo list pointer points to the end of the list
+1. returns, if the undo list pointer points to the end of the list
 2. Increments the undo pointer
 3. Creates a compressed delta for the "redo" action, which consists of the GUID of the delta the undo list pointer points to
-4. Follows the steps in "client transactions"
+4. Processes this delta using the normal steps in "client changes."
 
 Aside from this, "undo" and "redo" transactions are identical to any other. The compressed delta consists solely of a GUID, and both the client and the server can expand it, based on their delta archives.
 
-## Visibility and Scope
+## Locking
+The client and server need to implement several locks to ensure consistency in this asynchronous environment.
 
-This section answers the question: what does the client do when it doesn't have enough information to fully apply a compressed delta from the server?
+### Server locks:
 
-### Scope
+1. The datahorse is responsible for ordering the transactions on each document set, and executing them one at a time as essentially atomic operations. Reads to the database during transaction execution must return the previous (last complete) version. 
 
-More fundamentally, how do we know when client _does_ have enough information to fully apply a delta?
+2. When a server begins an update cycle, as requested by the client, it must be relative to the current version. No part of any subsequent versions can be read during the computation of changed or newly in-view objects, or the retrieval of the values of these objects.
 
-Each compressed delta in the database has a **scope**, which consists of **guids**, **documents** and **nodes**. These refer to all the objects that must be read to expand the delta or must be written to while applying the delta.
+This may have implications for how the database is structured, since it must be possible to retrieve multiple object values at different versions simultaneously, for different clients which have started update cycles at different server versions. Alternatively, client update requests can be serialized, so each request always starts at the latest version.
 
-Within a delta, here's the meaning of each:
+### Client locks:
 
-* **guids**: a list of GUIDs the delta requires. For instance, a client can only apply an "undo" delta if it has the original delta in its delta archive.
-* **documents**: a list of (IDs of) documents changed. This will be non-empty when tagging or renaming documents. It will not appear when the compressed delta has no documents--for example, when tagging a node.
-* **nodes**: a list of nodes changed. This _will_ appear when tagging documents (or tags), because tagging documents (or tags) changes nodes' tag counts. Each node is specified as an ordered list of IDs, from the deepest ID to the root. (Other clients may not have each node loaded, which is why we need lists.)
-* **tags**: a list of tags whose doclists have changed. (doclists are the only portions of tags which may change without the client being aware.)
+During the update cycle, after the client begins sending all cached updates to the server, the client: 
+ 1. cannot request the value of additional objects from the server, because these values may come from a difference version than the one the client is about to be updated to
+ 2. cannot make changes to any client side objects (e.g. predictive updates), because these changes may conflict with the rollback-update cycle
+ 3. The client can only have one active update at any time.
 
-Only the database can calculate the **complete scope** of a delta, because nodes' parents can change. The client calculates its own **incomplete scope** when expanding deltas.
+It would be possible to remove client lock 1 if the client is aware of the latest server version, the version that the update will bring the client to, and asks the server for object values at that version. This implies that the client API also takes a version number, and again, that the server is capable of tracking multiple client versions.
+ 
+Client lock 2 may be much more difficult to remove. It would involve duplicating the current state into two states A and B. Then A would be rolled back/updated while the user sees B and all new predictive updates are applied to B, and also queued as expanded deltas in a box C. When the update is finished, the contents of C can be applied to the updated A, which becomes the new master state (B is discarded.)
 
-Each time the client applies a delta, there is an implicit scope:
-
-* When the user changes something, the client calculates the incomplete scope as it expands the delta.
-* When the user hits "undo", the client uses the incomplete scope from its delta archive.
-* When the server broadcasts a change, the client uses the complete scope provided by the server. (It also replaces its own incomplete scope, as this can help with later operations.)
-
-A delta is out-of-scope on a client when any of the following applies to its scope:
-
-* The client does not have one of the needed guids in its delta archive.
-* The delta contains a node or document the client has not loaded **and** the delta cannot be applied without it.
-
-As that last point implies, there is some per-delta logic here. For example:
-
-* When renaming a document, it does not matter whether the document or its nodes are loaded.
-* When tagging a single document using a delta with a complete scope, it does not matter which nodes or tags are loaded: given a complete scope, the client has all the information it needs to adjust nodes' tag counts and tags' counts. (Remember, the complete scope would not contain any documents, tags or nodes if nothing were tagged, regardless of the contents of the delta.)
-* When tagging multiple documents, it sometimes does matter which nodes are loaded.
-* When tagging a single document using a delta with an incomplete scope, it does matter which nodes are loaded: if nodes are loaded below the incomplete scope's leaf node, their counts must be updated.
-
-When the user expands or contracts a node on the client, it adjusts what is **visible** to the user. When {new visible portion} ⊄ {old visible portion}, the client must recalculate all incomplete scopes. (On the client, {deltas with incomplete scopes} ⊆ {deltas in outbox}.)
-
-Clients must apply out-of-scope deltas. (As a degenerate catch-all, applying an out-of-scope delta can be a no-op.) Then they must queue a **refresh** of the visible portions of their divergent version which intersect with any delta's scope.
-
-### Refresh
-
-The **out-of-date portion** of a divergent version (or trunk) is intersection of the visible portion of the divergent version with the union of all delta scopes.
-
-Intuitively, it is the set of all documents and nodes that are visible on the client which are potentially stale. As intuition suggests, it may be a superset but it may not be a strict subset; practically, we want to keep this set as small as possible.
-
-The out-of-date portion on the client only grows when more out-of-scope deltas are found; it never shrinks. It is undesirable for the client to have any out-of-date portion, since the user is not seeing accurate information.
-
-To resolve this issue, the client must request a **refresh**. A refresh is an _expanded_ description of the out-of-date portion. For instance, in the degenerate case (a missing guid) the out-of-date portion is encoded as all document IDs, tag IDs and node IDs.
-
-The server can only respond to a refresh with the current version of the model, since only the current version is available to it. Therefore, its response will contain the version number along with descriptions of all requested documents, tags and nodes.
-
-(Given 5,000 loaded documents in 1,000 loaded nodes--a practical maximum--requests will roughly have a maximum uncompressed size of 60kb and responses will be perhaps 15MB. These ought to compress well, to ~20kb and 6MB.)
-
-When the client receives a refresh response, it will:
-
-1. Compare the version in the response with its own version of trunk. If the client trunk version is behind the response's version, it will apply deltas from the server until the versions match. (This will potentially add to the out-of-scope portion.)
-2. Compare the version in the response with its own version of trunk. If the client trunk version is ahead of the response's version, it will rewind using the delta archive. (This will potentially add to the out-of-scope portion.)
-3. Rewind the outbox. (This will potentially add to the out-of-scope portion.)
-3. Replace all nodes, tags and documents with the data specified in the response.
-4. Remove all nodes, tags and documents in the response from its out-of-scope portion.
-5. Fast-forward the outbox. (This will re-expand and re-apply deltas, potentially adding to the out-of-scope portion.)
-6. Check if the out-of-scope portion is not empty. If it is not empty, queue another refresh.
-
-It would make sense for implementations to combine refreshes with polls. Not only would this entail fewer server requests; it would also remove 2 and 5 from the above list, which would reduce the size and likelihood of a subsequent refresh.
+Both of these plans still require client lock 3.  
+   
