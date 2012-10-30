@@ -195,7 +195,7 @@ The client and server need to implement several locks to ensure consistency in t
 
 2. When a server begins an update cycle, as requested by the client, it must be relative to the current version. No part of any subsequent versions can be read during the computation of changed or newly in-view objects, or the retrieval of the values of these objects.
 
-This may have implications for how the database is structured, since it must be possible to retrieve multiple object values at different versions simultaneously, for different clients which have started update cycles at different server versions. Alternatively, client update requests can be serialized, so each request always starts at the latest version.
+This may have implications for how the database is structured, since it must be possible to retrieve multiple object values at different versions simultaneously, for different clients which have started update cycles at different server versions. Alternatively, client update cycles can be serialized with transactions, so that only one transaction OR update cycle can be processing at any one time, and every update cycle starts at the latest version. This is not as horrible as it sounds, as each document set can be locked independently.
 
 ### Client locks:
 
