@@ -122,7 +122,7 @@ When the server receives a delta from a client, it
 
 After the server acknowledges receipt of each delta, that delta is moved from the outbox to the diffbox.
 
-The database worker is (potentially) a different process on a different machine. The point is to decouple server response from database execution, and provide a clear synchronization point that orders the transactions from multiple clients. We'll call this the datahorse. When the datahorse receives a transaction from a server, it:
+The datahorse is (potentially) a different process on a different machine. The point is to decouple server response from database execution, and provide a clear synchronization point that orders the transactions from multiple clients. When the datahorse receives a transaction from a server, it:
 
 1. Queues the transaction, if it's busy. This produces the definitive ordering of the transactions. There is one queue per document set. 
 2. Translates the compressed delta into instructions for the database (e.g. SQL) to generate and apply an expanded delta
