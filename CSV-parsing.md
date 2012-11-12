@@ -17,6 +17,7 @@ Here's what happens on the _server_ when the file has mistakes:
 * The overriding rule: we must not fail, and we can't ask the user for input
 * First is decoding bytes to Java Strings. On failure, we must replace the invalid characters with the Unicode replacement character, so we don't completely balk when the user specifies the wrong character set. Derive from `CharsetDecoder` to do this: see http://docs.oracle.com/javase/6/docs/api/java/nio/charset/CharsetDecoder.html#onMalformedInput(java.nio.charset.CodingErrorAction) -- you can use that `CharsetDecoder` in an `InputStreamReader`.
 * We assume the file is valid. That means if there's an unescaped quote on one line, we keep reading until the end-quote, then until the next comma, etc. (OpenCSV does this automatically. We don't necessarily need to copy its behavior *exactly*, but we *do* need to make sure our parser doesn't throw errors.)
+* If a row is missing either an ID or Text, we skip it. (We ignore all other values, whether or not they have accompanying headers.)
 
 Here's what happens on the _client_ when the file has mistakes:
 
