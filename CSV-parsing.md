@@ -2,6 +2,7 @@ We start with the spec: http://tools.ietf.org/html/rfc4180#page-3
 
 And we specify these restrictions/alterations:
 
+* We allow any encoding. (Instead of relying on ASCII character codes as the spec does, we use Unicode characters.)
 * The first row _must_ be a header.
 * There must be one row of data.
 * There _must_ be a `text` header and an `id` header (case-_insensitive_). Both are _string_ fields, and the values beneath may be of arbitrary length. (We may truncate one or both when inserting them into the database, but we don't truncate them when we're parsing.)
