@@ -1,6 +1,6 @@
 We start with the spec: http://tools.ietf.org/html/rfc4180#page-3
 
-And we specify these restrictions/alterations:
+And we specify these restrictions/alterations/clarifications:
 
 * We allow any encoding. (Instead of relying on ASCII character codes as the spec does, we use Unicode characters.)
 * The first row _must_ be a header.
