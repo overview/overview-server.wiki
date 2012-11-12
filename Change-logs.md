@@ -1,5 +1,19 @@
 In reverse chronological order:
 
+## 2012-11-12
+### Features
+_No new features_
+
+### Bugs Fixed
+_(None)_
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Tags don't show up in IE9 after reload](https://github.com/overview/overview-server/issues/204)
+* [DocumentCloud import of private documents is either unreliable or slow](https://github.com/overview/overview-server/issues/203)
+* [DocumentCloudSource retrieval continues after user deletes job](https://github.com/overview/overview-server/issues/198)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
 ## 2012-11-05
 ### Features
 * Tutorial video added to help page
