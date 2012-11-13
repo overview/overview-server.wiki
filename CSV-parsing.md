@@ -2,7 +2,7 @@ We start with the spec: http://tools.ietf.org/html/rfc4180#page-3
 
 And we specify these restrictions/alterations/clarifications:
 
-* We allow any encoding. (Instead of relying on ASCII character codes as the spec does, we use Unicode characters.)
+* We allow any encoding. (Instead of relying on ASCII character codes as the spec does, we use Unicode characters.) The user specifies the encoding.
 * The first row _must_ be a header.
 * There must be one row of data.
 * There _must_ be a `text` header and an `id` header (case-_insensitive_). Both are _string_ fields, and the values beneath may be of arbitrary length. (We may truncate one or both when inserting them into the database, but we don't truncate them when we're parsing.)
@@ -12,7 +12,6 @@ And we specify these restrictions/alterations/clarifications:
 * We do not support a MySQL-like "escape" character. MySQL is weird.
 * We do not support `\0`.
 * We allow lines that don't have enough values (including blank lines), or lines that have too many values.
-* We use the user-specified character encoding.
 
 Here's what happens on the _server_ when the file has mistakes:
 
