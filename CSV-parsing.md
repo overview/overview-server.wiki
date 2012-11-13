@@ -11,6 +11,7 @@ And we specify these restrictions/alterations/clarifications:
 * We only allow one quotation mark: `"`
 * We do not support a MySQL-like "escape" character. MySQL is weird.
 * We do not support `\0`.
+* We allow these special characters: `\v` `\t` `\f`
 * We allow lines that don't have enough values (including blank lines), or lines that have too many values.
 
 Here's what happens on the _server_ when the file has mistakes:
