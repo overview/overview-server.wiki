@@ -29,3 +29,9 @@ Here's what happens on the _client_ when the file has mistakes:
 * If there is no data, we report that to the user.
 * If the file is INVALID, we show the user the point in the file that is invalid (line/column), and we tell the user to use a spreadsheet program to import and export the file.
 * We show the user a preview of the file, with , and " as separator and quote. We do not let the user change the separator or quote; we tell the user to use a spreadsheet program to do that.
+
+We allow these encodings (all must be supported on client and server):
+
+* UTF-8: Unicode, ASCII
+* UTF-16: Unicode
+* Windows-1252: (practically) a superset of ISO-8859-1, a.k.a. "latin-1", with smart quotes
