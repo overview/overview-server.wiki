@@ -51,6 +51,7 @@
 1. Delete tags
 1. Rename Nodes
 1. Multiple select
+1. Keyboard commands (j,k, arrow keys, ctrl-A)
 
 ### Mixables
 1. Multiple concurrent users
