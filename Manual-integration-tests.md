@@ -22,6 +22,7 @@
 1. Bad password
 1. Unconfirmed account
 1. Unconfirmed account with bad password
+1. Request password reset
 
 ### DocumentSet management
 1. Import public document set
@@ -31,6 +32,9 @@
 1. Queue multiple imports
 1. Delete NOT_STARTED imports
 1. Delete IN_PROGRESS imports
+1. Upload csv file
+1. Upload csv file with url and id columns
+1. Upload csv in IE9 and Safari
 
 ### DocumentSet View
 1. Open Nodes
