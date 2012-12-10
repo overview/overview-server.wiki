@@ -35,6 +35,7 @@
 1. Upload csv file
 1. Upload csv file with url and id columns
 1. Upload csv in IE9 and Safari
+1. Restart csv upload
 
 ### DocumentSet View
 1. Open Nodes
