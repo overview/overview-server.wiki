@@ -3,7 +3,9 @@ In reverse chronological order:
 ## 2012-12-10
 ### Features
 * A vm is now available for users needing to run a local overview server
-* Imported CSV files with a column labelled _url_ will now display the documents in an iframe containing the url (_if_ it is https).
+* Imported CSV files with a column labelled _url_ will now display the documents in an iframe containing the url ( _if_ it is https).
+* Nodes with a large number of documents expand somewhat faster
+* Upload now works using Safari and IE9
 
 ### Bugs Fixed
 * [Uploading file with Silverlight/IE9 restarts when complete](https://github.com/overview/overview-server/issues/234)
