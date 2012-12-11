@@ -1,5 +1,22 @@
 In reverse chronological order:
 
+## 2012-12-10
+### Features
+* A vm is now available for users needing to run a local overview server
+* Imported CSV files with a column labelled _url_ will now display the documents in an iframe containing the url (_if_ it is https).
+
+### Bugs Fixed
+* [Uploading file with Silverlight/IE9 restarts when complete](https://github.com/overview/overview-server/issues/234)
+* [No CSV preview on Safari, upload not possible](https://github.com/overview/overview-server/issues/232)
+
+### Known Issues
+* [Keyboard shortcut interfere with text entry](https://github.com/overview/overview-server/issues/245)
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Tags don't show up in IE9 after reload](https://github.com/overview/overview-server/issues/204)
+* [DocumentCloud import of private documents is either unreliable or slow](https://github.com/overview/overview-server/issues/203)
+* [DocumentCloudSource retrieval continues after user deletes job](https://github.com/overview/overview-server/issues/198)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
 ## 2012-12-03
 ### Features
 * Keyboard commands for selecting documents (Ctrl-A) and traversing the document list (arrow keys, i,j).
@@ -12,7 +29,7 @@ In reverse chronological order:
 
 ### Known Issues
 * [Uploading file with Silverlight/IE9 restarts when complete](https://github.com/overview/overview-server/issues/234)
-* [https://github.com/overview/overview-server/issues/232](https://github.com/overview/overview-server/issues/232)
+* [No CSV preview on Safari, upload not possible](https://github.com/overview/overview-server/issues/232)
 (For now, use Chrome or Firefox for file upload)
 * [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
 * [Tags don't show up in IE9 after reload](https://github.com/overview/overview-server/issues/204)
