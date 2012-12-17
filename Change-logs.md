@@ -1,4 +1,18 @@
 In reverse chronological order:
+## 2012-12-17
+### Features
+* Unclustered documents are now collected into a node, to improve the appearance and navigability of the tree.
+
+### Bugs Fixed
+* [Keyboard shortcut interfere with text entry](https://github.com/overview/overview-server/issues/245)
+* [Document list scrolling jumps to top of the list](https://github.com/overview/overview-server/issues/242)
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Tags don't show up in IE9 after reload](https://github.com/overview/overview-server/issues/204)
+* [DocumentCloud import of private documents is either unreliable or slow](https://github.com/overview/overview-server/issues/203)
+* [DocumentCloudSource retrieval continues after user deletes job](https://github.com/overview/overview-server/issues/198)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
 
 ## 2012-12-10
 ### Features
