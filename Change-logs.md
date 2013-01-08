@@ -1,4 +1,19 @@
 In reverse chronological order:
+
+In reverse chronological order:
+## 2013-01-07
+### Features
+* CSV imports in progress can now be deleted
+* Importing private documents should be more reliable.
+
+### Bugs Fixed
+* [DocumentCloudSource retrieval continues after user deletes job](https://github.com/overview/overview-server/issues/198)
+* [DocumentCloud import of private documents is either unreliable or slow](https://github.com/overview/overview-server/issues/203)
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
 ## 2012-12-17
 ### Features
 * Unclustered documents are now collected into a separate node, to improve the appearance and navigability of the tree.
