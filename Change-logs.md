@@ -1,6 +1,17 @@
 In reverse chronological order:
 
-In reverse chronological order:
+
+## 2013-01-14
+### Features
+* Document titles are displayed for document sets imported after this release
+* Larger document sets can now be successfully loaded in the Tree view, since the _(other)_ nodes are not expanded.
+
+### Bugs Fixed
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
 ## 2013-01-07
 ### Features
 * CSV imports in progress can now be deleted
