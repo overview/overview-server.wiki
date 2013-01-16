@@ -19,4 +19,6 @@ First, create the instance:
 
     AWS_KEYPAIR_NAME=[keyWaiting for new manage instance to start...
 
-Now log in and go through the following:
+Now log in (username ubuntu, and IP address discoverable on the AWS EC2 instances page) and go through the following:
+
+    ssh-keygen # just press Enter when prompted
