@@ -8,6 +8,7 @@ Welcome to the overview-server wiki!
 
 ## Hopefully useful documentation
 * [[Setting up a development environment]]
+* [[Deploying from scratch to Amazon]]
 * [[Git Workflow]]
 * [[Heroku commands]]
 * [[Deployment Process]]
