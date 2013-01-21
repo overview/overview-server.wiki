@@ -2,7 +2,7 @@
 
 This guide is only for those who are happy with the command-line. It won't include full paths, so you'll need to navigate yourself.
 
-Do this before starting:
+Do this before starting, on your development computer. These are needed so you can create AWS instances.
 
 * Download the `aws-overview-tools` repository, to use the tools within it.
 * Create a `~/.aws/aws-credential-file.txt`, as specified elsewhere on the Internet.
