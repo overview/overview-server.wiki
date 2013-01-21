@@ -67,6 +67,6 @@ That's done with the `aws-overview-tools` repository. Let's add it.
 The "overview-manage" tool is rearing to go, but we need to fiddle with more SSH keys first.
 
 1. `ssh-keygen -f /opt/overview/config/ssh-keys/overview-server`
-1. echo "  IdentityFile /opt/overview/config/ssh-keys/overview-server" >> ~/.ssh/config`
+1. `echo "  IdentityFile /opt/overview/config/ssh-keys/overview-server" >> ~/.ssh/config`
 1. `ssh-keygen -f /opt/overview/config/ssh-keys/aws-overview-config`
-1. echo "  IdentityFile /opt/overview/config/ssh-keys/aws-overview-config" >> ~/.ssh/config`
+1. `echo "  IdentityFile /opt/overview/config/ssh-keys/aws-overview-config" >> ~/.ssh/config`
