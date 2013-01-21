@@ -72,3 +72,5 @@ The "overview-manage" tool is rearing to go, but we need to fiddle with more SSH
 1. `echo "  IdentityFile /opt/overview/config/ssh-keys/aws-overview-config" >> ~/.ssh/config`
 
 ... and add those keys to the appropriate GitHub projects, always named `aws-overview-tools`.
+
+BUG: Can't have multiple IdentityFiles, because git will always accept the first one and reject access to the other projects.
