@@ -1,6 +1,6 @@
 ## Prerequisites
 
-This guide is only for those who are happy with the command-line. It won't include full paths, so you'll need to navigate yourself.
+This guide is only for those who are happy with the command-line. It won't include full paths, so you'll need to navigate on your own.
 
 Do this before starting, on your development computer. You need to, if you want to create AWS instances.
 
