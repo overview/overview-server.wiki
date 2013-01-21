@@ -15,6 +15,8 @@ Do this before starting:
 
 The `manage` instance is a critical Amazon EC2 instance ... but the entire system will run fine if it doesn't exist. It's the only SSH endpoint that's open to the outside world. It compiles Overview and all configuration files for all instances (except itself) that differ from Ubuntu's default config files.
 
+### Creating the `manage` instance
+
 First, create the instance:
 
     $ AWS_KEYPAIR_NAME=adamhooper ./create_instance.rb manage us-east-1a
@@ -30,9 +32,41 @@ First, create the instance:
 
 The manage instance is a special case, so we can't just follow those steps.
 
+### Adding the `/opt/overview/config` volume
+
 Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 instances page) and go through the following:
 
-1. Run `ssh-keygen` # just press Enter when prompted
-2. Add the new `~/.ssh/id_rsa.pub` as a "Deploy Key" (with name `aws-overview-tools`) to three GitHub projects: `aws-overview-manage`, `aws-overview-tools` and `overview-server`. (The same key will also need to be copied to all other instances' `~/.ssh/authorized_keys` files, later. Never rely on your own private keys on Overview AWS instances, as we don't want to maintain everybody's keys on every server.)
-3. 
-    
+1. From the EC2 Management Console, create a new Standard, 1GiB EC2 volume. Attach it to /dev/sdf on the `manage` instance. Name it "Overview secrets and configuration" (because that's what it will store).
+1. `sudo mkdir -p /opt/overview/config`
+1. `sudo chown ubuntu:ubuntu /opt/overview -R`
+1. `sudo parted /dev/xvdf mklabel gpt`
+1. `sudo parted /dev/xvdf 'mkpart primary ext4 1 -1'`
+1. `sudo mkfs.ext4 /dev/xvdf1`
+1. `echo '/dev/xvdf1 /opt/overview/config auto defaults 0 0' | sudo tee -a /etc/fstab`
+1. `sudo mount /opt/overview/config`
+1. `sudo chown ubuntu:ubuntu /opt/overview/config`
+1. `mkdir /opt/overview/config/ssh-keys /opt/overview/config/manage`
+
+Now we have a place to store files. It will persist even if the instance shuts down. We will store all keys and passwords here, plus other configuration.
+
+### Adding `aws-overview-tools`
+
+The `manage` instance won't be able to spin up instances (because setting up permissions is too much hassle). But it _will_ be able to _manage_ instances. That means it will install Overview software on them and make them restart their services.
+
+That's done with the `aws-overview-tools` repository. Let's add it.
+
+1. `ssh-keygen -f /opt/overview/config/ssh-keys/aws-overview-tools` and press Enter when prompted for a password
+1. Copy the contents of `/opt/overview/config/ssh-keys/aws-overview-tools.pub` into the GitHub page, https://github.com/overview/aws-overview-tools/settings/keys (with name `aws-overview-tools`)
+1. `echo -e "Host github.com\n  IdentityFile /opt/overview/config/ssh-keys/aws-overview-tools" > ~/.ssh/config`
+1. `cd /opt/overview && git clone git@github.com:overview/aws-overview-tools.git`
+1. `(cd /opt/overview/aws-overview-tools/manage && sudo gem install bundler && bundle install)`
+1. `sudo ln -fs /opt/overview/aws-overview-tools/manage/run.sh /usr/local/bin/overview-manage`
+
+### Adding the other Git repositories
+
+The "overview-manage" tool is rearing to go, but we need to fiddle with more SSH keys first.
+
+1. `ssh-keygen -f /opt/overview/config/ssh-keys/overview-server`
+1. echo "  IdentityFile /opt/overview/config/ssh-keys/overview-server" >> ~/.ssh/config`
+1. `ssh-keygen -f /opt/overview/config/ssh-keys/aws-overview-config`
+1. echo "  IdentityFile /opt/overview/config/ssh-keys/aws-overview-config" >> ~/.ssh/config`
