@@ -17,8 +17,22 @@ The `manage` instance is a critical Amazon EC2 instance ... but the entire syste
 
 First, create the instance:
 
-    AWS_KEYPAIR_NAME=[keyWaiting for new manage instance to start...
+    $ AWS_KEYPAIR_NAME=adamhooper ./create_instance.rb manage us-east-1a
+    Waiting for new manage instance to start...
+    Instance started. Private IP address: 10.10.1.1
 
-Now log in (username ubuntu, and IP address discoverable on the AWS EC2 instances page) and go through the following:
+    Your next steps:
 
-    ssh-keygen # just press Enter when prompted
+    1. Log in to the new instance (through the manage instance) to set up its authorized_keys file.
+    2. Run overview-manage add-instance ENVIRONMENT.manage.10.10.1.1
+    3. Run overview-manage deploy-config ENVIRONMENT [VERSION]
+    4. Run overview-manage deploy ENVIRONMENT [VERSION]
+
+The manage instance is a special case, so we can't just follow those steps.
+
+Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 instances page) and go through the following:
+
+1. Run `ssh-keygen` # just press Enter when prompted
+2. Add the new `~/.ssh/id_rsa.pub` as a "Deploy Key" (with name `aws-overview-tools`) to three GitHub projects: `aws-overview-manage`, `aws-overview-tools` and `overview-server`. (The same key will also need to be copied to all other instances' `~/.ssh/authorized_keys` files, later. Never rely on your own private keys on Overview AWS instances, as we don't want to maintain everybody's keys on every server.)
+3. 
+    
