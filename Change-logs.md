@@ -1,5 +1,16 @@
 In reverse chronological order:
 
+## 2013-01-21
+### Features
+* New hybrid clustering algorithm!
+* Documents that could not be retrieved from document cloud are no longer included in the clustering.
+* The list of users is sorted more conveniently for admins.
+
+### Bugs Fixed
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
 
 ## 2013-01-14
 ### Features
