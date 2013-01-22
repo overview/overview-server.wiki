@@ -111,6 +111,82 @@ To build our Play project, we need [sbt](http://www.scala-sbt.org/) installed.
 
 Now the `play` command simply calls `sbt`. That's enough.
 
-### Testing it works
+### Setting up the `manage` secrets and configuration files
 
-1. `overview-manage build`. It will take a while.
+The `manage` tool relies on a couple of configuration files to build configuration files for other servers. Let's set those up.
+
+1. `cp /opt/overview/managed-code/config/repo/config/secrets-sample.yml /opt/overview/config/manage/secrets.yml`
+1. `cp /opt/overview/managed-code/config/repo/config/config-sample.yml /opt/overview/config/manage/config.yml`
+
+These files contain all information that we can't store in our git repositories. Many of these configuration settings involve interactions between processes: our `database` URL, for instance, or the port Netty listens on for HTTP traffic.
+
+### Testing that the `manage` instance can build
+
+1. `overview-manage build`. It should complete in 10-15 minutes.
+1. `overview-manage build-config`. It should be much faster.
+
+### Preparing to deploy other machines
+
+Now that the `manage` instance is up and running, we can use it to set up other machines.
+
+The other machines will all be behind a firewall: HTTP and HTTPS can pass, and everything else stops. (This is because the instances all have their own Security Groups, as configured from the AWS Management Console.) The instances will only allow SSH access from the `manage` instance (and each other). So we need a key for that.
+
+On the `manage` instance, run `ssh-keygen`. Import the contents of `/home/ubuntu/.ssh/id_rsa.pub` to the AWS Management Console, as the "manage" keypair.
+
+Do not copy the private key to your development machine. There's no point (because the instances it allows access to are all firewalled), and attackers who can't hack the `manage` instance might be able to hack your machine instead for the same effect.
+
+## The `database` instance
+
+The database is another complex component because it needs a special volume for holding data.
+
+__This component is the most likely to change as we measure performance__
+
+### Creating the `database` instance
+
+Create the instance from your development machine, using the `manage` key:
+
+    $ AWS_KEYPAIR_NAME=manage ./create_instance.rb database us-east-1a
+    Waiting for new database instance to start...
+    Instance started. Private IP address: 10.10.1.2
+
+    Your next steps:
+
+    1. Log in to the new instance (through the manage instance) to set up its authorized_keys file.
+    2. Run overview-manage add-instance ENVIRONMENT.database.10.10.1.2
+    3. Run overview-manage deploy-config ENVIRONMENT [VERSION]
+    4. Run overview-manage deploy ENVIRONMENT [VERSION]
+
+Now log into the database instance from the `manage` instance, using the IP provided. (This gets you through the one-time prompt to check the host's authenticity.)
+
+Notice that Postgres is already running on this instance, because it was installed as part of the AWS image.
+
+### Storing data on another volume
+
+We want _all_ Postgres data to be stored on a separate volume which survives after the instance terminates. We shouldn't use `CREATE TABLESPACE`, because we want Postgres' own system tables to be on the volume. So instead, we'll create a volume for `/var/lib/postgresql`.
+
+1. Run `sudo /etc/init.d/postgresql stop`
+1. From the EC2 Management Console, create a new Standard, 300GiB EC2 volume. Attach it to `/dev/sdf` on the `database` instance. Name it "Overview database".
+1. `sudo parted /dev/xvdf mklabel gpt`
+1. `sudo parted /dev/xvdf 'mkpart primary ext4 1 -1'`
+1. `sudo mkfs.ext4 /dev/xvdf1`
+1. `echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab`
+1. `sudo mv /var/lib/postgresql/9.1 /home/ubuntu/9.1`
+1. `sudo mount /var/lib/postgresql`
+1. `sudo chown postgres:postgres /var/lib/postgresql`
+1. `sudo mv /home/ubuntu/9.1 /var/lib/postgresql/9.1`
+1. `sudo /etc/init.d/postgresql start`
+
+### Creating the Overview database on the `database` instance
+
+Let's create the actual database for Overview. (Woo-hoo!)
+
+1. On the `database` instance: `sudo -u postgres createuser --no-createdb --no-createrole --no-superuser --pwprompt overview`
+1. On the `database` instance: `sudo -u postgres createdb -O overview overview`
+1. On the `manage` instance: edit `/opt/overview/config/manage/config.yml` and set up the IP address, username and password for the `database` instance. (Use the password you just typed in here.)
+
+TODO: let's create separate roles for evolutions, worker, and web. (Right now, the web server executes the evolutions, which is a Play-imposed problem. Once we solve that, we'll have more to gain.)
+
+### Setting up the `database` instance for managing
+
+1. Run `overview-manage add-instance production.database.10.10.1.2` to tell the `manage` instance about the new `database` instance.
+1. Run `overview-manage deploy-config production.database` to finish configuring the new database.
