@@ -67,10 +67,35 @@ That's done with the `aws-overview-tools` repository. Let's add it.
 The "overview-manage" tool is rearing to go, but we need to fiddle with more SSH keys first.
 
 1. `ssh-keygen -f /opt/overview/config/ssh-keys/overview-server`
-1. `echo "  IdentityFile /opt/overview/config/ssh-keys/overview-server" >> ~/.ssh/config`
 1. `ssh-keygen -f /opt/overview/config/ssh-keys/aws-overview-config`
-1. `echo "  IdentityFile /opt/overview/config/ssh-keys/aws-overview-config" >> ~/.ssh/config`
 
 ... and add those keys to the appropriate GitHub projects, always named `aws-overview-tools`.
 
-BUG: Can't have multiple IdentityFiles, because git will always accept the first one and reject access to the other projects.
+Unfortunately, we can't just put those keys in `~/.ssh/config`: GitHub will accept the first key and deny it access to these two projects. Our solution is to modify the `GIT_SSH` environment variable to choose the correct identity based on project.
+
+Create `~/bin` and add `ssh-with-github-keys`:
+
+    #!/bin/sh
+
+    USER_AND_HOST=$1
+    COMMAND=$2
+
+    if [[ $USER_AND_HOST == "git@github.com" ]]
+      if [[ $COMMAND =~ "aws-overview-config.git" ]]
+        ssh $1 -i /opt/overview/config/ssh-keys/aws-overview-config $2
+      elif [[ $COMMAND =~ "aws-overview-tools.git" ]]
+        ssh $1 -i /opt/overview/config/ssh-keys/aws-overview-tools $2
+      elif [[ $COMMAND =~ "overview-server.git" ]]
+        ssh $1 -i /opt/overview/config/ssh-keys/overview-server $2
+      else
+        ssh $1 $2
+      end
+    else
+      ssh $1 $2
+    fi
+
+Now:
+
+1. `chmod +x ~/bin/ssh-with-github-keys`
+1. `echo "export GIT_SSH=/home/ubuntu/bin/ssh-with-github-keys" >> /home/ubuntu/.profile`
+1. Log out and log back in, to pick up the new GIT_SSH variable
