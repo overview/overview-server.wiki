@@ -110,3 +110,7 @@ To build our Play project, we need [sbt](http://www.scala-sbt.org/) installed.
 1. `chmod +x /home/ubuntu/bin/play`
 
 Now the `play` command simply calls `sbt`. That's enough.
+
+### Testing it works
+
+1. `overview-manage build`. It will take a while.
