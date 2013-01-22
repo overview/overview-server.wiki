@@ -60,6 +60,7 @@ That's done with the `aws-overview-tools` repository. Let's add it.
 1. `echo -e "Host github.com\n  IdentityFile /opt/overview/config/ssh-keys/aws-overview-tools" > ~/.ssh/config`
 1. `cd /opt/overview && git clone git@github.com:overview/aws-overview-tools.git`
 1. `(cd /opt/overview/aws-overview-tools/manage && sudo gem install bundler && bundle install)`
+1. `echo '---' > /opt/overview/config/manage/state.yml && ln -sf /opt/overview/config/manage/state.yml /opt/overview/aws-overview-tools/manage/state.yml`
 1. `sudo ln -fs /opt/overview/aws-overview-tools/manage/run.sh /usr/local/bin/overview-manage`
 
 ### Adding the other Git repositories to the `manage` instance
