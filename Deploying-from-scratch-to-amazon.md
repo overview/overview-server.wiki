@@ -106,4 +106,7 @@ Now:
 To build our Play project, we need [sbt](http://www.scala-sbt.org/) installed.
 
 1. Copy `sbt-launch.jar` from the Play distribution to `/home/ubuntu/bin`. (We need it from the Play distribution because the most recent version may behave differently.)
-1. `echo 'java -jar `dirname $0`/sbt-launch.jar "$@"' > /home/ubuntu/bin/play`
+1. `echo 'java -jar $(dirname $0)/sbt-launch.jar "$@"' > /home/ubuntu/bin/play`
+1. `chmod +x /home/ubuntu/bin/play`
+
+Now the `play` command simply calls `sbt`. That's enough.
