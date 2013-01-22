@@ -75,27 +75,28 @@ Unfortunately, we can't just put those keys in `~/.ssh/config`: GitHub will acce
 
 Create `~/bin` and add `ssh-with-github-keys`:
 
-    #!/bin/sh
+    #!/bin/bash
 
     USER_AND_HOST=$1
     COMMAND=$2
 
-    if [[ $USER_AND_HOST == "git@github.com" ]]
-      if [[ $COMMAND =~ "aws-overview-config.git" ]]
+    if [[ $USER_AND_HOST == "git@github.com" ]]; then
+      if [[ $COMMAND =~ "aws-overview-config.git" ]]; then
         ssh $1 -i /opt/overview/config/ssh-keys/aws-overview-config $2
-      elif [[ $COMMAND =~ "aws-overview-tools.git" ]]
+      elif [[ $COMMAND =~ "aws-overview-tools.git" ]]; then
         ssh $1 -i /opt/overview/config/ssh-keys/aws-overview-tools $2
-      elif [[ $COMMAND =~ "overview-server.git" ]]
+      elif [[ $COMMAND =~ "overview-server.git" ]]; then
         ssh $1 -i /opt/overview/config/ssh-keys/overview-server $2
       else
         ssh $1 $2
-      end
+      fi  
     else
       ssh $1 $2
-    fi
+    fi  
 
 Now:
 
 1. `chmod +x ~/bin/ssh-with-github-keys`
 1. `echo "export GIT_SSH=/home/ubuntu/bin/ssh-with-github-keys" >> /home/ubuntu/.profile`
 1. Log out and log back in, to pick up the new GIT_SSH variable
+1. Test by running `overview-manage checkout` and `overview-manage checkout-config`. The checkouts should appear in `/opt/overview/managed-code/main/repo` and `/opt/overview/managed-code/config/repo`. (These commands would be run automatically in later steps anyway, but they're useful tests.)
