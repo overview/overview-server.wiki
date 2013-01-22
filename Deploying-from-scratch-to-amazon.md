@@ -191,3 +191,15 @@ TODO: let's create separate roles for evolutions, worker, and web. (Right now, t
 
 1. Run `overview-manage add-instance production.database.10.10.1.2` to tell the `manage` instance about the new `database` instance.
 1. Run `overview-manage deploy-config production.database` to finish configuring the new database.
+
+## The `worker` instance
+
+Each worker has a single Java program running, managed by an upstart script.
+
+Start one like this:
+
+1. AWS_KEYPAIR_NAME=manage ./create_instance.rb worker us-east-1a
+1. ssh through the `manage` instance to the new one
+1. Run `overview-manage add-instance production.worker.10.x.x.x`
+1. Run `overview-manage deploy-config production.worker.10.x.x.x`
+1. Run `overview-manage deploy production.worker.10.x.x.x`
