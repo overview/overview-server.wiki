@@ -32,7 +32,7 @@ First, create the instance:
 
 The manage instance is a special case, so we can't just follow those steps.
 
-### Adding the `/opt/overview/config` volume
+### Adding an `/opt/overview/config` volume to the `manage` instance
 
 Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 instances page) and go through the following:
 
@@ -49,7 +49,7 @@ Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 inst
 
 Now we have a place to store files. It will persist even if the instance shuts down. We will store all keys and passwords here, plus other configuration.
 
-### Adding `aws-overview-tools`
+### Adding `aws-overview-tools` to the `manage` instance
 
 The `manage` instance won't be able to spin up instances (because setting up permissions is too much hassle). But it _will_ be able to _manage_ instances. That means it will install Overview software on them and make them restart their services.
 
@@ -62,7 +62,7 @@ That's done with the `aws-overview-tools` repository. Let's add it.
 1. `(cd /opt/overview/aws-overview-tools/manage && sudo gem install bundler && bundle install)`
 1. `sudo ln -fs /opt/overview/aws-overview-tools/manage/run.sh /usr/local/bin/overview-manage`
 
-### Adding the other Git repositories
+### Adding the other Git repositories to the `manage` instance
 
 The "overview-manage" tool is rearing to go, but we need to fiddle with more SSH keys first.
 
@@ -100,3 +100,10 @@ Now:
 1. `echo "export GIT_SSH=/home/ubuntu/bin/ssh-with-github-keys" >> /home/ubuntu/.profile`
 1. Log out and log back in, to pick up the new GIT_SSH variable
 1. Test by running `overview-manage checkout` and `overview-manage checkout-config`. The checkouts should appear in `/opt/overview/managed-code/main/repo` and `/opt/overview/managed-code/config/repo`. (These commands would be run automatically in later steps anyway, but they're useful tests.)
+
+### Getting the `manage` instance ready for build
+
+To build our Play project, we need [sbt](http://www.scala-sbt.org/) installed.
+
+1. Copy `sbt-launch.jar` from the Play distribution to `/home/ubuntu/bin`. (We need it from the Play distribution because the most recent version may behave differently.)
+1. `echo 'java -jar `dirname $0`/sbt-launch.jar "$@"' > /home/ubuntu/bin/play`
