@@ -198,8 +198,23 @@ Each worker has a single Java program running, managed by an upstart script.
 
 Start one like this:
 
-1. AWS_KEYPAIR_NAME=manage ./create_instance.rb worker us-east-1a
+1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker us-east-1a`
 1. ssh through the `manage` instance to the new one
 1. Run `overview-manage add-instance production.worker.10.x.x.x`
 1. Run `overview-manage deploy-config production.worker.10.x.x.x` (it may fail because the code isn't deployed)
 1. Run `overview-manage deploy production.worker.10.x.x.x`
+
+The worker will likely crash, because there's no database schema yet. We'll restart it later.
+
+## The `web` instance
+
+At long last! The `web` instance runs both haproxy (for SSL) and a Netty server.
+
+Start one like this:
+
+1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web us-east-1a`
+1. ssh through the `manage` instance to the new one
+1. Run `overview-manage add-instance production.web.10.x.x.x`
+1. Run `overview-manage deploy-config production.web.10.x.x.x` (it may fail because the code isn't deployed)
+1. Run `overview-manage deploy production.web.10.x.x.x`
+
