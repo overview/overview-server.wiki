@@ -193,6 +193,7 @@ TODO: let's create separate roles for evolutions, worker, and web. (Right now, t
 
 1. Run `overview-manage add-instance production.database.10.10.1.2` to tell the `manage` instance about the new `database` instance.
 1. Run `overview-manage deploy-config production.database` to finish configuring the new database.
+1. Log in to the database instance and run `sudo /etc/init.d/postgresql stop; sleep 2; sudo /etc/init.d/postgresql start`. (`overview-manage` does not restart Postgres automatically, because it's very rarely needed. It only reloads the configuration files. We need to restart Postgres when changing a few configuration parameters, such as the IP addresses the server listens on.)
 
 ## The `worker` instance
 
@@ -220,3 +221,30 @@ Start one like this:
 1. Run `overview-manage deploy-config production.web.10.x.x.x` (it may fail because the code isn't deployed)
 1. Run `overview-manage deploy production.web.10.x.x.x`
 
+## Setting up shortcuts on your development machine
+
+You can't SSH directly to the web servers from your development machine, but you can avoid the hassle of remembering IPs.
+
+Create a script on your development machine, `overview-manage` (in your `PATH`--for instance, in `~/bin`), with the following contents:
+
+    #!/bin/sh
+
+    MANAGE_SERVER="ubuntu@the-manage-instance-public-DNS-address.amazonaws.com"
+
+    if [ "$1" = "ssh" ]; then
+      if [ -n "$2" ] && [ -n "$3" ]; then
+        IP_ADDRESS_COMMAND="overview-manage status | grep '$2' | grep '$3' | head -n 1 | cut -f 4"
+        SSH_COMMAND="ssh \$($IP_ADDRESS_COMMAND)"
+        ssh -t "$MANAGE_SERVER" $SSH_COMMAND
+      else
+        ssh "$MANAGE_SERVER"
+      fi
+    else
+      ssh "$MANAGE_SERVER" "overview-manage $@"
+    fi
+
+Now, you don't need to run `ssh` directly any more:
+
+* `overview-manage [COMMAND...]` will SSH in, run `overview-manage` and disconnect. (Try it with, say, `overview-manage status` and `overview-manage deploy production master`)
+* `overview-manage ssh` will SSH to the `manage` instance. (This is useful if there are build problems.)
+* `overview-manage ssh production web` will SSH through the `manage` instance to the first `production.web` instance. (Use `overview-manage status` to see all instances.)
