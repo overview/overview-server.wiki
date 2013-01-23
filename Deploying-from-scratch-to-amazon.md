@@ -119,6 +119,8 @@ The `manage` tool relies on a couple of configuration files to build configurati
 1. `cp /opt/overview/managed-code/config/repo/config/secrets-sample.yml /opt/overview/config/manage/secrets.yml`
 1. `cp /opt/overview/managed-code/config/repo/config/config-sample.yml /opt/overview/config/manage/config.yml`
 
+Now edit these files.
+
 These files contain all information that we can't store in our git repositories. Many of these configuration settings involve interactions between processes: our `database` URL, for instance, or the port Netty listens on for HTTP traffic.
 
 ### Testing that the `manage` instance can build
