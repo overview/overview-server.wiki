@@ -195,6 +195,26 @@ TODO: let's create separate roles for evolutions, worker, and web. (Right now, t
 1. Run `overview-manage deploy-config production.database` to finish configuring the new database.
 1. Log in to the database instance and run `sudo /etc/init.d/postgresql stop; sleep 2; sudo /etc/init.d/postgresql start`. (`overview-manage` does not restart Postgres automatically, because it's very rarely needed. It only reloads the configuration files. We need to restart Postgres when changing a few configuration parameters, such as the IP addresses the server listens on.)
 
+### Backing up the `database` instance
+
+We need to back up databases.
+
+Our implementation and rationale:
+
+* We just take a snapshot of the entire volume. Rationale: [it works](http://www.postgresql.org/docs/9.1/static/backup-file.html) and (replicated with S3)[http://aws.amazon.com/ebs/].
+* We don't bother automatically replicating to other regions or outside AWS. Rationale: easier/cheaper. We don't need the extra availability (if an availability zone goes down, we can simply suffer) or durability (if EC2 *and* S3 both lose our data, the world won't end).
+* We don't freeze the filesystem when backing up. Rationale: Postgres is consistent up to the most recent `fsync`, and since `fsync=on`, the most recent `fsync` is recent indeed. Our backups are exactly what we'd get if the plug were pulled on a physical disk during normal operation: a quick filesystem repair is all we need. (The web is awash with `ec2-consistent-snapshot` references, but we don't use it: it requires a database lock, which doesn't scale.)
+
+(If these decisions change, update the wiki.)
+
+1. On the IAM Management Console, Create User with name `manage` and an access key but no password.
+1. Still in the IAM Management Console, select the new user, go to "Attach User Policy", and use the "Policy Generator" to allow only "Amazon EC2 -> CreateSnapshot".
+1. Copy the contents of the access key file into `/home/ubuntu/.aws/env.sh` on the `manage` instance, chmod `0700`, with the format `#!/bin/sh\nAWS_ACCESS_KEY=[key]\nAWS_SECRET_KEY=[key]\n$@`.
+1. Download EC2 API tools, at least version 1.6: `wget http://mirrors.us.kernel.org/ubuntu//pool/multiverse/e/ec2-api-tools/ec2-api-tools_1.6.1.1-0ubuntu1_all.deb`
+1. `sudo dpkg -i ec2-api-tools*.deb` on the `manage` instance
+1. On the `manage` instance, `crontab -e` and add the following line: `0 2 * * * /home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`, where `VOLUME_ID` looks like `vol-abcd1234`
+1. Test by running `/home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`. (This will also "spin up" with a full snapshot; future snapshots tasks will be as speedy as diffs.)
+
 ## The `worker` instance
 
 Each worker has a single Java program running, managed by an upstart script.
