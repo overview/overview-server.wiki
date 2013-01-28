@@ -221,6 +221,14 @@ Start one like this:
 1. Run `overview-manage deploy-config production.web.10.x.x.x` (it may fail because the code isn't deployed)
 1. Run `overview-manage deploy production.web.10.x.x.x`
 
+### The `web` instance's public IP address
+
+We want a permanent IP address, since it takes too long for an edited DNS record to propagate. The IP address should forward traffic to our `web` instance.
+
+1. Create an "Elastic IP address" in Amazon EC2
+1. Associate the address with the `web` instance
+1. Use the Elastic IP address in DNS
+
 ## Setting up shortcuts on your development machine
 
 You can't SSH directly to the web servers from your development machine, but you can avoid the hassle of remembering IPs.
