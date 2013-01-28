@@ -213,7 +213,7 @@ Our implementation and rationale:
 1. Download EC2 API tools, at least version 1.6: `wget http://mirrors.us.kernel.org/ubuntu//pool/multiverse/e/ec2-api-tools/ec2-api-tools_1.6.1.1-0ubuntu1_all.deb`
 1. `sudo dpkg -i ec2-api-tools*.deb` on the `manage` instance
 1. On the `manage` instance, `crontab -e` and add the following line: `0 2 * * * /home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`, where `VOLUME_ID` looks like `vol-abcd1234`
-1. Test by running `/home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`. (This will also "spin up" with a full snapshot; future snapshots tasks will be as speedy as diffs.)
+1. Test by running `/home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`. (This first snapshot will be very slow; future snapshots tasks will speedy because they use clever diff algorithms.)
 
 You can restore from the snapshot in the EC2 Management Console: just highlight the snapshot and click "Create Volume".
 
