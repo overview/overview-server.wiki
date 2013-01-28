@@ -25,3 +25,20 @@ But if you're logged into the `database` instance, it's easier (as long as you'r
 1. Run `SELECT 'ALTER TABLE "' || tablename || '" OWNER TO overview;' FROM pg_tables WHERE schemaname = 'public';` in a database shell
 1. Copy/paste all resulting commands back into the same database shell.
 1. `overview-manage restart production`
+
+## Editing configuration files on any instance
+
+1. Check out `aws-overview-config`
+1. Edit the appropriate file--for instance, `templates/web/root/etc/init/overview-web-server.conf` will map to `/etc/init/overview-web-server.conf` on the `web` instance. Look at `config/config-sample.yml` and `config/secrets-sample.yml` to see which variables are available to you; there are also `database_ip` and `database_url`.
+1. Commit and push the changes
+1. `overview-manage deploy-config ENV.INSTANCE`, e.g., `production.web`
+
+You may overwrite any system file, but you can never delete configuration files through this system. (You'll have to log in to each system manually.)
+
+It may be more practical to:
+
+1. SSH to an instance (e.g., `overview-manage ssh production web`)
+1. Edit the config file and then make it take effect--for instance, `sudo restart overview-web-server`
+1. Follow the above steps
+
+This will save you from committing embarrassing typos.
