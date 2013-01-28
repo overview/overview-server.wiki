@@ -201,7 +201,7 @@ We need to back up databases.
 
 Our implementation and rationale:
 
-* We just take a snapshot of the entire volume. Rationale: [it works](http://www.postgresql.org/docs/9.1/static/backup-file.html) and (replicated with S3)[http://aws.amazon.com/ebs/].
+* We just take a snapshot of the entire volume. Rationale: [it works](http://www.postgresql.org/docs/9.1/static/backup-file.html) and [it's replicated over S3](http://aws.amazon.com/ebs/).
 * We don't bother automatically replicating to other regions or outside AWS. Rationale: easier/cheaper. We don't need the extra availability (if an availability zone goes down, we can simply suffer) or durability (if EC2 *and* S3 both lose our data, the world won't end).
 * We don't freeze the filesystem when backing up. Rationale: Postgres is consistent up to the most recent `fsync`, and since `fsync=on`, the most recent `fsync` is recent indeed. Our backups are exactly what we'd get if the plug were pulled on a physical disk during normal operation: a quick filesystem repair is all we need. (The web is awash with `ec2-consistent-snapshot` references, but we don't use it: it requires a database lock, which doesn't scale.)
 
