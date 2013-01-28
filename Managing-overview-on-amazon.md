@@ -1,8 +1,22 @@
 ## Getting a database shell
 
-* `overview-manage ssh` to log in to the `manage` instance
-* `grep database-url /opt/overview/config/manage/secrets.yml` to find the URL of the Postgres database
-* `Ctrl-D` to log out
-* `overview-manage ssh production web` to log in to a server that isn't separated from the database by a firewall
-* `sudo apt-get install postgresql-client-9.1` if it isn't already installed.
-* `psql --host [HOST] --user [USERNAME] [DATABASE]` and enter the password.
+1. `overview-manage ssh production database` to log in to the `database` instance
+1. `sudo -u postgres psql overview`
+
+## Creating a `.psql` database backup
+
+This works even while the database is being modified. The backed-up database will have the exact same state as the database had when the backup started.
+
+If you're backing up a database from a remote Postgres server:
+
+1. Find the host, username, database and password of the database to back up.
+1. `pg_dump -Fc -f backup.psql --host HOST --user USERNAME DATABASE` and enter the password.
+
+But if you're logged into the `database` instance, it's easier (as long as you're in a directory with the right permissions):
+
+1. `sudo -u postgres pg_dump -Fc -f backup.psql`
+
+## Restoring a `.psql` database backup
+
+1. Run `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` in a database shell.
+1. Run `sudo -u postgres psql -f BACKUP-FILENAME DATABASE`
