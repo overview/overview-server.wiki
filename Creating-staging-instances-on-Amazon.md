@@ -46,12 +46,14 @@ And test away, at http://staging.overviewproject.org
 * Production uses an Elastic IP; staging does not. This may frustrate you if you try to browse to staging before your browser or DNS server have updated to the newest entry. If DNS works as it should, the cache should be flushed within a minute.
 * The production `database` instance is more powerful than the staging one. Everything `staging` can do `production` can do better, but not vice-versa.
 * The `staging` database has a different password.
+* The cookie domain is different. We don't have any cookies on `overviewproject.org`: we only have them on `www.overviewproject.org` and `staging.overviewproject.org`. That ensures no overlaps.
 
 ## Similarities between `staging` and `production`
 
 * The network topology is the same
 * The configuration files are near-identical. The only differences are specified in `/opt/overview/config/manage/config.yml` and `secrets.yml` on the `manage` instance.
 * The `staging` database is a snapshot of the `production` one.
+* The SSL key is the same.
 
 ## Security concerns
 
