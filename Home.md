@@ -10,6 +10,7 @@ Welcome to the overview-server wiki!
 * [[Setting up a development environment]]
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
+* [[Creating staging instances on Amazon]]
 * [[Git Workflow]]
 * [[Heroku commands]]
 * [[Deployment Process]]
