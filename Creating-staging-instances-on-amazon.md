@@ -34,6 +34,7 @@ Rather than create a new database, we can create one from our latest backup. Thi
 ## All together
 
 1. Run `overview-manage deploy-config staging`
+1. `overview-manage ssh staging database` and `sudo /etc/init.d/postgresql restart` to pick up the new configuration.
 1. Run `overview-manage deploy staging [TAG]`
 1. Edit the DNS `CNAME` entry for `staging.overviewproject.org` to point to the "Public DNS" of the web instance. (It's visible in the EC2 Management Console.)
 
