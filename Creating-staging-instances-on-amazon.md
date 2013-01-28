@@ -42,6 +42,23 @@ And test away, at http://staging.overviewproject.org
 ## Differences between `staging` and `production`
 
 * Production uses an Elastic IP; staging does not. This may frustrate you if you try to browse to staging before your browser or DNS server have updated to the newest entry. If DNS works as it should, the cache should be flushed within a minute.
-* The Production database is more powerful than the staging one. Everything `staging` can do `production` can do better, but not vice-versa.
+* The production `database` instance is more powerful than the staging one. Everything `staging` can do `production` can do better, but not vice-versa.
+* The `staging` database has a different password.
 
 ## Similarities between `staging` and `production`
+
+* The network topology is the same
+* The configuration files are near-identical. The only differences are specified in `/opt/overview/config/manage/config.yml` and `secrets.yml` on the `manage` instance.
+* The `staging` database is a snapshot of the `production` one.
+
+## Security concerns
+
+* Our users' sensitive data is on the `database-staging` instance, so if that database is hacked, we expose real data. Our only comfort is that the hacker can't edit the live database (it's on a different computer, with a different password, in a different security group).
+
+We solve these concerns by shutting down the `staging` instance when it isn't in use.
+
+## Shutting down
+
+* Terminate all instances whose tags end in `-staging`.
+
+Be extra-careful not to terminate non-`staging` instances. That would lead to downtime (though we wouldn't lose data).
