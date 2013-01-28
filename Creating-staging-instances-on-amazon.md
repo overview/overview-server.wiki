@@ -59,6 +59,7 @@ We solve these concerns by shutting down the `staging` instance when it isn't in
 
 ## Shutting down
 
-* Terminate all instances whose tags end in `-staging`.
+1. Run `overview-manage status | grep staging` and run `overview-manage remove-instance staging.ENV.IP` for each listed `ENV` and `IP`.
+1. Terminate all instances whose tags end in `-staging`.
 
 Be extra-careful not to terminate non-`staging` instances. That would lead to downtime (though we wouldn't lose data).
