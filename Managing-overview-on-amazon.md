@@ -22,3 +22,4 @@ But if you're logged into the `database` instance, it's easier (as long as you'r
 
 1. Run `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` in a database shell.
 1. Run `sudo -u postgres pg_restore -v -c -d DATABASE --no-owner FILENAME`
+1. `overview-manage restart production`
