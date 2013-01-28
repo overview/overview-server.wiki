@@ -209,7 +209,7 @@ Our implementation and rationale:
 
 1. On the IAM Management Console, Create User with name `manage` and an access key but no password.
 1. Still in the IAM Management Console, select the new user, go to "Attach User Policy", and use the "Policy Generator" to allow only "Amazon EC2 -> CreateSnapshot".
-1. Copy the contents of the access key file into `/home/ubuntu/.aws/env.sh` on the `manage` instance, chmod `0700`, with the format `#!/bin/sh\nAWS_ACCESS_KEY=[key]\nAWS_SECRET_KEY=[key]\n$@`.
+1. Copy the contents of the access key file into `/home/ubuntu/.aws/env.sh` on the `manage` instance, chmod `0700`, with the format `#!/bin/sh\nAWS_ACCESS_KEY=[key] AWS_SECRET_KEY=[key] "$@"`.
 1. Download EC2 API tools, at least version 1.6: `wget http://mirrors.us.kernel.org/ubuntu//pool/multiverse/e/ec2-api-tools/ec2-api-tools_1.6.1.1-0ubuntu1_all.deb`
 1. `sudo dpkg -i ec2-api-tools*.deb` on the `manage` instance
 1. On the `manage` instance, `crontab -e` and add the following line: `0 2 * * * /home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`, where `VOLUME_ID` looks like `vol-abcd1234`
