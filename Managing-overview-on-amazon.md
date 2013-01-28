@@ -42,3 +42,7 @@ It may be more practical to:
 1. Follow the above steps
 
 This will save you from committing embarrassing typos.
+
+## Deploying a new version
+
+`overview-manage deploy production [TAG]`. If you don't specify TAG, it will use `master`.
