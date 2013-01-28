@@ -215,6 +215,8 @@ Our implementation and rationale:
 1. On the `manage` instance, `crontab -e` and add the following line: `0 2 * * * /home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`, where `VOLUME_ID` looks like `vol-abcd1234`
 1. Test by running `/home/ubuntu/.aws/env.sh /usr/bin/ec2-create-snapshot VOLUME_ID --description "Daily backup"`. (This will also "spin up" with a full snapshot; future snapshots tasks will be as speedy as diffs.)
 
+You can restore from the snapshot in the EC2 Management Console: just highlight the snapshot and click "Create Volume".
+
 ## The `worker` instance
 
 Each worker has a single Java program running, managed by an upstart script.
