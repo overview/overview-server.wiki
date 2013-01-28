@@ -1,5 +1,15 @@
 In reverse chronological order:
 
+## 2013-01-28
+### Features
+* The URLs and Error code of documents that could not be retrieved during a DocumentCloud import can now be viewed.
+
+### Bugs Fixed
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
 ## 2013-01-21
 ### Features
 * New hybrid clustering algorithm!
