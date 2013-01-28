@@ -65,7 +65,7 @@ We solve these concerns by shutting down the `staging` instance when it isn't in
 
 1. Run `for instance in $(overview-manage status | grep staging | cut -f2,3,4 | sed -e s/\\s/./g); do overview-manage remove-instance $instance; done` (that runs `overview-manage remove-instance` for every `staging` instance.
 1. On the EC2 console, terminate all instances whose tags end in `-staging`.
-1. Delete the `database-staging` volume. (You may "force detach" first, if your instance is taking a while to shut down.)
+1. Delete the `database-staging` volume. (You may "force detach" first, if your instance is taking a while to shut down. But if you're doing "force detach", make sure you aren't detaching the production volume!)
 
 Be extra-careful not to terminate non-`staging` instances. That would lead to downtime (though we wouldn't lose data).
 
