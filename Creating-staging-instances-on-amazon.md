@@ -10,8 +10,38 @@ You'll also need the prerequisites from [[Deploying from scratch to Amazon]], so
 
 ## Database
 
+Rather than create a new database, we can create one from our latest backup. This serves the dual purpose of verifying that our backups always work.
+
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb database_staging us-east-1a`
 1. `overview-manage add-instance staging.database.10.x.x.x`
 1. `overview-manage ssh staging database`
 1. On the EC2 Management Console, go to "Snapshots", pick the most recent "Daily backup" and click "Create volume". Make it "Standard" and the same size as the original. (On EC2, it can't be any smaller.) Go to "Volumes", find the new volume (its status will be "Loading...", meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `database-staging` instance under `/dev/sdf`.
 1. In the `staging-database` instance: `sudo /etc/init.d/postgresql stop && sudo rm -rf /var/lib/postgresql/* && echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/postgresql && sudo /etc/init.d/postgresql start`
+1. Still in the instance: `sudo -u postgres psql overview -c "ALTER USER overview PASSWORD 'overview'"` (so if there's a security hole in the staging server, it won't expose our database password).
+
+## Worker
+
+1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker_staging us-east-1a`
+1. `overview-manage add-instance staging.worker.10.x.x.x`
+1. `overview-manage ssh staging worker` and then log out
+
+## Web
+
+1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web_staging us-east-1a`
+1. `overview-manage add-instance staging.web.10.x.x.x`
+1. `overview-manage ssh staging web` and then log out
+
+## All together
+
+1. Run `overview-manage deploy-config staging`
+1. Run `overview-manage deploy staging`
+1. Edit the DNS entry for `staging.overviewproject.org` to point to the public IP of the web instance. (It's visible in the EC2 Management Console.)
+
+And test away, at http://staging.overviewproject.org
+
+## Differences between `staging` and `production`
+
+* Production uses an Elastic IP; staging does not. This may frustrate you if you try to browse to staging before your browser or DNS server have updated to the newest entry. If DNS works as it should, the cache should be flushed within a minute.
+* The Production database is more powerful than the staging one. Everything `staging` can do `production` can do better, but not vice-versa.
+
+## Similarities between `staging` and `production`
