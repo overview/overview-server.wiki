@@ -50,6 +50,7 @@ And test away, at http://staging.overviewproject.org
 * The production `database` instance is more powerful than the staging one. Everything `staging` can do `production` can do better, but not vice-versa.
 * The `staging` database has a different password.
 * The cookie domain is different. We don't have any cookies on `overviewproject.org`: we only have them on `www.overviewproject.org` and `staging.overviewproject.org`. That ensures no overlaps.
+* Only on `production` do we redirect from `http(?:s)://overviewproject.org` to `https://www.overviewproject.org`.
 
 ## Similarities between `staging` and `production`
 
