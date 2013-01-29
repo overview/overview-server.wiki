@@ -4,7 +4,7 @@ But the scripts aren't all written. This is what it takes to set up a staging en
 
 ## Prerequisites
 
-You'll need the `overview-manage` script on your desktop. It's just a wrapper to `ssh` the `manage` instance.
+You'll need the `overview-manage` script on your desktop, described at the bottom of [[Deploying from scratch to Amazon]]. It's just a wrapper to `ssh` the `manage` instance.
 
 You'll also need the prerequisites from [[Deploying from scratch to Amazon]], so you can spin the instances up. (TODO: add spin-up functionality to overview-manage?)
 
