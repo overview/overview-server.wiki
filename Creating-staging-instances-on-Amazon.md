@@ -17,7 +17,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. `overview-manage ssh staging database`
 1. On the EC2 Management Console, go to "Snapshots", pick the most recent "Daily backup" and click "Create volume". Make it "Standard" and the same size as the original. (On EC2, it can't be any smaller.) Go to "Volumes", find the new volume (its status will be "Loading...", meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `database-staging` instance under `/dev/sdf`.
 1. Give the volume a Tag: `Name` `database-staging`.
-1. In the `staging-database` instance: `sudo /etc/init.d/postgresql stop ``&& sudo rm -rf /var/lib/postgresql/* ``&& echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab ``&& sudo mount /var/lib/postgresql ``&& sudo /etc/init.d/postgresql start`
+1. In the `staging-database` instance: `sudo /etc/init.d/postgresql stop` `&& sudo rm -rf /var/lib/postgresql/*` `&& echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab` `&& sudo mount /var/lib/postgresql` `&& sudo /etc/init.d/postgresql start`
 1. Still in the instance: `sudo -u postgres psql overview -c "ALTER USER overview PASSWORD 'overview'"` (so if there's a security hole in the staging server, it won't expose our database password).
 
 ## Worker
