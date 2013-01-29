@@ -46,3 +46,10 @@ This will save you from committing embarrassing typos.
 ## Deploying a new version
 
 `overview-manage deploy production [TAG]`. If you don't specify TAG, it will use `master`.
+
+## Updating `overview-manage` on the `manage` instance
+
+1. Push a new version to Git
+2. `overview-manage ssh` to connect to the `manage` instance, then `cd /opt/overview/aws-overview-tools && git pull --rebase`.
+
+It wouldn't be the end of the world if you modified the repository directly on the `manage` instance and then pushed. But there wouldn't be an author in the commit logs. 
