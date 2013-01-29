@@ -15,7 +15,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb database_staging us-east-1a`
 1. `overview-manage add-instance staging.database.10.x.x.x`
 1. `overview-manage ssh staging database`
-1. On the EC2 Management Console, go to "Snapshots", pick the most recent "Daily backup" and click "Create volume". Make it "Standard" and the same size as the original. (On EC2, it can't be any smaller.) Go to "Volumes", find the new volume (its status will be "Loading...", meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `database-staging` instance under `/dev/sdf`.
+1. On the EC2 Management Console, go to "Snapshots", pick the most recent "Daily backup" and click "Create volume". Make it "Standard" and the same size as the original. (On EC2, it can't be any smaller.) Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `database-staging` instance under `/dev/sdf`.
 1. Give the volume a Tag: `Name` `database-staging`.
 1. In the `staging-database` instance: 
 
