@@ -12,6 +12,7 @@ You'll also need the prerequisites from [[Deploying from scratch to Amazon]], so
 
 Rather than create a new database, we can create one from our latest backup. As a side effect, this verifies that our backups always work.
 
+1. `cd aws-overview-tools/instances`
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb database_staging us-east-1a`
 1. `overview-manage add-instance staging.database.10.x.x.x`
 1. `overview-manage ssh staging database`
