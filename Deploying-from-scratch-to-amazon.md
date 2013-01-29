@@ -6,7 +6,14 @@ Do this before starting, on your development computer. You need to, if you want 
 
 * Download the `aws-overview-tools` repository, to use the tools within it.
 * Create a `~/.aws/aws-credential-file.txt`, as specified elsewhere on the Internet.
-* Create `EC2_PRIVATE_KEY` and `EC2_CERT` files and ensure they're always in your environment--again, as specified elsewhere on the Internet.
+    * To create a new Access Key, goto the [User management](https://console.aws.amazon.com/iam/home#s=Users) page, select your user id, and select action _Manage Access Keys_
+    * Select _Create Access Key_ and download or copy the Secret Key.
+    * Once you have the Access Key Id and Secret Key, store them in `~/.aws/aws-credential-file.txt` (file name and location must be as specified). The file should have the format:
+```
+AWSAccessKeyId=<as shown in the Manage Access Key window>
+AWSSecretKey=<what you saved when you created the key>
+```
+    * If the private key is lost, a new key must be generated.
 * Install ruby 1.9, and then `gem install bundler`
 * Install an RSA keypair in Amazon Web Services (this can be your usual SSH identity), and add the private key to your SSH agent (using ssh-add) if it isn't already there. This guide will refer to the keypair name you typed into Amazon as `[keypairname]`.
 * Within each `aws-overview-tools` subdirectory, run `bundle install`
