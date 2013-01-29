@@ -53,4 +53,10 @@ This will save you from committing embarrassing typos.
 2. `overview-manage ssh` to connect to the `manage` instance, then `cd /opt/overview/aws-overview-tools && git pull --rebase`.
 3. Log out
 
-It wouldn't be the end of the world if you modified the repository directly on the `manage` instance and then pushed. But there wouldn't be an author in the commit logs. 
+It wouldn't be the end of the world if you modified the repository directly on the `manage` instance and then pushed. But there wouldn't be an author in the commit logs.
+
+## Granting or revoking access to the `manage` instance
+
+Edit `/home/ubuntu/.ssh/authorized_keys`.
+
+After revoking somebody's access, remember that they may still own the private keys on the `manage` instance. Those give access to Overview's GitHub projects (until they're open-source and come from a read-only `https://` URL) and, if the firewall isn't on, the `production` and `staging` instances. So rotate those keys. by editing `/home/ubuntu/.ssh/authorized_keys` on all instances, making them all use a new private key from the `manage` instance. Delete and create a new `manage` key on the EC2 Management Console, too, so future instances will use the new one.
