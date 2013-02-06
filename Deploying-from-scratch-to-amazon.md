@@ -34,10 +34,10 @@ First, create the instance:
 
     Your next steps:
 
-    1. Log in to the new instance (through the manage instance) to set up its authorized_keys file.
-    2. Run overview-manage add-instance ENVIRONMENT.manage.10.10.1.1
-    3. Run overview-manage deploy-config ENVIRONMENT [VERSION]
-    4. Run overview-manage deploy ENVIRONMENT [VERSION]
+    1. overview-manage add-instance staging.worker.10.10.1.1
+    2. overview-manage ssh staging worker to accept its identity
+    3. overview-manage deploy-config staging.worker.10.10.1.1 [CONFIG_VERSION]
+    4. overview-manage deploy staging.worker.10.10.1.1 [OVERVIEW_VERSION]
 
 The manage instance is a special case, so we can't just follow those steps.
 
@@ -163,10 +163,10 @@ Create the instance from your development machine, using the `manage` key:
 
     Your next steps:
 
-    1. Log in to the new instance (through the manage instance) to set up its authorized_keys file.
-    2. Run overview-manage add-instance ENVIRONMENT.database.10.10.1.2
-    3. Run overview-manage deploy-config ENVIRONMENT [VERSION]
-    4. Run overview-manage deploy ENVIRONMENT [VERSION]
+    1. overview-manage add-instance staging.worker.10.10.1.2
+    2. overview-manage ssh staging worker to accept its identity
+    3. overview-manage deploy-config staging.worker.10.10.1.2 [CONFIG_VERSION]
+    4. overview-manage deploy staging.worker.10.10.1.2 [OVERVIEW_VERSION]
 
 Now log into the database instance from the `manage` instance, using the IP provided. (This gets you through the one-time prompt to check the host's authenticity.)
 
@@ -233,8 +233,8 @@ Each worker has a single Java program running, managed by an upstart script.
 Start one like this:
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker us-east-1a`
-1. ssh through the `manage` instance to the new one
 1. Run `overview-manage add-instance production.worker.10.x.x.x`
+1. ssh through the `manage` instance to the new one
 1. Run `overview-manage deploy-config production.worker.10.x.x.x` (it may fail because the code isn't deployed)
 1. Run `overview-manage deploy production.worker.10.x.x.x`
 
@@ -247,8 +247,8 @@ At long last! The `web` instance runs both haproxy (for SSL) and a Netty server.
 Start one like this:
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web us-east-1a`
-1. ssh through the `manage` instance to the new one
 1. Run `overview-manage add-instance production.web.10.x.x.x`
+1. ssh through the `manage` instance to the new one
 1. Run `overview-manage deploy-config production.web.10.x.x.x` (it may fail because the code isn't deployed)
 1. Run `overview-manage deploy production.web.10.x.x.x`
 
