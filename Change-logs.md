@@ -1,5 +1,28 @@
 In reverse chronological order:
 
+# 2013-02-11
+### Features
+* Page up/down keys scrolls document view for document sets created by csv import.
+* Arrow keys (up, down, left, right) can be used to navigate the tree.
+* We no longer falsely claim to support UTF-16 files for csv import.
+
+### Bugs Fixed
+* [At high zoom levels it is not possible to pan using the scroll bar](https://github.com/overview/overview-server/issues/266)
+* [Tweets (with https URLs) do not show up in document viewier](https://github.com/overview/overview-server/issues/300)
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
+# 2013-02-04
+### Features
+### Bugs Fixed
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
+
 ## 2013-01-28
 ### Features
 * The URLs and Error code of documents that could not be retrieved during a DocumentCloud import can now be viewed.
