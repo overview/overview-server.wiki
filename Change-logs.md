@@ -1,5 +1,20 @@
 In reverse chronological order:
 
+# 2013-02-18
+### Features
+* Faster clustering
+* Maximum size of document sets increased to 20,000 documents
+* Improved UI for importing new document sets.
+* Share and clone document sets
+* Tweets are displayed nicely
+
+### Bugs Fixed
+
+### Known Issues
+* [Can't login to documentcloud to view private documents using IE9](https://github.com/overview/overview-server/issues/189)
+* [Large node does not expand until you click elsewhere](https://github.com/overview/overview-server/issues/218)
+
+
 # 2013-02-11
 ### Features
 * Page up/down keys scrolls document view for document sets created by csv import.
