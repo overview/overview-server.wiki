@@ -6,6 +6,7 @@ Critical for this milestone:
 * 364 - batch insert (or whatever it takes to get cloning ~3s per job on prod) 
 * 376 - load monitoring
 * 377 - create good set of public document sets for cloning
+* 378 - new help video
 
 UI that would be really very nice:
 * 368 - users don't know when they can close window
