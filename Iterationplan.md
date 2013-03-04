@@ -8,6 +8,7 @@ Critical for this milestone:
 * 377 - create good set of public document sets for cloning
 * 378 - new help video
 * 348 - cache document count for main page speedup
+* 379 - prevent documentcloud import during webinar
 
 UI that would be really very nice:
 * 368 - users don't know when they can close window
