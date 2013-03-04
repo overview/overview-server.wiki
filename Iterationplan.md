@@ -7,6 +7,7 @@ Critical for this milestone:
 * 376 - load monitoring
 * 377 - create good set of public document sets for cloning
 * 378 - new help video
+* 348 - cache document count for main page speedup
 
 UI that would be really very nice:
 * 368 - users don't know when they can close window
