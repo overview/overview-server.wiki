@@ -27,7 +27,6 @@
 ### DocumentSet management
 1. Import public document set
 1. Import private document set
-1. Advanced query
 1. Delete imported document set
 1. Queue multiple imports
 1. Delete NOT_STARTED imports
