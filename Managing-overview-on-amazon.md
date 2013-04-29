@@ -24,6 +24,11 @@ But if you're logged into the `database` instance, it's easier (as long as you'r
 1. Run `sudo -u postgres pg_restore -v -c -d DATABASE --no-owner FILENAME`. This will work, though the owner will be `postgres` instead of `overview`.
 1. Run `SELECT 'ALTER TABLE "' || tablename || '" OWNER TO overview;' FROM pg_tables WHERE schemaname = 'public';` in a database shell
 1. Copy/paste all resulting commands back into the same database shell.
+1. In a database shell, run: 
+
+        SELECT 'ALTER TYPE "' || typname || '" OWNER TO overview;' FROM (SELECT typname FROM pg_type WHERE oid IN (SELECT DISTINCT enumtypid FROM pg_enum)) x; 
+
+1. Copy/paste all resulting commands back into the same database shell.
 1. `overview-manage restart production`
 
 ## Editing configuration files on any instance
