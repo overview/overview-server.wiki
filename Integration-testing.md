@@ -1,4 +1,3 @@
-
 ## Running Integration tests
 
 To run all integration tests:
@@ -7,7 +6,7 @@ To run all integration tests:
 
 To run a specific integration test:
 
-    play 'it:test-only CucumberSuite -- "_test-name_"'
+    play 'it:test-only CucumberSuite -- "test-name"'
     play 'it:test-only CucumberSuite -- @tagname'
     
 Where _test-name_ is the name of the Feature or Scenario to run. All tests that match _test-name_ will be run.
