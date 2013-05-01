@@ -18,6 +18,7 @@ Welcome to the overview-server wiki!
     * [[Tagging Policy]]
     * [[Manual Integration Tests]]
 * [[Unit Testing]]
+* [[Integration Testing]]
 
 ## Design documents
 
