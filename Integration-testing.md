@@ -14,7 +14,7 @@ If a test is annotated with a tag, @tagname can be used to select it.
 
 To run a test continuously, use the `~` operator:
 
-    play '~ it:test-only CucumberSuite -- "_test-name_"'
+    play '~ it:test-only CucumberSuite -- "test-name"'
 
 ## Running Integration tests without a browser
 
