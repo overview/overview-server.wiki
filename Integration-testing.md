@@ -40,8 +40,8 @@ The format is:
         <scenario steps>
 
 The goal is to create a readable description of the feature, in the domain language of the user.
-The _feature description_ is written according to the user story convention: "In order to _<value specification>_ As a _<user role>_ I need to _<user goal>_". The _feature description_ is not interpreted.
-The _scenario steps_, set up a context ( _Given_), specify actions ( _When_ ), and define the expected outcome ( _Then_ ). For example:
+The _feature description_ is written according to the user story convention: "In order to _< value specification >_ As a _< user role >_ I need to _< user goal >_". The _feature description_ is not interpreted.
+The _scenario steps_, set up a context ( _Given_ ), specify actions ( _When_ ), and define the expected outcome ( _Then_ ). For example:
 
      Scenario: Viewing the index
         Given there is a document set "my document set" owned by "user@example.org"
