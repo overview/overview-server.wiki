@@ -1,5 +1,4 @@
 
-
 ## Running Integration tests
 
 To run all integration tests:
@@ -74,3 +73,12 @@ Scenario steps are defined in `src/it/scala`. Copy the stub implementation and i
 Now you are ready to make the tests pass!
 
 ## Eclipse setup
+
+To implement scenario steps using Eclipse, some further setup is needed:
+
+1. Add `src/it/scala`, using `Build Path -> Add as Source Folder`
+1. Configure the build path, and add external jars located in `$PLAY_DIR/repository/cache`:
+  * `com.icegreen/greenmail/jars/greenmail_1.3.1bjar`
+  * `info-cukes/cucumber-core/jars/cucumber-core-1.1.1.jar`
+
+Unfortunately, these steps need to be repeated after `play eclipse` is run.
