@@ -27,12 +27,23 @@
 ### DocumentSet management
 1. Import public document set
 1. Import private document set
+1. Import a document set treating each page as a document
 1. Delete imported document set
 1. Queue multiple imports
 1. Delete NOT_STARTED imports
 1. Delete IN_PROGRESS imports
 1. Upload csv file
 1. Upload csv file with url and id columns
+1. Upload csv file with contents column
+1. Upload csv file with snippets columns
+1. Upload csv file with tags
+1. Export csv file with tags in one column
+1. Export csv file with tags in multiple columns
+1. Share a document set with an existing user
+1. Share a document set with non-existing user
+1. Register as a user with whom a document set has previously been shared.
+1. Stop sharing a document set with a user
+1. Stop sharing a document set with a user during cloning.
 1. Upload csv in IE9 and Safari
 1. Restart csv upload
 
