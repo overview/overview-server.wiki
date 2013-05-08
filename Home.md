@@ -2,7 +2,7 @@ Welcome to the overview-server wiki!
 
 ## What are we working on?
 * [[News stories]] written with Overview
-* Releases used to be planned on [Trello](https://trello.com/b/9Q0eJvBd)
+* (Releases used to be planned on [Trello](https://trello.com/b/9Q0eJvBd))
 * Issues tracked on [Github](https://github.com/overview/overview-server/issues?state=open)
 * Weekly Release [[Change Logs]]
 
