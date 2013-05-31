@@ -1,6 +1,6 @@
 ## Basics
 * Install Git 
-* Install Scala 2.9.2 
+* Install Scala 2.10
 * Install the Play 2.0 framework
 * then, `git clone https://github.com/overview/overview-server.git`
 
