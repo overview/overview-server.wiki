@@ -31,6 +31,10 @@ More specifically,
 * create the Overview user: `createuser -h localhost --no-superuser --no-createrole --createdb -P overview` and enter password 'overview'
 * create the Overview dev db, owned by that user: `createdb -h localhost overview-dev --owner=overview`
 * create the Overview test db, also owned by overview: `createdb -h localhost overview-test --owner=overview`
+* If you are using different values for your database, you need to modify the following files:
+    * In `conf/application.conf`, change the `db.default.url` setting.
+    * In `project/ProjectSettings.scala`, change `appDatabaseUrl` and `testDatabaseUrl`.
+    * In `.env`, change `DATABASE_PROPS`
 
 ## Developing
 
@@ -39,7 +43,7 @@ More specifically,
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
 * The Scala IDE Set Diagnostic tool may recommend increasing memory. See http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse for details. To edit eclipse.ini, right click on the Eclipse icon and select "Show Package Contents". Eclipse.ini is in the Contents/MacOS folder.
 * Install the Scala IDE Play plugin http://scala-ide.org/docs/tutorials/play/index.html
-* In a terminal, run `play compile`
+* In a terminal, run `play all\compile`
 * In a terminal, `play eclipse`
 * Startup Eclipse
 * Import `overview-server` as a project, along with the following sub-directories:
@@ -59,10 +63,13 @@ If you plan on hacking HTML and JavaScript, do this:
 
 ## Launching Overview on your development machine
 
-* Install the apache-apollo files by running `play message-broker/copy-dependencies`. You only need to run this again, if the version of apollo changes.
-* Create the worker startup scripts by running `play workers/stage`. You only need to run this again, if you add dependencies to the workers.
+The first time you want to launch Overview, all third-party dependencies will be downloaded. Running:
 
-* Start the message queue and all the workers with `foreman start`
+     play all/compile
+     play message-broker/update
+
+will ensure that all dependencies are downloaded. Subsequently, the below commands are sufficient:
+* Start the message queue (message broker) and all the workers with `foreman start`
 * Start the server with `play run`
 
 
@@ -73,6 +80,7 @@ For testing:
 * `play it:test` runs the integration tests
 * `play test` runs the server tests only
 * `play {project}/test` runs the tests for subproject `{project}` only.
+* `foreman start -c queue=1,documentSetWorker=1` starts the message queue and documentset-worker only. This incantation allows you to run the queue and documentset worker continuously, while developing the worker, and starting it with `play worker/run`. To start the worker, use the parameter `worker=1`.
 
 _The below is somewhat out of date_
 To run the server and worker in production mode, first run:
