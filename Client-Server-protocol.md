@@ -30,6 +30,8 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
     => [ 1, 10000, 2, 2321, 3, 3124 ] (pairs of nodeid -> count)
     DELETE /tags/:tag
     => OK
+    GET /tags.json
+    => { tags: [ <tag with size: N>, ... ] }
 
     POST /searches?query=query (POST parameter)
     => OK, BadRequest or ServerError
