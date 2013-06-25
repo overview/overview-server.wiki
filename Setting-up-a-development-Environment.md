@@ -1,7 +1,7 @@
 ## Basics
 * Install Git. You can follow the directions at https://help.github.com/articles/set-up-git, which provides native apps for Mac OS X and Windows.
-* Install Scala 2.10 (probably not necessary)
-* Install the Play 2.1.1 framework. You can grab the latest official release from http://www.playframework.com/download, or use your systems package manager
+* Install the Play 2.1.1 framework. You can grab the latest official release from http://www.playframework.com/download, or use your systems package manager, e.g. "brew install play."
+* Install Scala 2.10 (probably not necessary if you installed Play using a package manager.)
 * then, `git clone https://github.com/overview/overview-server.git`
 * To run Overview locally, install Foreman (https://github.com/ddollar/foreman)
 
