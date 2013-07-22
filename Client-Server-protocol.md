@@ -4,7 +4,7 @@ We'll introduce some shortcuts here, rather than type out tons of JSON
 
     <tag>: { id: 13, name: "foo", color: "#01fa02" }
     <document>: { id: "...", title: "...", tagids: [ ... ], nodeids: [ ... ] } 
-    <node>: { id: 1, size: 100, children: [ 2, 3, ... ], description: "..." }
+    <node>: { id: 7, size: 100, parentId: 3, description: "..." }
     <search-result>: { id: 1, query: "...", state: "(Complete|InProgress|Error)" }
     <selection>: { tags: [ ... ], nodes: [ ... ], documents: [ ... ], searchResults: [ ... ] } (all IDs)
 
