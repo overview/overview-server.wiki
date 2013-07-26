@@ -34,6 +34,16 @@ Rather than create a new database, we can create one from our latest backup. As 
          mkdir /etc/apollo
          sudo mkdir /var/lib/apollo && echo '/dev/xvdf1 /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
 
+## SearchIndex
+
+1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb searchindex_staging us-east-1a`
+1. `overview-manage add-instance staging.searchindex.10.x.x.x`
+1. On the EC2 Management Console, go to "Snapshots", pick the most recent _searchindex_ "Daily backup"and click "Create volume". Make it "Standard" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `searchindex-staging` instance under `/dev/sdf`.
+1. `overview-manage ssh staging searchindex` 
+
+         mkdir /etc/elasticssearch
+         sudo mkdir /var/lib/elasticsearch && echo '/dev/xvdf1 /var/lib/elasticsearch auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/elasticsearch
+
 
 ## Web
 
