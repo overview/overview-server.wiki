@@ -43,7 +43,7 @@ More specifically,
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
 * The Scala IDE Set Diagnostic tool may recommend increasing memory. See http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse for details. To edit eclipse.ini, right click on the Eclipse icon and select "Show Package Contents". Eclipse.ini is in the Contents/MacOS folder.
 * Install the Scala IDE Play plugin http://scala-ide.org/docs/tutorials/play/index.html
-* In a terminal, run `play all\compile`
+* In a terminal, run `play all/compile`
 * In a terminal, `play eclipse`
 * Startup Eclipse
 * Import `overview-server` as a project, along with the following sub-directories:
