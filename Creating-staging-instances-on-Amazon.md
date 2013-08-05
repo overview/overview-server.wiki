@@ -31,7 +31,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. On the EC2 Management Console, go to "Snapshots", pick the most recent _apollo_ "Daily backup"and click "Create volume". Make it "Standard" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `worker-staging` instance under `/dev/sdf`.
 1. `overview-manage ssh staging worker` 
 
-         mkdir /etc/apollo
+         sudo mkdir /etc/apollo
          sudo mkdir /var/lib/apollo && echo '/dev/xvdf1 /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
 
 ## SearchIndex
