@@ -12,10 +12,11 @@ We can do something similar to GMail:
 ```
 PDF files to upload:
 
+* [Add new files, or drag-and-drop here]
+* [remove all]
 * file1.pdf (2MB, modified 2013-08-05) [remove]
 * file2.pdf (20MB, modified 2013-08-05) [++++++-------------] [remove]
 * file3.pdf (30MB, modified 2013-08-05) (upload failed: re-add this file or remove it) [remove]
-* [Add new files, or drag-and-drop here]
 
 Options:
 
