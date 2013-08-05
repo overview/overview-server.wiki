@@ -32,7 +32,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. `overview-manage ssh staging worker` 
 
          sudo mkdir /etc/apollo
-         sudo mkdir /var/lib/apollo && echo '/dev/xvdf1 /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
+         sudo mkdir /var/lib/apollo && echo '/dev/xvdf /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
 
 ## SearchIndex
 
