@@ -26,6 +26,7 @@ Welcome to the overview-server wiki!
 * [[Client server protocol]]
 * Features
   * [[CSV Parsing]]
+  * [[PDF Upload]]
 * [[Transaction model]]
   * [[Deltas]]
 * [[Archictectural Issues|Architecture]]
