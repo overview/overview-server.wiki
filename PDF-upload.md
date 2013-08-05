@@ -14,7 +14,7 @@ PDF files to upload:
 
 * file1.pdf (2MB, modified 2013-08-05) [remove]
 * file2.pdf (20MB, modified 2013-08-05) [++++++-------------] [remove]
-* file3.pdf (30MB, modified 2013-08-05) [upload failed: add the file again to retry] [remove]
+* file3.pdf (30MB, modified 2013-08-05) (upload failed: re-add this file or remove it) [remove]
 * [Add new files, or drag-and-drop here]
 
 Options:
