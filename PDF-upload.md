@@ -27,3 +27,7 @@ Options:
 [Submit]
 (You may submit before the uploads are finished)
 ```
+
+# JavaScript implementation
+
+See [[MassUpload]]. This may be spun into its own project.
