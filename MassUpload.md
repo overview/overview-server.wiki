@@ -10,15 +10,15 @@ MassUpload lets the developer decide. So you, being a clever developer, can uplo
 Usage
 -----
 
-You'll need to implement a few functions that return promise objects following the [jQuery.Deferred API](http://api.jquery.com/category/deferred-object/).
+You'll need to implement a few asynchronous functions. The return values are ignored; instead, these functions are expected to call the appropriate callbacks that are passed to them.
 
 ```javascript
 var app = new MassUpload({
-  doListFiles: function() { ... },
-  doUploadFile: function(file) { ... },
-  doDeleteFile: function(fileInfo) { ... },
-  onUploadConflictingFile: function(file, conflictingFileInfo) { ... },
-  onSubmit: function() { ... }
+  doListFiles: function(progress, success, error) { ... },
+  doUploadFile: function(file, progress, success, error) { ... },
+  doDeleteFile: function(fileInfo, success, error) { ... },
+  onUploadConflictingFile: function(file, conflictingFileInfo, deleteFromServer, skip) { ... },
+  onStateChanged: function(state, massUpload) { ... }
 });
 
 $('form#mass-upload').prepend(app.el);
@@ -66,10 +66,9 @@ But first let's define some datatypes:
     * `errors` (an Array of `Error` objects)
     * `complete`: `true` iff `state === "waiting" && loaded === total && total > 0 && errors.length === 0`
 * `MassUpload.Error`: an error that prevents this upload from going smoothly. Errors can be removed by retrying operations or removing the files that they apply to. They are immutable and contain:
-    * `type`: an error key (see below)
-    * `arguments`: a description of the key
-    * `getFileInfo()`: returns a `FileInfo` if this error applies to one, or `null` if it doesn't
-    * `getFile()`: returns a `File` if this error applies to one, or `null` if it doesn't
+    * `failedCall`: "listFiles", "uploadFile" or "deleteFile"
+    * `failedCallArgument`: `undefined`, a `File` or a `FileInfo`, as appropriate
+    * `detail`: a raw error object (you define what that should be; perhaps an `XMLHttpRequest`)
 
 Got that? Great. Here's what you need to implement:
 
@@ -83,7 +82,7 @@ Lists files already uploaded to the server. Called when initializing.
 
 * Calls `progress(progressEvent)`, where `progressEvent` is a `ProgressEvent`, during loading.
 * Calls `success(data)`, where `data` is an `Array` of `FileInfo` objects, when loading is complete.
-* Calls `error(jqXHR)`, where `jqXHR` is a jQuery XHR object, if loading fails.
+* Calls `error(detail)`, where `detail` contains the error's details (perhaps it's an `XMLHttpRequest`), if listing fails.
 
 **Parameters**:
 
@@ -101,7 +100,7 @@ Uploads a file to the server. Called asynchronously.
 
 * Calls `progress(progressEvent)`, where `progressEvent` is a `ProgressEvent`, during loading.
 * Calls `success()` when upload is complete.
-* Calls `error(jqXHR)`, where `jqXHR` is a jQuery XHR object, if loading fails.
+* Calls `error(detail)`, where `detail` contains the error's details (perhaps it's an `XMLHttpRequest`), if the upload fails.
 
 **Parameters**:
 
@@ -119,7 +118,7 @@ function doDeleteFile(fileInfo, success, error) { ... }
 Deletes a file from the server. Called asynchronously.
 
 * Calls `success()` when delete has succeeded.
-* Calls `error(jqXHR)`, where `jqXHR` is a jQuery XHR object, if loading fails.
+* Calls `error(detail)`, where `detail` contains the error's details (perhaps it's an `XMLHttpRequest`), if the delete fails.
 
 **Parameters**:
 
@@ -140,7 +139,7 @@ Determines what to do (asynchronously) when uploading a conflicting file.
 
 A file conflicts if it has the same name as an existing file but a different size and/or modification date. While there is no technical reason to prevent uploading `file` alongside `conflictingFileInfo` such that they're both on the server, that almost certainly isn't what the user wants.
 
- You may implement this as a prompt, for instance, or you can just code something dumb like `deleteFromServer()`.
+ You may implement this as a prompt, for instance, or you can just code something simple like `deleteFromServer()`.
 
 **Parameters**:
 
@@ -185,11 +184,11 @@ Our server API might look something like this:
 | `DELETE` | `/folders/:permalink` | | Deletes a folder |
 | `PUT` | `/folders/:permalink` | `name` | Renames a folder |
 | `GET` | `/folders/:permalink/files` | | Lists a folder's contents |
+| `DELETE` | `/folders/:permalink/files` | | Deletes all files from the folder
 | `PUT` | `/folders/:permalink/files/:guid` | `name`, `size`, `lastModified` | Creates an empty file with the given GUID
 | `HEAD` | `/folders/:permalink/files/:guid` | | Describes how much of the file is uploaded, using a [`Content-Range`](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.16) header.
 | `PATCH` | `/folders/:permalink/files/:guid` | (raw bytes) | Uploads the file's raw bytes using the passed `Content-Range` header. Fails if the `Content-Range` would create a gap in the file or go past the end of the file; succeeds once the file is completely uploaded.
 | `DELETE` | `/folders/:permalink/files/:guid` | | Deletes the file from the server
-| `DELETE` | `/folders/:permalink/files` | | Deletes all files from the folder
 
 Then our client-side API methods should do something like this:
 
