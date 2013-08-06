@@ -1,6 +1,3 @@
-MassUpload
-==========
-
 Lets the user upload lots of huge files.
 
 Why?
