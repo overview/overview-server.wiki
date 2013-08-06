@@ -3,7 +3,7 @@ Lets the user upload lots of huge files.
 Why?
 ----
 
-There are lots of libraries that do this already, but they're missing a key question: how do we upload a file to the server? This is important: as you go beyond tiny files, `multipart/form-data` just won't cut it.
+There are lots of libraries that do this already, but they don't answer a key question: how do we upload a file to the server? This is important: as you go beyond tiny files, `multipart/form-data` just won't cut it.
 
 MassUpload lets the developer decide. So you, being a clever developer, can upload several gigabytes' worth of data and resume when interrupted.
 
