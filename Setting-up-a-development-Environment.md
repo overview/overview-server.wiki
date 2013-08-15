@@ -58,7 +58,7 @@ If you plan on hacking JavaScript, follow the instructions in `test/assets/javas
 
 ### CSS editing speedups
 
-If you are going to edit CSS files, follow the instructions in `../../../auto/compile-less-on-linux.sh` for a huge speed increase.
+If you are going to edit CSS files, follow the instructions in `auto/compile-less-on-linux.sh` for a huge speed increase.
 
 ## Launching Overview on your development machine
 
