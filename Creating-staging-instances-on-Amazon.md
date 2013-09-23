@@ -10,7 +10,9 @@ You'll also need the prerequisites from [[Deploying from scratch to Amazon]], so
 
 ## Housecleaning
 
-        find . -maxdepth 1 -type d -mtime +7 -exec rm -rf {} \;
+The overview-manage instance will run out of disk space if old releases are not removed. In all subdirs of `/opt/overview/managed-code`, occasionally run:
+
+        find . -maxdepth 1 -type d -mtime +7 ! -name repo -exec rm -rf {} \;
 
 ## Database
 
