@@ -8,6 +8,10 @@ You'll need the `overview-manage` script on your desktop, described at the botto
 
 You'll also need the prerequisites from [[Deploying from scratch to Amazon]], so you can spin the instances up. (TODO: add spin-up functionality to overview-manage?)
 
+## Housecleaning
+
+        find . -maxdepth 1 -type d -mtime +7 -exec rm -rf {} \;
+
 ## Database
 
 Rather than create a new database, we can create one from our latest backup. As a side effect, this verifies that our backups always work.
