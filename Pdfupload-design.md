@@ -41,12 +41,57 @@ There needs to be some way to indicate that the error happened during an upload.
 ## FileGroup Worker
 ![FileGroup worker Upload States](https://googledrive.com/host/0B_rxoMcau1tIUDdFOGhYck9rYWc/FileGroupWorker Upload States.png)
 
+* 1. Idle
+  * FileGroup
+  * 0 - n FileUploads
+  * 0 - m Files
+* 2.1 Processing File
+  * FileGroup
+  * 1 - n FileUploads
+  * 1 File InProgress
+* 2.2 Complete
+  * FileGroup Complete
+  * n FileUploads
+  * n Files Complete (or Error)
+* 2.3 Clustering Request Received while in Progress
+  * FileGroup InProgress
+  * 0 - n FileUploads
+  * 0 - m Files
+  * DocumentSetCreationJob in Preparing state
+* 3.1 Processing File when Clustering Request is received
+  * FileGroup Complete
+  * 1 - n FileUploads
+  * 1 File InProgress
+  * DocumentSetCreationJob Preparing state
+* 3. (should be 3.2) Clustering Request Received when Complete
+  * FileGroup Complete
+  * n FileUploads
+  * n Files Complete (or Error)
+  * DocumentSetCreationJob Preparing state
+* 4. Clustering Job Created
+  * FileGroup Complete
+  * n FileUploads
+  * n Files Complete (or Error)
+  * DocumentSetCreationJob NotStarted or InProgress
+
+### Error states
+
+
 ### Cancellation
 
 * We can't guarantee that deleting FileGroup will succeed, since FileUploads and Files may be created in parallel, referencing the FileGroupId. Locking the tables is undesirable.
 * Set FileGroup state to cancelled, and child worker check filegroup status before processing any request.
 * Once MotherWorker knows that all ProcessFile messages have been processed, it can delete FileGroup etc.
 
+### Alternate approach
+
+* Only Mother worker listens to queue, and ack's immediately
+* Sends ProcessFile messages (akka-style), to daughter workers, keeping track, in memory, of which daughter is handling which request.
+* If daughter crashes, restart and resend request
+* On startup, Mother worker looks for `InProgress` FileGroup, and generates ProcessFile messages for any FileUpload without a corresponding File.
+
 ## Clustering Worker
+
+Once the clustering worker takes over, errors and restarts are handled as before.
 
 ![Clustering Worker Upload States](https://googledrive.com/host/0B_rxoMcau1tIUDdFOGhYck9rYWc/Clustering Worker Upload state.png)
