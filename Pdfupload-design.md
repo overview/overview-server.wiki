@@ -76,8 +76,11 @@ Server should not upload any more files, but worker will need to handle enqueued
 
 ### Error states
 
-Daughter workers can set Error state on Files.  
-Mother worker sets the Error state on the _DocumentSetCreationJob_ if something goes wrong globally.
+* 2.1 Processing File & 3.1 Processing File When Clustering Request is received
+  * If daughter catches error, File state is set to Error
+  * If daughter crashes, Mother worker will restart
+* 3.1, 3.2, 4 
+  * If mother catches error, DocumentSetCreation job state is set to error
 
 ### Cancellation
 
