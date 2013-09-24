@@ -16,6 +16,7 @@
   * 0 - m Files
   * n - m ProcessFile requests in queue
 * 3.2 Clustering Requested while in progress
+  * FileGroup Complete
   * StartClustering message request sent and ack'ed by worker
   * DocumentSetCreation Job in Preparing State
 * 4. Clustering Requested when complete
@@ -75,6 +76,9 @@ There needs to be some way to indicate that the error happened during an upload.
   * DocumentSetCreationJob NotStarted or InProgress
 
 ### Error states
+
+Daughter workers can set Error state on Files.  
+Mother worker sets the Error state on the _DocumentSetCreationJob_ if something goes wrong globally.
 
 
 ### Cancellation
