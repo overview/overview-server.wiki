@@ -86,14 +86,32 @@ Server should not upload any more files, but worker will need to handle enqueued
 
 * We can't guarantee that deleting FileGroup will succeed, since FileUploads and Files may be created in parallel, referencing the FileGroupId. Locking the tables is undesirable.
 * Set FileGroup state to cancelled, and child worker check filegroup status before processing any request.
-* Once MotherWorker knows that all ProcessFile messages have been processed, it can delete FileGroup etc.
+* Once MotherWorker knows that all ProcessFile messages have been processed, it can delete FileGroup etc. The problem is we can't know that all ProcessFile messages have been processed.
+
+### Server stoppage
+The server can stop the job either because of an error, or because the job is being cancelled. In both cases, we would like to not process any queued ProcessFile messages. If the job is being cancelled, any associated data should be removed.
+
+#### Current approach
+Currently, daughter workers listen for ProcessFile messages, and the Mother worker listens on a separate queue for startClustering messages.
+
+* Daughter workers can check FileGroup state.. On Error or Cancelled, they don't process the UploadedFile.
+* Since we can't know how many ProcessFile messages have been sent, Mother and Daughter workers need to be able to handle errors when writing to database.
+** Mother worker receives a Cancel message from the queue. 
+** Mother worker attempts to delete all Files, FileUploads, and the associated FileGroup.
+** If the deletion fails (because a daughter is simultaneously writing to the database), the Mother remembers the cancelled FileGroupId
+** Every time the Mother worker receives a JobDone from a daughter worker,it attempts the deletion again. Eventually it will succeed, either because all ProcessFile messages have been handled, or because the Mother worker managed to sneak in the deletes before daughter workers write to the database
+** The daughter workers need to expect that that the FileGroup may have disappeared while they're working. If a database write fails, they simply stop processing the job.
+* When the Mother worker starts, it needs to check for Cancelled file groups, and start the deletion process.
 
 ### Alternate approach
 
 * Only Mother worker listens to queue, and ack's immediately
 * Sends ProcessFile messages (akka-style), to daughter workers, keeping track, in memory, of which daughter is handling which request.
 * If daughter crashes, restart and resend request
+* If a cancel message is received, the Mother worker removes any requests for the cancelled FileGroup, waits for any in progress daughter workers to complete (or attempts to stop them), then performs cleanup.
 * On startup, Mother worker looks for `InProgress` FileGroup, and generates ProcessFile messages for any FileUpload without a corresponding File.
+* On startup, Mother worker looks for `Cancelled` FileGroup, and removes all associated data.
+
 
 ## Clustering Worker
 
