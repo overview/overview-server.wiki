@@ -4,7 +4,7 @@
 
 * 1. Waiting for uploads
   * FileGroup InProgress
-  * 0 - n UploadedFiles, with size = totalSize
+  * 0 - n UploadedFiles, with FileGroup.uploadedFiles = n
   * 0 - m Files
   * 0 - n ProcessFile requests in queue
 * 2. Upload in Progress
@@ -12,7 +12,7 @@
   * No corresponding ProcessFile request
   * No corresponding File
 * 3.1. All Uploads complete
-  * n UploadedFiles, with size = totalSize
+  * n UploadedFiles, with FileGroup.uploadedFiles = n
   * 0 - m Files
   * n - m ProcessFile requests in queue
 * 3.2 Clustering Requested while in progress
@@ -32,11 +32,11 @@
 * 3.1 Upload completes
   * If sending StartClustering fails because of Message Queue error, return Error to client
 
-Send Error message to worker, which will set FileGroup to error state ( _but if Queue is broken, state never gets set. Maybe we need to allow both server and worker to write FileGroup state_ ).  
+Set FileGroup state to Error.  
+Send Error/Cancel message to worker.  
 Server should not upload any more files, but worker will need to handle enqueued ProcessFile messages.
 
-There needs to be some way to indicate that the error happened during an upload. Alternatively, the server should a ProcessFile message for a failed upload, to ensure there are as many FileUploads as there are ProcessFile messages.
-
+FileGroup.uploadedFiles is less than or equal to the number of ProcessFile messages sent. The numbers are different only if the an error or cancellation happens after the message is sent, but before uploadedFiles is incremented. 
 
 
 ## FileGroup Worker
@@ -79,7 +79,6 @@ There needs to be some way to indicate that the error happened during an upload.
 
 Daughter workers can set Error state on Files.  
 Mother worker sets the Error state on the _DocumentSetCreationJob_ if something goes wrong globally.
-
 
 ### Cancellation
 
