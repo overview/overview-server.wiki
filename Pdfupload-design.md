@@ -118,3 +118,24 @@ Currently, daughter workers listen for ProcessFile messages, and the Mother work
 Once the clustering worker takes over, errors and restarts are handled as before.
 
 ![Clustering Worker Upload States](https://googledrive.com/host/0B_rxoMcau1tIUDdFOGhYck9rYWc/Clustering Worker Upload state.png)
+
+## Component Failures
+
+### Server
+* If the server fails, the worker will process any submitted messages, possibly starting and completing clustering.  
+* When the server restarts, FileGroups can be states InProgress, Error, Cancelled, or Complete 
+* The server simply presents the FileGroup to the client when requested
+* The worker needs to be able to handle multiple StartClustering messages, in case the server crashed after sending a StartClustering message to the worker, but before setting the FileGroup state to Complete
+
+### FileGroup Worker
+* The mother worker needs to restart any in-progress requests as described above.
+
+### SearchIndex
+* If the SearchIndex crashes, the clustering worker needs to set the error state of the DocumentSetCreationJob
+
+### MessageQueue
+* Server and worker attempt to reconnect, and resume processing on success.
+
+### Database
+* Server will send error values to client. When database restarts, server will present current last saved state.
+* Workers need to be restarted
