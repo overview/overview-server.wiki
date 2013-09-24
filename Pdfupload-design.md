@@ -4,7 +4,7 @@
 
 * 1. Waiting for uploads
   * FileGroup InProgress
-  * 0 - n UploadedFiles, with FileGroup.uploadedFiles = n
+  * 0 - n UploadedFiles
   * 0 - m Files
   * 0 - n ProcessFile requests in queue
 * 2. Upload in Progress
@@ -12,7 +12,7 @@
   * No corresponding ProcessFile request
   * No corresponding File
 * 3.1. All Uploads complete
-  * n UploadedFiles, with FileGroup.uploadedFiles = n
+  * n UploadedFiles
   * 0 - m Files
   * n - m ProcessFile requests in queue
 * 3.2 Clustering Requested while in progress
@@ -36,7 +36,6 @@ Set FileGroup state to Error.
 Send Error/Cancel message to worker.  
 Server should not upload any more files, but worker will need to handle enqueued ProcessFile messages.
 
-FileGroup.uploadedFiles is less than or equal to the number of ProcessFile messages sent. The numbers are different only if the an error or cancellation happens after the message is sent, but before uploadedFiles is incremented. 
 
 
 ## FileGroup Worker
