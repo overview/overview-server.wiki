@@ -96,11 +96,11 @@ Currently, daughter workers listen for ProcessFile messages, and the Mother work
 
 * Daughter workers can check FileGroup state.. On Error or Cancelled, they don't process the UploadedFile.
 * Since we can't know how many ProcessFile messages have been sent, Mother and Daughter workers need to be able to handle errors when writing to database.
-** Mother worker receives a Cancel message from the queue. 
-** Mother worker attempts to delete all Files, FileUploads, and the associated FileGroup.
-** If the deletion fails (because a daughter is simultaneously writing to the database), the Mother remembers the cancelled FileGroupId
-** Every time the Mother worker receives a JobDone from a daughter worker,it attempts the deletion again. Eventually it will succeed, either because all ProcessFile messages have been handled, or because the Mother worker managed to sneak in the deletes before daughter workers write to the database
-** The daughter workers need to expect that that the FileGroup may have disappeared while they're working. If a database write fails, they simply stop processing the job.
+  * Mother worker receives a Cancel message from the queue. 
+  * Mother worker attempts to delete all Files, FileUploads, and the associated FileGroup.
+  * If the deletion fails (because a daughter is simultaneously writing to the database), the Mother remembers the cancelled FileGroupId
+  * Every time the Mother worker receives a JobDone from a daughter worker,it attempts the deletion again. Eventually it will succeed, either because all ProcessFile messages have been handled, or because the Mother worker managed to sneak in the deletes before daughter workers write to the database
+  * The daughter workers need to expect that that the FileGroup may have disappeared while they're working. If a database write fails, they simply stop processing the job.
 * When the Mother worker starts, it needs to check for Cancelled file groups, and start the deletion process.
 
 ### Alternate approach
