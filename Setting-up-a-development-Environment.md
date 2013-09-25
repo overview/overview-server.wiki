@@ -1,6 +1,6 @@
 ## Basics
 * Install Git. You can follow the directions at https://help.github.com/articles/set-up-git, which provides native apps for Mac OS X and Windows.
-* Install the Play 2.1.1 framework. You can grab the latest official release from http://www.playframework.com/download, or use your systems package manager, e.g. "brew install play."
+* Install the Play 2.1.5 framework. You can grab the official releases from http://www.playframework.com/download. Note that Overview will probably not work with Play-2.2.
 * Install Scala 2.10 (probably not necessary if you installed Play using a package manager.)
 * then, `git clone https://github.com/overview/overview-server.git`
 * To run Overview locally, install Foreman (https://github.com/ddollar/foreman)
@@ -67,9 +67,10 @@ The first time you want to launch Overview, all third-party dependencies will be
 
      play all/compile
      play message-broker/update
+     play search-index/update
 
-will ensure that all dependencies are downloaded. Subsequently, the below commands are sufficient:
-* Start the message queue (message broker) and all the workers with `foreman start`
+will ensure that all dependencies are downloaded. These commands should be run any time the version of Play changes, as well. Subsequently, the below commands are sufficient:
+* Start the message queue (message broker), search index, and all the workers with `foreman start`
 * Start the server with `play run`
 
 
