@@ -35,6 +35,7 @@ More specifically,
     * In `conf/application.conf`, change the `db.default.url` setting.
     * In `project/ProjectSettings.scala`, change `appDatabaseUrl` and `testDatabaseUrl`.
     * In `.env`, change `DATABASE_PROPS`
+* You need to run the database evolutions to setup all the database tables. The simplest way is to run `play test`. You may want to wait until you have downloaded all 3rd party dependencies, as specified in [Launching Overview on your development machine](#launching-overview-on-your-development-machine).
 
 ## Developing
 
