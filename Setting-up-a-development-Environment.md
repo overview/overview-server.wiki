@@ -35,7 +35,7 @@ More specifically,
     * In `conf/application.conf`, change the `db.default.url` setting.
     * In `project/ProjectSettings.scala`, change `appDatabaseUrl` and `testDatabaseUrl`.
     * In `.env`, change `DATABASE_PROPS`
-* You need to run the database evolutions to setup all the database tables. The simplest way is to run `play test`. You may want to wait until you have downloaded all 3rd party dependencies, as specified in [Launching Overview on your development machine](#launching-overview-on-your-development-machine).
+* You need to run the database evolutions to setup all the database tables. The simplest way is to run `play test`. You may want to wait until you have downloaded all 3rd party dependencies, as specified in [Launching Overview on your development machine](#launching) .
 
 ## Developing
 
@@ -61,7 +61,7 @@ If you plan on hacking JavaScript, follow the instructions in `test/assets/javas
 
 If you are going to edit CSS files, follow the instructions in `auto/compile-less-on-linux.sh` for a huge speed increase.
 
-## Launching Overview on your development machine
+## <a id="launching" />Launching Overview on your development machine
 
 The first time you want to launch Overview, all third-party dependencies will be downloaded. Running:
 
