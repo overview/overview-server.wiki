@@ -21,5 +21,3 @@
     POST /files/finish
     => Ok, NotFound if guid does not exist
     - if there's no filegroup or no options, return a 400
-
-    state => 1, 2, 3 # Complete, InProgress, Error
