@@ -4,15 +4,15 @@
     - If there's no filegroup, return {}
 
     PUT /files/:fileGuid?name=<name>&size=<size>&lastModifiedDate=<ISO 8601 date>
-    => OK, NotFound if fileGroupGuid does not exist, BadRequest fileGuid exists
+    => OK, BadRequest fileGuid exists
     - if there's no filegroup, create one
 
     HEAD /files/:fileGuid
-    => Content-range header shows how much has been uploaded. Ok, NotFound if fileGroupGuid or fileGuid do not exist
+    => Content-range header shows how much has been uploaded. Ok, NotFound if fileGuid does not exist
     - if there's no filegroup, return a 404
 
     PATCH /files/:fileGuid
-    => Ok when complete, NotFound if filegroupGuid or fileGuid don't exist. BadRequest if given content-range would create a gap
+    => Ok when complete, NotFound if fileGuid doesn't exist. BadRequest if given content-range would create a gap
     - if no filegroup, return a 404
 
     POST /files/options?lang=<lang>&stopwords=<stopwords>&ocr=<bool> 
