@@ -3,7 +3,7 @@
     => { files: [ { guid: <guid> name: <name> lastModifiedDate: <string> size: <integer> uploadedSize: <integer> }, ... ]}
     - If there's no filegroup, return {}
 
-    PUT /files/:fileGuid?name=<name>&size=<size>&lastModified=<date>  # PUT params. Do we need lastModified?
+    PUT /files/:fileGuid?name=<name>&size=<size>&lastModifiedDate=<ISO 8601 date>
     => OK, NotFound if fileGroupGuid does not exist, BadRequest fileGuid exists
     - if there's no filegroup, create one
 
