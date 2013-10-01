@@ -19,5 +19,4 @@
     - if there's no filegroup, create one
 
     POST /files/finish
-    => Ok, NotFound if guid does not exist
     - if there's no filegroup or no options, return a 400
