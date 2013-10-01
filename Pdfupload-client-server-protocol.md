@@ -1,4 +1,3 @@
-
    
 
     GET /filegroups
@@ -19,7 +18,8 @@
     PATCH /filegroups/:filegroupGuid/files/:fileGuid
     => Ok when complete, NotFound if filegroupGuid or fileGuid don't exist. BadRequest if given content-range would create a gap
 
-
+    POST /filegroups/:guid/finish?lang=<lang>&stopwords=<stopwords>&ocr=<bool> 
+    => Ok, NotFound if guid does not exist
     
 
 
