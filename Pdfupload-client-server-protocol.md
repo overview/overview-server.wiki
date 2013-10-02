@@ -16,7 +16,7 @@
     => Ok when complete, NotFound if fileGuid doesn't exist. BadRequest if given content-range would create a gap
     - if no filegroup, return a 404
 
-    POST /files/options?lang=<lang>&stopwords=<stopwords>&ocr=<bool> 
+    POST /files/options?name=<name>&lang=<lang>&stopwords=<stopwords>&ocr=<bool> 
     - if there's no filegroup, create one
 
     POST /files/finish
