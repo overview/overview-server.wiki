@@ -3,9 +3,10 @@
     => { files: [ { guid: <guid> name: <name> lastModifiedDate: <string> size: <integer> uploadedSize: <integer> }, ... ]}
     - If there's no filegroup, return {}
 
-    PUT /files/:fileGuid?name=<name>&size=<size>&lastModifiedDate=<ISO 8601 date>
+    PUT /files/:fileGuid?lastModifiedDate=<ISO 8601 date>
     => OK, BadRequest fileGuid exists
     - if there's no filegroup, create one
+    - name is in content-disposition and size is in content-length header
 
     HEAD /files/:fileGuid
     => Content-range header shows how much has been uploaded. Ok, NotFound if fileGuid does not exist
