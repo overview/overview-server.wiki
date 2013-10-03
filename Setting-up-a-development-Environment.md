@@ -2,7 +2,7 @@
 * Install Git. You can follow the directions at https://help.github.com/articles/set-up-git, which provides native apps for Mac OS X and Windows.
 * Install the Play 2.1.5 framework. You can grab the official releases from http://www.playframework.com/download. Note that Overview will probably not work with Play-2.2.
 * then, `git clone https://github.com/overview/overview-server.git`
-* To run Overview locally, install Foreman (https://github.com/ddollar/foreman)
+* install Foreman (https://github.com/ddollar/foreman)
 
 ## Local postgresql db
 
@@ -13,11 +13,12 @@ More specifically,
 * Do NOT install the adminpack extension.
 * initialize postgres: `initdb /usr/local/var/postgres`
 * Edit /usr/local/var/postgres/postgresql.conf, to set max_connections = 48
-* Increase shared memory:
+* But Postgres needs more shared memory to support this many connections, so:
 ```
    sudo sysctl -w kern.sysv.shmmax=8388608
    sudo sysctl -w kern.sysv.shmall=2048
 ```
+You may want to set these commands to run at startup.
 * start postgres: `pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start`. Maybe set this to run on login, as the link above describes for mac.
 * You may want pgAdmin too. Get it [here](http://www.pgadmin.org/download/macosx.php)
 
@@ -39,15 +40,39 @@ More specifically,
 
 ## <a id="launching" />Launching Overview on your development machine
 
-The first time you want to launch Overview, all third-party dependencies will be downloaded. Running:
+### The first time
+The first time you want to launch Overview, all third-party dependencies need to be downloaded. To ensure this:
 
      play all/compile
      play message-broker/update
      play search-index/update
 
-will ensure that all dependencies are downloaded. These commands should be run any time the version of Play changes, as well. Subsequently, the below commands are sufficient:
-* Start the message queue (message broker), search index, and all the workers with `foreman start`
-* Start the server with `play run`
+These commands should be run any time the version of Play changes, as well. 
+
+Then you have to let Play setup all the database tables. Do this by running
+
+     play run
+
+then browse to `localhost:9000`. Play will ask you if you want to apply an evolution. Say yes. Then,
+
+    foreman start
+
+to bring up the other processes that Overview uses, such as the indexer. 
+
+### Creating an Overview user
+You've got three options
+
+* Use the default admin login. User and password are 'admin@overview-project.org'
+* Register a new user from the main page. The confirmation "email" will be printed out to the console where you ran `play run.` Get the confirmation link from there.
+* Or just run in single user mode. In conf/application.conf, set `overview.multi_user=false` 
+
+### Normal launch
+After you've installed all the dependencies and accepted the database evolution, the below commands are sufficient for a normal launch:
+
+    foreman start
+    play run
+
+The fist command starts the the message queue (message broker), search index, and all the workers. The second starts the main server process.
 
 Then browse to `localhost:9000`
 
