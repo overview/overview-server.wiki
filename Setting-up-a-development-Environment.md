@@ -4,7 +4,7 @@
 * then, `git clone https://github.com/overview/overview-server.git`
 * install Foreman (https://github.com/ddollar/foreman)
 
-## Local postgresql db
+## Set up a local postgresql database
 
 ### On Mac OS X
 Basically, follow the directions at http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x .
