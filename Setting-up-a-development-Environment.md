@@ -49,37 +49,9 @@ will ensure that all dependencies are downloaded. These commands should be run a
 * Start the message queue (message broker), search index, and all the workers with `foreman start`
 * Start the server with `play run`
 
-
 Then browse to `localhost:9000`
 
-For testing:
-* `play all/test` runs all the tests
-* `play it:test` runs the integration tests
-* `play test` runs the server tests only
-* `play {project}/test` runs the tests for subproject `{project}` only.
-* `foreman start -c queue=1,documentSetWorker=1` starts the message queue and documentset-worker only. This incantation allows you to run the queue and documentset worker continuously, while developing the worker, and starting it with `play worker/run`. To start the worker, use the parameter `worker=1`.
-
-_The below is somewhat out of date_
-To run the server and worker in production mode, first run:
-
-    play stage
-
-[[Deployment environment]] describes the environment variables that 
-are expected to be set, and the commands used to run the system.
-
-To just run the processes with the same memory limits as when deployed,
-run the commands
-
-    target/start -Xmx384m -Xss512k -XX:+UseCompressedOops
-    java -cp "target/staged/*" -Xmx384m -Xss512k -XX:+UseCompressedOops  -Ddatasource.default.url="postgres://overview:overview@localhost/overview-dev"   -Ddatasource.default.driver=org.postgresql.Driver JobHandler
-
-Note that `play stage` copies all the files needed for deployment into the `target` 
-directory. To ensure that no old files are still present in `target`, run
-`play clean` first.
-
-
 ## Developing
-
 
 ### Setup Eclipse
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
@@ -93,6 +65,14 @@ directory. To ensure that no old files are still present in `target`, run
 * worker-common
 * documentset-worker
 * worker
+
+### Testing
+
+* `play all/test` runs all the tests
+* `play it:test` runs the integration tests
+* `play test` runs the server tests only
+* `play {project}/test` runs the tests for subproject `{project}` only.
+* `foreman start -c queue=1,documentSetWorker=1` starts the message queue and documentset-worker only. This incantation allows you to run the queue and documentset worker continuously, while developing the worker, and starting it with `play worker/run`. To start the worker, use the parameter `worker=1`.
 
 ### JavaScript unit-testing
 
