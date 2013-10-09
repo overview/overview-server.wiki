@@ -21,3 +21,6 @@
 
     POST /files/finish
     - if there's no filegroup or no options, return a 400
+
+    POST /files/cancel
+    - if there's no filegroup, return a 400
