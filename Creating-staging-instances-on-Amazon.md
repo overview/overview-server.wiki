@@ -66,6 +66,11 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 And test away, at http://staging.overviewproject.org
 
+## Deploying a branch to staging
+
+      overview-manage deploy staging origin/<branch-name>
+
+
 ## Differences between `staging` and `production`
 
 * Production uses an Elastic IP; staging does not. This may frustrate you if you try to browse to staging before your browser or DNS server have updated to the newest entry. If DNS works as it should, the cache should be flushed within a minute.
