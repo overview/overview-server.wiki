@@ -19,6 +19,7 @@ Welcome to the overview-server wiki!
     * [[Manual Integration Tests]]
 * [[Unit Testing]]
 * [[Integration Testing]]
+* [[Local Deployment]]
 
 ## Design documents
 
