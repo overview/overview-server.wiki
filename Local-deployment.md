@@ -25,15 +25,6 @@ The file should look something like this:
 
      mail.from=${MAIL_FROM}
 
-     # Message broker configuration
-
-     message_queue.broker_uri=${MESSAGE_BROKER_URI}
-     message_queue.username=${MESSAGE_BROKER_USERNAME}
-     message_queue.password=${MESSAGE_BROKER_PASSWORD}
-     message_queue.queue_name="/queue/document-set-commands"
-     message_queue.file_group_queue_name="/queue/file-group-commands"
-     message_queue.clustering_queue_name="/queue/clustering-commands"
-
 
 Configuration options will be set by environment variables, like `${MAIL_FROM}`. You can also specify the values directly in the file (eg. `mail.from="foo@bar.com"`).
 
@@ -44,21 +35,12 @@ Explanation of variables:
 * `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` - Configuration and credentials for a mail server that will send user registration emails.
 * `SMTP_SSL` - `true` if your mail server uses ssl, `false` otherwise
 * `MAIL_FROM` - The user that will send registration email, eg `no-reply@bar.com`)
-* `MESSAGE_BROKER_USERNAME`, `MESSAGE_BROKER_PASSWORD` - comment out or delete these lines if you're ok with the defaults in `application.conf`. If you want to change the credentials, make the appropriate changes in the message broker configuration.
 
 # Worker configuration
 
-Create a file called something like `worker-conf/local.conf`. When you start the workers, make sure to specify `-Dconfig.resource=local.conf` as an option.
+When starting the worker processes (`worker` and `documentset-worker`), specify:
 
-The file should look something like this:
+    -Ddatasource.default.driver=org.postgresql.Driver \
+    -Ddatasource.default.url="<database_url>" 
 
-    include "application"
-
-    message_queue.username=${MESSAGE_BROKER_USERNAME}
-    message_queue.password=${MESSAGE_BROKER_PASSWORD}
-
-Set the variables to the same values used in the server configuration.
-
-# Configuring the message broker
-
-Changing the message broker configuration is only necessary if you're uncomfortable with the username/password for message broker client being public
+Where `database_url` points to your database as decribed above.
