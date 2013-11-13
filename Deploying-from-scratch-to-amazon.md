@@ -15,7 +15,7 @@ AWSSecretKey=<what you saved when you created the key>
 ```
     * If the private key is lost, a new key must be generated.
     * For more details, see the [AWS documentation](http://docs.aws.amazon.com/IAM/latest/UserGuide/Using_CreateAccessKey.html)
-* Install ruby 1.9, and then `gem install bundler`
+* Install ruby 2.0, and then `gem install bundler`
 * Install an RSA keypair in Amazon Web Services (this can be your usual SSH identity), and add the private key to your SSH agent (using ssh-add) if it isn't already there. This guide will refer to the keypair name you typed into Amazon as `[keypairname]`.
 * Ask Adam to manually add your public key to the `manage` instance.
 * Within each `aws-overview-tools` subdirectory, run `bundle install`
