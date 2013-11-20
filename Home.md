@@ -28,6 +28,7 @@ Welcome to the overview-server wiki!
 * Features
   * [[CSV Parsing]]
   * [[PDF Upload]]
+  * [[Distributed Job Handling]]
 * [[Transaction model]]
   * [[Deltas]]
 * [[Archictectural Issues|Architecture]]
