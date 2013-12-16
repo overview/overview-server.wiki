@@ -50,6 +50,7 @@ Rather than create a new database, we can create one from our latest backup. As 
          sudo mkdir /etc/elasticsearch
          sudo mkdir /var/lib/elasticsearch && echo '/dev/xvdf1 /var/lib/elasticsearch auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/elasticsearch
 
+1. In `/var/lib/elasticsearch/data`, remove `overview-search-index-staging` and rename `overview-search-index` to `overview-search-index-staging`.
 
 ## Web
 
