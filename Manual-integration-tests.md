@@ -61,6 +61,8 @@
 1. Change tag color
 1. Delete tags
 1. Rename Nodes
+1. Select untagged
+1. Tag untagged
 1. Keyboard commands (j,k, arrow keys, ctrl-A)
 
 ### Mixables
