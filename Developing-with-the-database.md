@@ -15,6 +15,12 @@ First: We use [Squeryl](http://squeryl.org/), since it provides a typesafe Scala
 
 # The SquerylEntryPoint
 
+In order to use Squeryl's DSL and other functionality, including our local customization, your code needs to include: `import org.overviewproject.postgres.SquerylEntrypoint._`
+
+Some of the custom functionality that is provided:
+* `lo_unlink`: In order to delete a postgres large object, define a query that includes `select &(lo_unlink(table.oid_column))`
+* Enumerations: _(how do we do these now?)_
+
 # Schema definitions
 A `Schema` object defines the database tables that are visible to the code. Each module has it's own Schema definition, since theoretically each component needs access to a different subset of the database. We name all our Schema objects _Schema_, which has not caused much trouble.
 
