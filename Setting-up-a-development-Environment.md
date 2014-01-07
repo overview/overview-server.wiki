@@ -45,7 +45,7 @@ The first time you launch it, it will take a very long time: it will download al
 
 You'll be able to tell when it's done because you'll see text like `[overview-server] [debug] application - [/queue/document-set-commands] Session created`.
 
-Browse to http://localhost:9000 to see Overview in action.
+Browse to [http://localhost:9000](http://localhost:9000) to see Overview in action.
 
 Kill everything with Ctrl+C.
 
