@@ -1,6 +1,6 @@
 # We got data. So we put it in a base.
 
-The way we use our database has evolved over time, and we've developed our own little idioms to accomplish various tasks. Here we can document our approach, hopefully helping to maintain a somewhat cohesive approach.
+The way we use our database has evolved over time, and we've developed our own little idioms to accomplish various tasks. Here we can document our approach, hopefully helping to achieve some cohesion.
 
 First: We use [Squeryl](http://squeryl.org/), since it provides a typesafe Scala-DSL which is not utterly horrendous. For a while, we were using Play's [Anorm](http://www.playframework.com/documentation/2.1-RC3/ScalaAnorm) framework, and there are still some remnants left in the code (mostly in tests and in the worker). Some quirks in how we use Squeryl:
 * We don't take advantage of Squeryl's [relations](http://squeryl.org/relations.html) features
