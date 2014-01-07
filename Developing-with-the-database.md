@@ -52,5 +52,30 @@ To convert between the Scala and database capitalization schemes, include the fo
 ## BaseStore
 
 # Testing
+Unit tests should not access the database at all, in general. In those cases where it is necessary to write tests that require reading and writing from the database, specific incantations are needed to setup the database, and ensure that tests leave the database in a clean state. 
+
+Tests are run against a postgres test database (`overview-test`, by default), so should not affect the database used when running the system (`overview-dev`). Any evolutions need to be applied to the test database by running the server tests (`play test`).
+
 ## Server
+On the server side, start a `FakeApplication` before running the tests, in order to initialize the database session (this will also cause evolutions to be applied). Each test case should extend `helpers.DbTestContext`, which wraps the test in a transaction and makes the database connection available as an implicit parameter.
+
+    
+    
+    import play.api.Play.{ start, stop }
+    import play.api.test.FakeApplication 
+    import helpers.DbTestContext
+    import org.overviewproject.postgres.SquerylEntrypoint._
+    import org.specs2.mutable.Specification
+
+    class DbUsingSpec extends Specification {
+       step(start(FakeApplication()))
+
+       "DbUsingSpec" should {
+
+         "do something with the database" in new DbTestContext {
+           // All db changes will be rolled back after the test
+         }
+       }
+       step(stop)
+    }
 ## Workers
