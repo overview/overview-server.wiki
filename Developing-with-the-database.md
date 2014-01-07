@@ -56,6 +56,8 @@ Unit tests should not access the database at all, in general. In those cases whe
 
 Tests are run against a postgres test database (`overview-test`, by default), so should not affect the database used when running the system (`overview-dev`). Any evolutions need to be applied to the test database by running the server tests (`play test`).
 
+There are utility functions in `org.overviewproject.test.DbSetup` for setting up DocumentSets, Documents, Nodes, and other data in the database. Since these functions rely on Anorm, they should not be used since they will likely be removed in the future. We should develop equivalent functionality using Squeryl, perhaps.
+
 ## Server
 On the server side, start a `FakeApplication` before running the tests, in order to initialize the database session (this will also cause evolutions to be applied). Each test case should extend `helpers.DbTestContext`, which wraps the test in a transaction and makes the database connection available as an implicit parameter.
 
@@ -64,7 +66,6 @@ On the server side, start a `FakeApplication` before running the tests, in order
     import play.api.Play.{ start, stop }
     import play.api.test.FakeApplication 
     import helpers.DbTestContext
-    import org.overviewproject.postgres.SquerylEntrypoint._
     import org.specs2.mutable.Specification
 
     class DbUsingSpec extends Specification {
@@ -78,4 +79,20 @@ On the server side, start a `FakeApplication` before running the tests, in order
        }
        step(stop)
     }
-## Workers
+
+## Non-play projects
+In the worker and other non-Play modules, the same effect is achieved by using `org.overviewproject.test.DbSpecification`:
+
+    import org.overviewproject.test.DbSpecification
+
+    class DbUsingSpec extends DbSpecification {
+       step(setupDb)
+
+       "DbUsingSpec" should {
+
+         "do something with the database" in new DbTestContext {
+           // All db changes will be rolled back after the test
+         }
+       }
+       step(shutdownDb)
+    }
