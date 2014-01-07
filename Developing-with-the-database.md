@@ -65,7 +65,7 @@ There are utility functions in `org.overviewproject.test.DbSetup` for setting up
 ## Server
 On the server side, start a `FakeApplication` before running the tests, in order to initialize the database session (this will also cause evolutions to be applied). Each test case should extend `helpers.DbTestContext`, which wraps the test in a transaction and makes the database connection available as an implicit parameter.
 
-A `dbSetup` method is available in `DbTestContext` for setup code that needs to run after the database connection has been established. `dbSetup` can be overridden by sub-classing `DbTestContext`.
+A `setupWithDb` method is available in `DbTestContext` for setup code that needs to run after the database connection has been established. `setupWithDb` can be overridden by sub-classing `DbTestContext`.
     
     import play.api.Play.{ start, stop }
     import play.api.test.FakeApplication 
@@ -85,7 +85,7 @@ A `dbSetup` method is available in `DbTestContext` for setup code that needs to 
     }
 
 ## Non-play projects
-In the worker and other non-Play modules, the same effect is achieved by using `org.overviewproject.test.DbSpecification` (which also includes a `dbSetup` method):
+In the worker and other non-Play modules, the same effect is achieved by using `org.overviewproject.test.DbSpecification` (which also includes a `setupWithDb` method):
 
     import org.overviewproject.test.DbSpecification
 
