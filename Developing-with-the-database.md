@@ -20,7 +20,7 @@ In order to use Squeryl's DSL and other functionality, including our local custo
 
 Some of the custom functionality that is provided:
 * `lo_unlink`: In order to delete a postgres large object, define a query that includes `select &(lo_unlink(table.oid_column))`
-* `insertSelect`: Store a selection into a table (See [Finders and Stores](#finders-and-stores))
+* `insertSelect`: Store a selection into a table (See [Finders and Stores](Developing-with-the-database#finders-and-stores))
 
 
 # Schema definitions
