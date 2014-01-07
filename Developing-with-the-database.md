@@ -6,6 +6,7 @@ First: We use [Squeryl](http://squeryl.org/), since it provides a typesafe Scala
 * We don't take advantage of Squeryl's [relations](http://squeryl.org/relations.html) features
 * We don't use the [Schema definition](http://squeryl.org/schema-definition.html) to autogenerate tables in the database, relying instead on manually defined [evolutions](http://www.playframework.com/documentation/2.1.x/Evolutions)
 * We use CamelCase in our Scala code but snake_case in our database definitions.
+* We do not use postgres `ENUM`s in the database. Scala `Enumerations` are converted to integers. When we are good, we define a table that documents the correspondence between the integer values and their semantics (like `search_result_state`). Any Scala class that is stored in the database with an Enumeration instance variable, must provide a zero-argument constructor with a default value for the Enumeration instance variable (see [Squeryl documentation](http://squeryl.org/schema-definition.html))
 
 # Sessions
 
@@ -19,7 +20,7 @@ In order to use Squeryl's DSL and other functionality, including our local custo
 
 Some of the custom functionality that is provided:
 * `lo_unlink`: In order to delete a postgres large object, define a query that includes `select &(lo_unlink(table.oid_column))`
-* Enumerations: _(how do we do these now?)_
+
 
 # Schema definitions
 A `Schema` object defines the database tables that are visible to the code. Each module has it's own Schema definition, since theoretically each component needs access to a different subset of the database. We name all our Schema objects _Schema_, which has not caused much trouble.
