@@ -8,11 +8,34 @@ First: We use [Squeryl](http://squeryl.org/), since it provides a typesafe Scala
 * We use CamelCase in our Scala code but snake_case in our database definitions.
 * We do not use postgres `ENUM`s in the database. Scala `Enumerations` are converted to integers. When we are good, we define a table that documents the correspondence between the integer values and their semantics (like `search_result_state`). Any Scala class that is stored in the database with an Enumeration instance variable, must provide a zero-argument constructor with a default value for the Enumeration instance variable (see [Squeryl documentation](http://squeryl.org/schema-definition.html))
 
-# Sessions
+# Sessions and transactions
+
+In order to access the database, a Squeryl session needs to be established. We also provide mechanisms for running database code inside transactions.
 
 ## Server
+In the server, the session is setup automatically by the `TransactionProvider`. All controller actions automatically run inside transaction if they're defined as `AuthorizedAction`s or `TransactionAction`s.
 
 ## Workers
+
+For a non-server process, the following code is needed at startup:
+
+    import org.overviewproject.database.{ SystemPropertiesDatabaseConfiguration, DataSource, DB }
+
+    val config = new SystemPropertiesDatabaseConfiguration()
+    val dataSource = new DataSource(config)
+
+    DB.connect(dataSource)
+
+There is no code that monitors the database connection and tries to reconnect on failure. Our approach is to let the process die and be restarted.
+
+To use transactions, use the following code:
+
+    import org.overviewproject.database.Database
+
+    Database.inTransaction {
+      // db code
+    }
+
 
 # The SquerylEntryPoint
 
