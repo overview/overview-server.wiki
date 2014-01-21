@@ -36,6 +36,7 @@ Welcome to the overview-server wiki!
 * Client
   * [[Asset management]]
 * [[Coding Style]]
+* [[Server Ports]]
 * [[SQL]]
 * [[Security]]
 * [[Internationalization]] (also known as "i18n")
