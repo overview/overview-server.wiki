@@ -12,7 +12,7 @@ Welcome to the overview-server wiki!
 * [[Integration Testing]]
 
 ## Configuring Overview
-* [[Setting the maximum document set size]]
+* [[Setting the maximum number of documents]]
 * [[Using your own DocumentCloud server]]
 
 ## Deploying Overview
