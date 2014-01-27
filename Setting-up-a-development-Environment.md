@@ -7,13 +7,13 @@ You need to be comfortable with command-line tools.
 3. `cd overview-server`
 4. `./run`
 
-That last command will take a long time -- maybe hours. It will be clear when it's ready.
+That last command will take a long time -- maybe hours as it downloads and compiles all required components. It will be clear when it's ready.
 
 ## Too quick? Let's break it down
 
 ### Prerequisites
 
-1. Install [PostgreSQL](http://www.postgresql.org/).
+1. Install [PostgreSQL](http://www.postgresql.org/). For Mac users we recommend [Postgres.app](http://postgresapp.com/)
 2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
 3. [Install Git](https://help.github.com/articles/set-up-git).
 4. `git clone https://github.com/overview/overview-server.git`
@@ -25,7 +25,7 @@ Lost? Here's some guidance for the tricky bits:
 Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting it up or stopping it: Overview handles that by running its own instance (on port 9010).
 
 * On Windows, we support [EnterpriseDB](http://www.enterprisedb.com/products-services-training/pgdownload#windows) if you install it in the default location.
-* On Mac OS X, we support [HomeBrew installation](https://github.com/mxcl/homebrew/wiki/installation): `brew install postgres`. We also support [Postgres.app](http://postgresapp.com/): install it, run it once, shut it down and you'll be done.
+* On Mac OS X, we recommend [Postgres.app](http://postgresapp.com/): install it, run it once, shut it down and you'll be done. We also support [HomeBrew installation](https://github.com/mxcl/homebrew/wiki/installation): `brew install postgres`. 
 * On Debian/Ubuntu, `sudo apt-get install postgresql`.
 * On Fedora, `su -c "yum install postgresql-server"`
 * On anything else, try the [generic instructions](http://www.postgresql.org/download/). Overview will run if `initdb` and `postgres` are in your `PATH`.
