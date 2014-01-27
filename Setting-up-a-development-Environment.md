@@ -1,6 +1,17 @@
 You need to be comfortable with command-line tools.
 
-## Prerequisites
+## For the hasty
+
+1. Install PostgreSQL, a Java Development Kit and Git.
+2. `git clone https://github.com/overview/overview-server.git`
+3. `cd overview-server`
+4. `./run`
+
+That last command will take a long time -- maybe hours. It will be clear when it's ready.
+
+## Too quick? Let's break it down
+
+### Prerequisites
 
 1. Install [PostgreSQL](http://www.postgresql.org/).
 2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
@@ -9,7 +20,7 @@ You need to be comfortable with command-line tools.
 
 Lost? Here's some guidance for the tricky bits:
 
-### Installing Postgresql
+#### Installing Postgresql
 
 Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting it up or stopping it: Overview handles that by running its own instance (on port 9010).
 
@@ -19,7 +30,7 @@ Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting it 
 * On Fedora, `su -c "yum install postgresql-server"`
 * On anything else, try the [generic instructions](http://www.postgresql.org/download/). Overview will run if `initdb` and `postgres` are in your `PATH`.
 
-### Installing Java
+#### Installing Java
 
 You need to install a JDK to compile Overview's source code. We support 6.0 (because that's what comes with Mac OS X), but we prefer 7.0.
 
@@ -28,7 +39,7 @@ You need to install a JDK to compile Overview's source code. We support 6.0 (bec
 * On Ubuntu, `sudo apt-get install openjdk-7-jdk`
 * On Fedora, `su -c "yum install java-1.7.0-openjdk"`
 
-### Installing Git
+#### Installing Git
 
 You can follow the directions at https://help.github.com/articles/set-up-git, which provide native apps for Mac OS X and Windows.
 
@@ -36,7 +47,7 @@ You can follow the directions at https://help.github.com/articles/set-up-git, wh
 * On Fedora, `su -c "yum install git-core"`
 * On Mac OS X or Windows, try the [official install instructions](http://git-scm.com/book/en/Getting-Started-Installing-Git) or the [GitHub install instructions](https://help.github.com/articles/set-up-git) -- whichever is easiest.
 
-## <a id="launching" />Launching Overview on your development machine
+### <a id="launching" />Launching Overview on your development machine
 
 Run this in the `overview-server` directory:
 
