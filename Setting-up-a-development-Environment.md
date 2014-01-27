@@ -7,7 +7,7 @@ You need to be comfortable with command-line tools.
 3. `cd overview-server`
 4. `./run`
 
-That last command will take a long time -- maybe hours as it downloads and compiles all required components. It will be clear when it's ready.
+That last command will take a long time -- maybe an hour as it downloads and compiles all required components. It will be clear when it's ready.
 
 ## Too quick? Let's break it down
 
