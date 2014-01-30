@@ -1,7 +1,8 @@
-
 ### OverviewProject.org
 
+* [For Their Eyes Only - Police misconduct hidden from public by secrecy law](http://data.newsday.com/crime/police-misconduct/) - Adam Playford, Newsday, December 19, 2013
 * [DHHS downplayed food stamp issues] (http://www.wral.com/records-dhhs-downplayed-food-stamp-glitches/13173174/) Tyler Dukes, WRAL, December 9, 2013
+* [After more than 3 months, Texas health department hasn’t collected details on West explosion injuries](http://www.dallasnews.com/news/west-explosion/headlines/20130727-after-more-than-three-months-state-health-department-hasnt-collected-details-on-west-explosion-injuries.ece) Sue Ambrose, Dallas News, July 27, 2013
 * [The Best of Our Gun Debate: Readers Weigh In on Owning Firearms](http://www.thedailybeast.com/articles/2012/12/22/the-best-of-our-gun-debate-readers-weigh-in-on-owning-firearms.html) The Daily Beast. December 22, 2012
 
 ### Prototype
