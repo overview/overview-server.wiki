@@ -12,6 +12,12 @@ Windows users, beware: avoid 32-bit Java if you want to upload tens of thousands
 
 If you set `-Xmx` too high, Overview may munch away at all your system's memory until the kernel kills it. When that happens, you'll see nothing but a graceless `Process killed` message on your console. Overview should behave equivalently after either `Process killed` or `OutOfMemoryError`, so pick your poison.
 
+### Avoid swap usage (advanced)
+
+Overview expects memory accesses to be fast. If you set `-Xmx` too high and your machine has lots of swap space, those memory accesses may become very slow indeed. Try disabling swap on your machine before uploading: if that causes you to run out of memory, then you're using swap space.
+
+If you're using swap space, stop. You're better off walking to a computer store, buying more memory, installing it in your computer and then restarting the clustering job. You'll finish clustering sooner; and you'll get some fresh air, too.
+
 ### Use CSV upload
 
 CSV upload is the quickest to upload and parse, so try it if you're frustrated by other methods.
