@@ -1,6 +1,6 @@
-Overview is designed to support document sets that contain tens of thousands of documents or more. (Our eventual goal is 10 million.) If you'd like to try to get the most out of your own installation of Overview, here are some tips.
+Overview is designed to support document sets that contain tens of thousands of documents or more. (Our eventual goal is 10 million.) If you want to handle a large document set, here are some hints.
 
-Before reading these tips, try handling a huge document set. Maybe it will work! If it doesn't, read on....
+Before reading these tips, try simply uploading your huge document set. Maybe it will work! If it doesn't, read on....
 
 ### Use 64-bit Java and increase `-Xmx`
 
