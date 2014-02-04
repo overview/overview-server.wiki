@@ -24,4 +24,4 @@ CSV upload is the quickest to upload and parse, so try it if you're frustrated b
 
 ### Ask the mailing list
 
-At Overview, we love working with huge document sets. Ask the (overview-users)[https://groups.google.com/forum/#!forum/overview-users] group for help and you'll probably get some good advice.
+At Overview, we love working with huge document sets. Ask the [overview-users](https://groups.google.com/forum/#!forum/overview-users) group for help and you'll probably get some good advice.
