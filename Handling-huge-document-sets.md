@@ -1,4 +1,4 @@
-Overview is designed to support document sets that contain tens of thousands of documents or more. (Our goal is 10 million.) If you'd like to try to get the most out of your own installation of Overview, here are some tips.
+Overview is designed to support document sets that contain tens of thousands of documents or more. (Our eventual goal is 10 million.) If you'd like to try to get the most out of your own installation of Overview, here are some tips.
 
 Before reading these tips, try handling a huge document set. Maybe it will work! If it doesn't, read on....
 
