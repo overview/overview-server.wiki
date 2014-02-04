@@ -6,9 +6,11 @@ Before reading these tips, try simply uploading your huge document set. Maybe it
 
 If you see an `OutOfMemoryError`, your document set is too large for the worker process. Try increasing the `-Xmx` parameter of your worker instance.
 
-There is a specific case of this worth mentioning: 32-bit Java. Unfortunately, 32-bit versions of Java don't allow you to increase `-Xmx` beyond around 1.5 gigabytes. So make sure you're running a 64-bit version of Java: type `java -version` on the command-line and scan for the key words, "64-bit". If it _doesn't_ say "64-bit" it _isn't_ 64-bit; uninstall Java and install a 64-bit version from [the JDK download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
+Windows users, beware: avoid 32-bit Java if you want to upload tens of thousands of documents. Unfortunately, 32-bit versions of Java don't allow you to increase `-Xmx` beyond around 1.5 gigabytes. Make sure you're running a 64-bit version of Java: type `java -version` on the command-line and scan for the key words, "64-bit". If it _doesn't_ say "64-bit" it _isn't_ 64-bit; uninstall Java and install a 64-bit version from [the JDK download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
 
-(Note: 64-bit Java won't run on 32-bit Windows machines. Also, Java's automatic installers tend to default to a 32-bit version on many machines, which is why we linked to the JDK download page directly. See (the reasons)[http://java.com/en/download/faq/java_win64bit.xml] if you're curious.)
+(Note: 64-bit Java won't run on 32-bit machines. Also, avoid Java's automatic installers. They tend to default to a 32-bit version on many 64-bit machines, which is why we linked to the JDK download page directly. See (the reasons)[http://java.com/en/download/faq/java_win64bit.xml] if you're curious.)
+
+If you set `-Xmx` too high, Overview may munch away at all your system's memory until the kernel kills it. When that happens, you'll see nothing but a graceless `Process killed` message on your console. Overview should behave equivalently after either `Process killed` or `OutOfMemoryError`, so pick your poison.
 
 ### Use CSV upload
 
