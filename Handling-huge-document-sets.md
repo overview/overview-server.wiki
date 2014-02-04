@@ -16,7 +16,7 @@ If you set `-Xmx` too high, Overview may munch away at all your system's memory 
 
 Overview expects memory accesses to be fast. If you set `-Xmx` too high and your machine has lots of swap space, those memory accesses may become very slow indeed. Try disabling swap on your machine before uploading: if that causes you to run out of memory, then you're using swap space.
 
-If you're using swap space, stop. You're better off walking to a computer store, buying more memory, installing it in your computer and then restarting the clustering job. You'll finish clustering sooner; and you'll get some fresh air, too.
+If you suspect Overview us flowing into your swap space, stop. You're better off walking to a computer store, buying more memory, installing it in your computer and then restarting the clustering job. You'll finish clustering sooner; and you'll get some fresh air, too.
 
 ### Use CSV upload
 
