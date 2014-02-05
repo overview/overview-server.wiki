@@ -32,10 +32,9 @@ Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting it 
 
 #### Installing Java
 
-You need to install a JDK to compile Overview's source code. We support 6.0 (because that's what comes with Mac OS X), but we prefer 7.0.
+You need to install a JDK to compile Overview's source code. It needs to be Java 7 or higher. (Mac users: don't use Apple's Java version. As of February 2014, Apple only distributes Java 6.)
 
-* On Mac OS X, Java comes installed by default. It wouldn't hurt to [install a newer version](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html), but it isn't necessary.
-* On Windows, install from the [Java SE download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
+* On Mac OS X and Windows, install from the [Java SE download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html). The "x64" versions are better for Overview; only install "x32" if you know "x64" won't work.
 * On Ubuntu, `sudo apt-get install openjdk-7-jdk`
 * On Fedora, `su -c "yum install java-1.7.0-openjdk"`
 
@@ -49,11 +48,11 @@ You can follow the directions at https://help.github.com/articles/set-up-git, wh
 
 ### <a id="launching" />Launching Overview on your development machine
 
-Run this in the `overview-server` directory:
+Run this in a terminal from the `overview-server` directory:
 
     ./run
 
-The first time you launch it, it will take a very long time: it will download all dependencies and compile all source code. Expect to wait 30 to 60 minutes on a reasonably fast computer with a decent Internet connection.
+The first time you launch it, it will take a very long time: it will download all dependencies and compile all source code. Expect to wait 30 minutes on a reasonably fast computer with a decent Internet connection.
 
 You'll be able to tell when it's done because you'll see text like this:
 
