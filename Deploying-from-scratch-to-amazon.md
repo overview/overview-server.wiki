@@ -111,16 +111,6 @@ Now:
 1. Log out and log back in, to pick up the new GIT_SSH variable
 1. Test by running `overview-manage checkout` and `overview-manage checkout-config`. The checkouts should appear in `/opt/overview/managed-code/main/repo` and `/opt/overview/managed-code/config/repo`. (These commands would be run automatically in later steps anyway, but they're useful tests.)
 
-### Getting the `manage` instance ready for build
-
-To build our Play project, we need [sbt](http://www.scala-sbt.org/) installed.
-
-1. Download `sbt-launch.jar` as specified in the manual installation section of the [sbt setup instructions](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). Place the jar file in `/home/ubuntu/bin`.
-1. `echo 'java -jar $(dirname $0)/sbt-launch.jar "$@"' > /home/ubuntu/bin/play`
-1. `chmod +x /home/ubuntu/bin/play`
-
-Now the `play` command simply calls `sbt`. That's enough.
-
 ### Setting up the `manage` secrets and configuration files
 
 The `manage` tool relies on a couple of configuration files to build configuration files for other servers. Let's set those up.
