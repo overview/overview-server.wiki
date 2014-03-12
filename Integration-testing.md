@@ -237,3 +237,5 @@ But this _will_ work:
 ```
 
 That's because the promise returned in the `.then` call _is_ actually a WebDriver promise. It's a promise returned from `@browser2`, so `.elementByCss` will be called on `@browser2`.
+
+And for debug logging in particular, consider `.print(...)` instead of `.then(-> console.log(...))`. `.print(...)` will output `...` followed by the promise's result.
