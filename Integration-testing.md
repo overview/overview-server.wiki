@@ -15,8 +15,8 @@ Set up the test suite:
 
 And now run the integration test suite:
 
-    `./run` # and keep it running in the background
-    `auto/test-integration.sh`
+    ./run # and keep it running in the background
+    auto/test-integration.sh
 
 ## What a test looks like
 
