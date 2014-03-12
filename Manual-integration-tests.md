@@ -2,6 +2,12 @@
 
 (A start. More detail is needed)
 
+Legend:
+
+- ☑ Has automated integration test
+- ☐ Needs automated integration test
+- ☢ Won't get automated integration test
+
 ### Registration
 1. Invalid registration
     1. Bad email format
@@ -18,8 +24,8 @@
 1. Previously confirmed token
 
 ### Login
-1. Non-existing account
-1. Bad password
+1. ☑ Non-existing account
+1. ☑ Bad password
 1. Unconfirmed account
 1. Unconfirmed account with bad password
 1. Request password reset
