@@ -209,7 +209,7 @@ Most test pages will start with a browser and a logged-in user. Use [support/asU
 ## Tips for editing tests
 
 * If you haven't figured it out yet: tests are in `test/integration`. Run `npm test` from that directory to run them.
-* Want to run just one test? While you're editing a test, write `describe.only` instead of `describe` or `it.only` instead of `it. That will tell Mocha to ignore all other tests or blocks. (Remember to remove the `.only` before committing!)
+* Want to run just one test? While you're editing a test, write `describe.only` instead of `describe` or `it.only` instead of `it`. That will tell Mocha to ignore all other tests or blocks. (Remember to remove the `.only` before committing!)
 * Better: run `npm install -g mocha` and then you can run tests with a plain old `mocha`. That's useful because you can add `--grep`: for instance, `mocha --grep Login`.
 * Your `it` code should be nothing but promise chains. Use helper methods for anything confusing.
 * Beware the `.then` promise: it can be handy, but the promises it returns don't have any WebDriver methods. 
