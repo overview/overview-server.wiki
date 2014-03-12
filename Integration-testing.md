@@ -199,3 +199,7 @@ Our tests must uphold these requirements. This is an appropriate balance between
 * In general, create objects in `before` blocks and delete them in `after` blocks. For instance, if you're testing a DocumentSet, create it once and delete it once. If you're logging in as a user, create the user once and delete it once.
 * You can nest `describe` blocks. That works very well with `before` and `after`.
 * Each block must leave things as it found them. For instance, if you're testing login and each test is meant to start logged out, then make sure each test _ends_ logged out.
+
+## asUser
+
+Most test pages will start with a user. Use [support/asUser.coffee](https://github.com/overview/overview-server/blob/master/test/integration/support/asUser.coffee) to ensure that happens.
