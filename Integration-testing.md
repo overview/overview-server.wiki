@@ -204,7 +204,7 @@ It would be cleaner to use `beforeEach` and `afterEach` exclusively. Unfortunate
 
 ## asUser
 
-Most test pages will start with a user. Use [support/asUser.coffee](https://github.com/overview/overview-server/blob/master/test/integration/support/asUser.coffee) to ensure that happens.
+Most test pages will start with a browser and a logged-in user. Use [support/asUser.coffee](https://github.com/overview/overview-server/blob/master/test/integration/support/asUser.coffee) to reuse the pattern.
 
 ## Tips for editing tests
 
