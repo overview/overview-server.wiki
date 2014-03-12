@@ -29,7 +29,7 @@ Legend:
 1. ☑ Bad password
 1. Unconfirmed account
 1. Unconfirmed account with bad password
-1. Request password reset
+1. ☑ Request password reset
 
 ### DocumentSet management
 1. Import public document set
