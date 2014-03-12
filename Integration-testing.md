@@ -151,3 +151,42 @@ There are _lots_ of subtleties:
 * The `it` (test) code operates on the `@browser` promise. That should raise warning bells: don't we need the promise returned from `.get()` in `beforeEach()`? No. We don't need it, because the _value_ of all the promises in the promise chain is identical: each value is a handle on the web browser. We only care about the _timing_; and we know that the promise in `beforeEach()` is resolved before the `it` code begins, so the timing is fine. We could have stored a separate `@browser1` promise in `beforeEach()`, but that would be excessive, since we know that `@browser` and `@browser1` would hold the exact same value when we reach the `it` code.
 * `@browser.quit()` is important: it lets future tests re-use the browser.
 * We use [PhantomJS](http://phantomjs.org/) as our default browser.
+
+## Custom methods
+
+Back to our original example:
+
+```coffeescript
+    ...
+    @userBrowser
+      .tryLogIn(@userEmail, @userEmail)
+      .waitForElementByCss('.logged-in')
+      .shouldBeLoggedInAs(@userEmail)
+    ...
+```
+
+Where did `.tryLogIn()` and `.shouldBeLoggedInAs()` come from?
+
+We defined them higher up in the file:
+
+```coffeescript
+testMethods = require('../support/testMethods')
+
+describe 'Login', ->
+  testMethods.usingPromiseChainMethods
+    tryLogIn: (email, password) ->
+      @waitForElementByCss('.session-form')
+        .elementByCss('.session-form [name=email]').type(email)
+        .elementByCss('.session-form [name=password]').type(password)
+        .elementByCss('.session-form [type=submit]').click()
+
+    shouldBeLoggedOut: () ->
+      @elementByCss('.session-form')
+        .should.eventually.exist
+
+  ... # rest of the test file
+```
+
+`testMethods.usingPromiseChainMethods` adds some methods to the WD.js promise chain. They are added in a `before` call and removed in an `after` call, so you cannot use them in subsequent `after` blocks.
+
+If your method is going to be useful in the entire unit test suite, consider adding it to `lib/browser.coffee`.
