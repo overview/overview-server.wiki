@@ -213,8 +213,8 @@ Most test pages will start with a browser and a logged-in user. Use [support/asU
 * Want to run just one test? While you're editing a test, write `describe.only` instead of `describe` or `it.only` instead of `it`. That will tell Mocha to ignore all other tests or blocks. (Remember to remove the `.only` before committing!)
 * Better: run `npm install -g mocha` and then you can run tests with a plain old `mocha`. That's useful because you can add `--grep`: for instance, `mocha --grep Login`.
 * Your `it` code should be nothing but promise chains. Use helper methods for anything confusing.
-* To test `.elementByXPath(...)` calls, use Chrome's built-in `$x(...)`, which works identically.
-* To test `.elementByCss(...)` calls, use Chrome's built-in `$$(...)`, which works identically.
+* To quickly test XPath strings, such as you'd pass to `.elementByXPath(...)`, use Chrome's built-in `$x(...)` in the JavaScript Console, which works identically.
+* To quickly test CSS selectors, such as you'd pass to `.elementByCss(...)`, use Chrome's built-in `$$(...)` in the JavaScript Console, which works identically.
 * Beware promises' `.then` method: it can be handy, but the promises it returns don't have any WebDriver methods. 
 
 For instance, this won't work:
