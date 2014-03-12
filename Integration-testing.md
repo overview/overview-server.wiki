@@ -87,3 +87,67 @@ Notice that:
 
 * The return value is a promise. So mocha-as-promised will ensure the test completes.
 * The returned promise includes a Chai assertion. `eventually` indicates that the assertion operates on a promise and returns a promise.
+
+## Promise chains
+
+Promises do two things:
+
+1. They hold a value
+2. They implicitly encode a time
+
+You can "chain" promises together to ensure things happen in a certain order. For instance:
+
+```coffeescript
+  it 'should test + with a promise', -> # notice there's no "done" callback
+    deferred = Q.deferred()
+
+    setTimeout(->
+      deferred.resolve(1)
+    , 10) # delay 10ms
+
+    deferred.promise              # first promise
+      .then((value) -> value + 1) # second promise
+      .then((value) -> value + 1) # third promise
+      .should.eventually.equal(3) # final promise
+```
+
+Don't you like how CoffeeScript indentation helps out with the dots? It's exactly as if the whitespace weren't there.
+
+## WebDriver
+
+Let's add a web browser. We use [WD.js](https://github.com/admc/wd).
+
+Here's a complete test file:
+
+```coffeescript
+browser = require('../lib/browser')
+
+describe 'google.com', ->
+  before -> # runs once for the entire file
+    @browser = browser.create() # a promise
+
+  after -> # runs once for the entire file
+    @browser.quit() # another promise
+
+  beforeEach -> # runs before each test
+    @browser # a promise!
+      .get("https://google.com") # a promise -- resolved on page load
+
+  it 'should have a search field', ->
+    @browser # a promise!
+      .elementByCss('[name=q]').should.eventually.exist # a promise
+
+  it 'should search without needing to click a button', ->
+    @browser # a promise!
+      .elementByCss('[name=q]').type('integration testing')
+      .waitForElementByXPath("//a[contains(em, 'Integration testing')]")
+      .should.eventually.be.fulfilled
+```
+
+There are _lots_ of subtleties:
+
+* `before()`, `after()` and `beforeEach()` all operate on promises.
+* There are lots of new methods on the `@browser` promise: `elementByCss()`, `waitForElementByXPath()`, `get()`, and so forth. Here's the [wd.js API](https://github.com/admc/wd/blob/master/doc/api.md).
+* The `it` (test) code operates on the `@browser` promise. That should raise warning bells: don't we need the promise returned from `.get()` in `beforeEach()`? No. We don't need it, because the _value_ of all the promises in the promise chain is identical: each value is a handle on the web browser. We only care about the _timing_; and we know that the promise in `beforeEach()` is resolved before the `it` code begins, so the timing is fine. We could have stored a separate `@browser1` promise in `beforeEach()`, but that would be excessive, since we know that `@browser` and `@browser1` would hold the exact same value when we reach the `it` code.
+* `@browser.quit()` is important: it lets future tests re-use the browser.
+* We use [PhantomJS](http://phantomjs.org/) as our default browser.
