@@ -7,6 +7,7 @@ Legend:
 - ☑ Has automated integration test
 - ☐ Needs automated integration test
 - ☢ Won't get automated integration test
+- (no icon) We need to add an icon
 
 ### Registration
 1. Invalid registration
