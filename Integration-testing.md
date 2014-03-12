@@ -193,7 +193,7 @@ If your method is going to be useful in the entire unit test suite, consider add
 
 ## The test contract in Overview
 
-Our tests must uphold these requirements. This is an appropriate balance between ease of use and speed.
+Our tests must uphold these requirements. This is a reasonable balance between simplicity and speed.
 
 * Start browsers in `before` blocks and quit them in `after` blocks (that is, reuse the same browser for all tests in a file).
 * In general, create objects in `before` blocks and delete them in `after` blocks. For instance, if you're testing a DocumentSet, create it once and delete it once. If you're logging in as a user, create the user once and delete it once.
@@ -203,3 +203,35 @@ Our tests must uphold these requirements. This is an appropriate balance between
 ## asUser
 
 Most test pages will start with a user. Use [support/asUser.coffee](https://github.com/overview/overview-server/blob/master/test/integration/support/asUser.coffee) to ensure that happens.
+
+## Tips for editing tests
+
+* If you haven't figured it out yet: tests are in `test/integration`. Run `npm test` from that directory to run them.
+* Want to run just one test? While you're editing a test, write `describe.only` instead of `describe` or `it.only` instead of `it. That will tell Mocha to ignore all other tests or blocks. (Remember to remove the `.only` before committing!)
+* Better: run `npm install -g mocha` and then you can run tests with a plain old `mocha`. That's useful because you can add `--grep`: for instance, `mocha --grep Login`.
+* Your `it` code should be nothing but promise chains. Use helper methods for anything confusing.
+* Beware the `.then` promise: it can be handy, but the promises it returns don't have any WebDriver methods. 
+
+For instance, this won't work:
+
+```coffeescript
+  it 'should work', ->
+    @browser
+      .get("/some/url")
+      .then(-> console.log("Got the url"))
+      .elementByCss("[name=name]").should.eventually.exist # Promise doesn't have .elementByCss method
+```
+
+`.then` returns a promise (so if it's at the end of the chain, mocha-as-promised will run as expected). But that promise doesn't have any WebDriver methods: only WebDriver methods return promises that are enhanced with WebDriver methods.
+
+But this _will_ work:
+
+```coffeescript
+  it 'should work', ->
+    @browser1
+      .get("/some/url")
+      .then(=> @browser2.get("/some/other/url"))
+      .elementByCss("[name=name]").should.eventually.exist
+```
+
+That's because the promise returned in the `.then` call _is_ actually a WebDriver promise. It's a promise returned from `@browser2`, so `.elementByCss` will be called on `@browser2`.
