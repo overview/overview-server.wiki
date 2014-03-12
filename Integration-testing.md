@@ -190,3 +190,12 @@ describe 'Login', ->
 `testMethods.usingPromiseChainMethods` adds some methods to the WD.js promise chain. They are added in a `before` call and removed in an `after` call, so you cannot use them in subsequent `after` blocks.
 
 If your method is going to be useful in the entire unit test suite, consider adding it to `lib/browser.coffee`.
+
+## The test contract in Overview
+
+Our tests must uphold these requirements. This is an appropriate balance between ease of use and speed.
+
+* Start browsers in `before` blocks and quit them in `after` blocks (that is, reuse the same browser for all tests in a file).
+* In general, create objects in `before` blocks and delete them in `after` blocks. For instance, if you're testing a DocumentSet, create it once and delete it once. If you're logging in as a user, create the user once and delete it once.
+* You can nest `describe` blocks. That works very well with `before` and `after`.
+* Each block must leave things as it found them. For instance, if you're testing login and each test is meant to start logged out, then make sure each test _ends_ logged out.
