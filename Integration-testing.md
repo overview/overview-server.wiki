@@ -2,6 +2,8 @@ Yay, you're going to help us test our entire software stack to make sure all com
 
 Integration tests are run from an outsider's perspective. Outsiders see changes to the website -- nothing else. They cannot read any database, logfile, or other internal data. Integration tests can't, either.
 
+Each test is one story, dealing with one feature. Each test is told from the user's perspective. It should be clear why the feature under test provides value to us -- money, fame, and so forth. If it's not clear how the feature gives us value, please comment the integration test to explain it.
+
 Let's run them.
 
 ## Running Integration tests
@@ -15,3 +17,73 @@ And now run the integration test suite:
 
     `./run` # and keep it running in the background
     `auto/test-integration.sh`
+
+## What a test looks like
+
+Each test looks like this:
+
+```coffeescript
+describe 'Login', ->
+  ...
+  it 'should log in', ->
+    @userBrowser
+      .tryLogIn(@userEmail, @userEmail)
+      .waitForElementByCss('.logged-in')
+      .shouldBeLoggedInAs(@userEmail)
+      .logOut()
+```
+
+Follow along in [test/integration/test/LoginSpec.coffee](https://github.com/overview/overview-server/blob/21cf8543e618077360f62c1ce216eaecd93d5208/test/integration/test/LoginSpec.coffee#L33). A run-down explaining how stuff works:
+
+* The tests are written in [CoffeeScript](http://coffeescript.org/)
+* The test framework is [Mocha](http://visionmedia.github.io/mocha/). Mocha is rather straightforward: it only defines `describe`, `before`, `after`, `beforeEach`, `afterEach`.
+* Matchers are [Chai's BDD matchers](http://chaijs.com/api/bdd/). `.should` is automatically defined on all objects.
+* Tests are _asynchronous_.
+
+Hold on. Asynchronous? What?
+
+## Asynchronicity
+
+Mocha allows asynchronous tests. Here's how they normally work.
+
+Synchronous:
+
+```coffeescript
+  it 'should test the + operator synchronously', ->
+    (1 + 1).should.equal(2)
+```
+
+Asynchronous:
+
+```coffeescript
+  it 'should test the + operator asynchronously', (done) -> # "done" is a callback
+    setTimeout(->
+      (1 + 1).should.equal(2)
+      done()
+    , 10) # delay the function for 10ms
+```
+
+When a Mocha test takes a callback as a parameter, the test won't complete until you call the callback. (No other tests will run, either.) This is essential for testing code that uses the event loop.
+
+But we go one further, for simplicity. We use [mocha-as-promised](https://github.com/domenic/mocha-as-promised) to extend Mocha and [chai-as-promised](https://github.com/domenic/chai-as-promised) to extend Chai, to give ourselves nicer syntax. With mocha-as-promised, any test that returns a _promise_ will be asynchronous.
+
+[Q](https://github.com/kriskowal/q) is one library that returns promises. (Anything with a `.then` method can be a promise.) The Q folks have written a lovely guide on [promises in JavaScript](https://github.com/kriskowal/q/blob/v1/design/README.js).
+
+Less talk, more code? Okay. Here's some code using mocha-as-promised, chai-as-promised and Q:
+
+```coffeescript
+  it 'should test + with a promise', -> # notice there's no "done" callback
+    deferred = Q.deferred()
+    promise = deferred.promise # this has the ".then" method
+
+    setTimeout(->
+      deferred.resolve(1 + 1)
+    , 10) # delay 10ms
+
+    promise.should.eventually.equal(2) # return another promise
+```
+
+Notice that:
+
+* The return value is a promise. So mocha-as-promised will ensure the test completes.
+* The returned promise includes a Chai assertion. `eventually` indicates that the assertion operates on a promise and returns a promise.
