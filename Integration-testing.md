@@ -36,7 +36,7 @@ describe 'Login', ->
 Follow along in [test/integration/test/LoginSpec.coffee](https://github.com/overview/overview-server/blob/21cf8543e618077360f62c1ce216eaecd93d5208/test/integration/test/LoginSpec.coffee#L33). A run-down explaining how stuff works:
 
 * The tests are written in [CoffeeScript](http://coffeescript.org/)
-* The test framework is [Mocha](http://visionmedia.github.io/mocha/). Mocha is rather straightforward: it only defines `describe`, `before`, `after`, `beforeEach`, `afterEach`, and `it`. They all share the same context: writing `@variable` in a `before` block will let you read it in an `it` block.
+* The test framework is [Mocha](http://visionmedia.github.io/mocha/). In under 50 words: Mocha defines `describe`, `before`, `after`, `beforeEach`, `afterEach`, and `it`. They all share the same context: writing `@variable` in a `before` block will let you read it in an `it` block.
 * Matchers are [Chai's BDD matchers](http://chaijs.com/api/bdd/). `.should` is automatically defined on all objects.
 * Tests are _asynchronous_.
 
