@@ -199,6 +199,7 @@ Our tests must uphold these requirements. This is a reasonable balance between s
 * In general, create objects in `before` blocks and delete them in `after` blocks. For instance, if you're testing a DocumentSet, create it once and delete it once. If you're logging in as a user, create the user once and delete it once.
 * You can nest `describe` blocks. That works very well with `before` and `after`.
 * Each block must leave things as it found them. For instance, if you're testing login and each test is meant to start logged out, then make sure each test _ends_ logged out.
+* All browsers must be cleaned, with `.deleteAllCookies().quit()`. (`deleteAllCookies()` requires a page to be loaded; by putting it at the _end_ of all test suites instead of the _beginning_, we save a page load per suite.)
 
 It would be cleaner to use `beforeEach` and `afterEach` exclusively. Unfortunately, page loads take hundreds of milliseconds (even seconds, in dev environments, as RequireJS fetches every JavaScript file individually). We should try and avoid unnecessary page requests, when that doesn't make the code too messy.
 
