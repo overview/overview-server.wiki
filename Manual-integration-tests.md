@@ -10,11 +10,11 @@ Legend:
 - (no icon) We need to add an icon
 
 ### Registration
-- Fails because of bad email format
-- Fails because of weak password
-- Fails because of mismatched passwords
-- Succeeds with new email
-- Succeeds with previously registered email
+- ☐ Fails because of bad email format
+- ☐ Fails because of weak password
+- ☐ Fails because of mismatched passwords
+- ☐ Succeeds with new email
+- ☐ Succeeds with previously registered email
 
 ### Confirmation
 - Click on link in email
@@ -25,8 +25,8 @@ Legend:
 ### Login
 - ☑ Non-existing account
 - ☑ Bad password
-- Unconfirmed account
-- Unconfirmed account with bad password
+- ☐ Unconfirmed account
+- ☐ Unconfirmed account with bad password
 - ☑ Request password reset
 
 
@@ -139,6 +139,10 @@ To test successful import, check:
 - Fuzzy search
 - Regex search
 
+### Access
+- Logged out user is redirected to login page for all requests
+- Logged in user gets 403 Error when trying to access other users data
+- Logged in user gets 403 Error when trying to access non-existent, but correctly formatted URL
 
 ----
 ## _Old List of tests_
