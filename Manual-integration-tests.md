@@ -10,26 +10,24 @@ Legend:
 - (no icon) We need to add an icon
 
 ### Registration
-1. Invalid registration
-    1. Bad email format
-    1. Weak password
-    1. Mismatched passwords
-1. Valid registration
-    1. New email
-    1. Previously registered email
+- Fails because of bad email format
+- Fails because of weak password
+- Fails because of mismatched passwords
+- Succeeds with new email
+- Succeeds with previously registered email
 
 ### Confirmation
-1. Click on link in email
-1. Paste in token in form
-1. Invalid token
-1. Previously confirmed token
+- Click on link in email
+- Paste in token in form
+- Invalid token
+- Previously confirmed token
 
 ### Login
-1. ☑ Non-existing account
-1. ☑ Bad password
-1. Unconfirmed account
-1. Unconfirmed account with bad password
-1. ☑ Request password reset
+- ☑ Non-existing account
+- ☑ Bad password
+- Unconfirmed account
+- Unconfirmed account with bad password
+- ☑ Request password reset
 
 
 ### Document Set Import
