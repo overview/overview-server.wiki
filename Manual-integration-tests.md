@@ -31,6 +31,119 @@ Legend:
 1. Unconfirmed account with bad password
 1. ☑ Request password reset
 
+
+### Document Set Import
+To test successful import, check:
+- Document Set/Tree appears in list
+- Tree can be viewed
+- Search works
+- Documents can be viewed
+
+#### Document Cloud import
+- Enter bad password leads to error.
+- Import public document set with important words and ignored words
+- Import private document set with split pages and non-english language
+
+
+#### CSV Import
+- Import file with no text column fails
+- Import file with Contents column
+- Import file with Snippets column
+- Import file with Windows-1252 Character set
+- Import file with Id column
+- Import file with https twitter url column
+- Import file with http twitter url column
+- Import file and set language, important words and ignored words
+- Cancel upload and restart
+- Import file with less than 3 documents is not allowed
+
+#### PDF Upload
+- Only list pdf files
+- Don't enable done if there are less than 3 documents
+- Add more documents after initial batch
+- Import pdfs and set language, important words, and ignored words
+- Cancel upload by clicking cancel button
+- Cancel upload by clicking on document sets
+- Resume upload (cancel by closing browser window) _Is this a feature?_
+
+
+#### Example document set
+- Import example document set with multiple trees and tags
+  - Document set is not listed when removed from example
+  - Cloned document set is still viewable after original is deleted.
+
+
+#### Shared document set
+- Import shared document set with multiple trees and tags
+  - Document set is not listed when user is removed as viewer
+  - Cloned document set is still viewable after original is deleted
+- Share document with user who is not yet registered. When user registers, they can clone doc set.
+
+### Export Document set with tags
+- Export csv all tags in one column
+- Export csv each tag in separate column
+- Export xlsx all tags in one column
+- Export xlsx each tag in separate column
+
+
+### New Tree
+- Create a new tree
+- Create new tree with different language, important words, and ignored words
+- Create new tree based on tag
+- Disallow creating new tree based on tag with fewer than 3 documents
+
+### Delete
+- Delete document sets
+- Delete document sets with multiple trees
+- Delete document set with failed jobs (probably should not have a test that depends on ability to create a failed job)
+
+### Cancel
+- Cancel import
+- Cancel import moves other jobs up in queue  _Probably race condition in test_
+- Cancel new tree
+
+### View Tree 
+- Click on (+) in node to expand
+- Click on (-) in node to collapse
+- View zooms in on selected node
+- Hover over node pops up window with number of documents and terms
+- Use arrow keys to navigate in tree
+- Select node and Edit folder name
+- Cancel Edit Folder name
+
+### Document List
+- List can be scrolled up and down
+- Clicking on document leads to document view
+- Keyboard shortcuts (j,k, and u) 
+- When going from document view back to list, last viewed document is highlighted briefly 
+
+### Tagging
+- Add Tags to nodes
+  - Remove tags
+  - Select tag
+    - Change name and color in Edit tag dialog
+    - Cancel Edit tag dialog
+    - Delete tag from Edit tag dialog
+  - Organize tags list tags with number of documents
+    - Change tag names and color
+    - Delete a tag
+    - Add a tag
+    - Export tag list
+  - Select a tag with no documents
+  - Select Untagged
+- Leave document set and reload, verifying that tags are permanent
+
+### Search
+- Search returns list of documents
+  - Search result is cached
+  - Convert search to tag
+- Search specific field (title)
+- Fuzzy search
+- Regex search
+
+
+----
+## _Old List of tests_
 ### DocumentSet management
 1. Import public document set
 1. Import private document set
