@@ -67,11 +67,14 @@ You'll be able to tell when it's done because you'll see text like this:
 Kill everything with Ctrl+C (or, as the message suggests, Ctrl+D).
 
 ### Creating an Overview user
+
 You have three options:
 
-* Use the default admin login. User and password are 'admin@overview-project.org'.
+* Use the default admin login. Email and password are `admin@overviewproject.org`.
 * Register a new user from the main page. When you register, a confirmation "email" will be output on the console where you ran `./run`. Follow the link in the "email" to complete your registration.
 * Or just run in single-user mode: In conf/application.conf, set `overview.multi_user=false`.
+
+**Deprecation warning** Prior to 2014-01-17, the email and password of the default admin login were `admin@overview-project.org` (with a hyphen). If you never changed the default credentials, an upgrade will change them for you. If you _did_ change the default credentials, an upgrade will have no effect.
 
 ## Developing
 
