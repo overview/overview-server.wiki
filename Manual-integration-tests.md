@@ -10,17 +10,17 @@ Legend:
 - (no icon) We need to add an icon
 
 ### Registration
-- ☐ Fails because of bad email format
-- ☐ Fails because of weak password
-- ☐ Fails because of mismatched passwords
-- ☐ Succeeds with new email
-- ☐ Succeeds with previously registered email
+- ☑ Fails because of bad email format
+- ☑ Fails because of weak password
+- ☑ Fails because of mismatched passwords
+- ☑ Succeeds with new email
+- ☑ Succeeds with previously registered email
 
 ### Confirmation
-- Click on link in email
-- Paste in token in form
-- Invalid token
-- Previously confirmed token
+- ☑ Click on link in email
+- ☑ Paste in token in form
+- ☑ Invalid token
+- ☑ Previously confirmed token
 
 ### Login
 - ☑ Non-existing account
