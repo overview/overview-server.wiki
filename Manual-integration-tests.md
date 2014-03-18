@@ -25,8 +25,8 @@ Legend:
 ### Login
 - ☑ Non-existing account
 - ☑ Bad password
-- ☐ Unconfirmed account
-- ☐ Unconfirmed account with bad password
+- ☑ Unconfirmed account
+- ☑ Unconfirmed account with bad password
 - ☑ Request password reset
 
 
