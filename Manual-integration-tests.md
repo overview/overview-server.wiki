@@ -44,6 +44,7 @@ To test successful import, check:
 
 
 #### CSV Import
+- ☑ Import file
 - Import file with no text column fails
 - Import file with Contents column
 - Import file with Snippets column
@@ -111,7 +112,7 @@ To test successful import, check:
 
 ### Document List
 - List can be scrolled up and down
-- Clicking on document leads to document view
+- ☑ Clicking on document leads to document view
 - Keyboard shortcuts (j,k, and u) 
 - When going from document view back to list, last viewed document is highlighted briefly 
 
