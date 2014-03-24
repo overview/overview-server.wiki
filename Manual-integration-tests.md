@@ -62,7 +62,7 @@ To test successful import, check:
 - Import pdfs and set language, important words, and ignored words
 - Cancel upload by clicking cancel button
 - Cancel upload by clicking on document sets
-- Resume upload (cancel by closing browser window) _Is this a feature?_
+- Resume upload (cancel by closing browser window) _Is this a feature?_ [Not yet](https://www.pivotaltracker.com/story/show/58356160)
 
 
 #### Example document set
