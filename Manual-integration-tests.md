@@ -32,16 +32,15 @@ Legend:
 
 ### Document Set Import
 To test successful import, check:
-- Document Set/Tree appears in list
-- Tree can be viewed
-- Search works
-- Documents can be viewed
+- ☑ Document Set/Tree appears in list
+- ☑ Tree can be viewed
+- ☑ Search works
+- ☑ Documents can be viewed
 
 #### Document Cloud import
 - Enter bad password leads to error.
 - Import public document set with important words and ignored words
 - Import private document set with split pages and non-english language
-
 
 #### CSV Import
 - ☑ Import file
