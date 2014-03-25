@@ -45,15 +45,15 @@ To test successful import, check:
 #### CSV Import
 - ☑ Import file
 - ☑ Import file with no text column fails
+- ☑ Import file with Windows-1252 Character set
+- ☑ Cancel upload and restart
+- ☑ Import file with less than 3 documents is not allowed
 - Import file with Contents column
 - Import file with Snippets column
-- ☑ Import file with Windows-1252 Character set
 - Import file with Id column
 - Import file with https twitter url column
 - Import file with http twitter url column
 - Import file and set language, important words and ignored words
-- ☑ Cancel upload and restart
-- ☑ Import file with less than 3 documents is not allowed
 
 #### PDF Upload
 - Only list pdf files
