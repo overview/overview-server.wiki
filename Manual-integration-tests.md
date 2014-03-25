@@ -53,7 +53,7 @@ To test successful import, check:
 - Import file with http twitter url column
 - Import file and set language, important words and ignored words
 - ☑ Cancel upload and restart
-- Import file with less than 3 documents is not allowed
+- ☑ Import file with less than 3 documents is not allowed
 
 #### PDF Upload
 - Only list pdf files
