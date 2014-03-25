@@ -47,7 +47,7 @@ To test successful import, check:
 - ☑ Import file with no text column fails
 - Import file with Contents column
 - Import file with Snippets column
-- Import file with Windows-1252 Character set
+- ☑ Import file with Windows-1252 Character set
 - Import file with Id column
 - Import file with https twitter url column
 - Import file with http twitter url column
