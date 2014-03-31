@@ -15,6 +15,7 @@ Welcome to the overview-server wiki!
 * [[Git Workflow]]
 * [[Unit Testing]]
 * [[Integration Testing]]
+  * [[Integration Testing Brief Overview]]
 
 ## Configuring Overview
 * [[Setting the maximum number of documents]]
