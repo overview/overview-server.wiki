@@ -1,8 +1,10 @@
 # Summary of brief overview
 * Test Framework: [Mocha](http://visionmedia.github.io/mocha)
 * Asserters: [Chai](http://chaijs.com/api/bdd/) and [Chai as Promised](https://github.com/domenic/chai-as-promised/)
-* Browser/Selenium Client: [wd.js](https://github.com/admc/wd) (see also: [Selenium](http://docs.seleniumhq.org/projects/webdriver/)
+* Browser/Selenium Client: [wd.js](https://github.com/admc/wd) (see also: [Selenium])(http://docs.seleniumhq.org/projects/webdriver/)
 * Creating Promises: [Q](https://github.com/kriskowal/q)
+* Helper functions: [test/integration/lib](https://github.com/overview/overview-server/tree/master/test/integration/lib) and [test/integration/support](https://github.com/overview/overview-server/tree/master/test/integration/support)
+* Integration Tests: [test/integration/test](https://github.com/overview/overview-server/tree/master/test/integration/test)
 
 # Mocha
 
@@ -58,7 +60,7 @@ We use the Chai assertion library in our test (http://chaijs.com/api/bdd/), whic
 
 Browser functionality comes from the wd.js WebDriver/Selenium2 client (https://github.com/admc/wd).
   
-Before learning everything there is to know about wd.js, take a look at some of the helper functions we provide to simplify writing tests
+Before reading all the wd.js documentation, take a look at some of the helper functions we provide to simplify writing tests
 
 # Helpers
 
@@ -90,7 +92,7 @@ Rather than using `waitForElementByCss` and its relatives, try our helper functi
 Both methods take the same arguments, and `waitForElement` can be given an additional timeout parameter.
 There arguments you can use are: name, value, class, className, contains, tag, visible (true by default). To specify a timeout use the form:
 
-   @myBrowser.waitForElement({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
+     @myBrowser.waitForElement({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
 
 Look in the source for other functions that may be useful (like, `listenForJqueryAjaxComplete`/`waitForJqueryAjaxComplete`).
 
@@ -100,22 +102,22 @@ Look in the source for other functions that may be useful (like, `listenForJquer
 Since most tests involve starting browsers and logging in as a user, `asUser` (support/asUser.coffee) defines before and afters that take care of the common setup and tearDown. asUser provides 
 
 * `@userBrowser` - A browser logged in as a random user that is created (and deleted) for the test
-* `@adminBrowser` - A browser logged in as the default admin user (admin@overviewproject.org)
+* `@adminBrowser` - A browser logged in as the default admin user.
 
 By using asUser, you don't have to worry about creating or quitting the browser.
 
-  asUser = require('../support/asUser')
+    asUser = require('../support/asUser')
   
-  describe 'Test a feature', ->
+    describe 'Test a feature', ->
     
-    asUser.usingTemporaryUser()
+      asUser.usingTemporaryUser()
 
-    # no before/after needed to setup/teardown browser or temporary user
+      # no before/after needed to setup/teardown browser or temporary user
 
-    it 'should do something while logged in', ->
-      @userBrowser
-        .get(someUrl)
-        # rest of test
+      it 'should do something while logged in', ->
+        @userBrowser
+          .get(someUrl)
+          # rest of test
 
 
 ## MYO helper functions
