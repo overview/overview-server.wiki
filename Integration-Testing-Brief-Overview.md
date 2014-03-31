@@ -1,4 +1,3 @@
-
 # Mocha
 
 Mocha is our integration test framework, which makes our tests look something like:
@@ -133,3 +132,27 @@ We like our tests to be readable, which sometimes requires the definition of nic
         @userBrowser
           .doSomeComplexAction()
           # rest of the test
+
+
+
+# Promise tricks
+
+If your test needs actions to be executed in two browsers, you need to combine the promises:
+
+Sequentially:
+
+    @userBrowser
+        .doSomething()
+        .then(=> @adminBrowser.doSomethingAsAdmin())
+      
+Note that the return value of the `then` is a an @adminBrowser promise, any subsequent actions added in the chain will be run as @adminBrowser, not @userBrowser. To avoid confusion, it is best to not switch browsers except at the end of a promise chain.
+
+In parallel: The Q library has many ways to create promises, including `Q.all`
+
+    Q = require('q')
+
+    Q.all([
+      @userBrowser.doSomething()
+      @adminBrowser.doSomethingAsAdmin()
+    ])
+
