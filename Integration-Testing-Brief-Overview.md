@@ -1,7 +1,7 @@
 # Summary of brief overview
 * Test Framework: [Mocha](http://visionmedia.github.io/mocha)
 * Asserters: [Chai](http://chaijs.com/api/bdd/) and [Chai as Promised](https://github.com/domenic/chai-as-promised/)
-* Browser/Selenium Client: [wd.js](https://github.com/admc/wd) (see also: [Selenium])(http://docs.seleniumhq.org/projects/webdriver/)
+* Browser/Selenium Client: [wd.js](https://github.com/admc/wd) (see also: [Selenium](http://docs.seleniumhq.org/projects/webdriver/))
 * Creating Promises: [Q](https://github.com/kriskowal/q)
 * Helper functions: [test/integration/lib](https://github.com/overview/overview-server/tree/master/test/integration/lib) and [test/integration/support](https://github.com/overview/overview-server/tree/master/test/integration/support)
 * Integration Tests: [test/integration/test](https://github.com/overview/overview-server/tree/master/test/integration/test)
