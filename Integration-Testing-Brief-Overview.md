@@ -86,13 +86,13 @@ Rather than using `waitForElementByCss` and its relatives, try our helper functi
 
     @myBrowser
       .get(SomeUrl)
-      .waitForElement(tag: 'a', contains: 'click me', visible: true)
+      .waitForElementBy(tag: 'a', contains: 'click me', visible: true)
       .click()
 
 Both methods take the same arguments, and `waitForElement` can be given an additional timeout parameter.
 There arguments you can use are: name, value, class, className, contains, tag, visible (true by default). To specify a timeout use the form:
 
-     @myBrowser.waitForElement({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
+     @myBrowser.waitForElementBy({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
 
 Look in the source for other functions that may be useful (like, `listenForJqueryAjaxComplete`/`waitForJqueryAjaxComplete`).
 
