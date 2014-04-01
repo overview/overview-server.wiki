@@ -14,8 +14,10 @@ Welcome to the overview-server wiki!
 * [[Setting up a development environment]]
 * [[Git Workflow]]
 * [[Unit Testing]]
-* [[Integration Testing]]
+* Integration Testing
   * [[Integration Testing Brief Overview]]
+  * [[Integration Testing Details|Integration Testing]]
+  * [[Manual Integration Tests]]
 
 ## Configuring Overview
 * [[Setting the maximum number of documents]]
@@ -26,10 +28,10 @@ Welcome to the overview-server wiki!
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
-* [[Deployment Process]]
+* Deployment Process
     * [[Deployment environment]]
     * [[Tagging Policy]]
-    * [[Manual Integration Tests]]
+
 
 ## Design documents
 
