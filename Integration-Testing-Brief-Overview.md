@@ -161,3 +161,8 @@ In parallel: The [Q library](https://github.com/kriskowal/q) has many ways to cr
       @userBrowser.doSomething()
       @adminBrowser.doSomethingAsAdmin()
     ])
+
+
+# More details
+
+To get more details on how to setup and write integration tests, as well as a more comprehensive explanation of the concepts described here, read [[Integration Test Details|Integration Testing]].
