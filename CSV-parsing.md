@@ -6,12 +6,13 @@ And we specify these restrictions/alterations/clarifications:
 * The first row _must_ be a header.
 * There must be one row of data.
 * There _must_ be a `text` header and an `id` header (case-_insensitive_). Both are _string_ fields, and the values beneath may be of arbitrary length. (We may truncate one or both when inserting them into the database, but we don't truncate them when we're parsing.)
-* We treat any of `\r`, `\n`, or `\r\n` as newlines.
+* We treat `\u0085`, `\r`, `\n`, or `\r\n` as newlines.
 * We only allow one separator: `,`
 * We only allow one quotation mark: `"`
 * We do not support a MySQL-like "escape" character. MySQL is weird.
-* We do not support `\0`.
-* We allow these special characters: `\v` `\t` `\f`
+* We allow `\t`.
+* We nix `\0` and Unicode special characters (byte-order marker, surrogate characters).
+* We transform all other control characters into ` `.
 * We allow lines that don't have enough values (including blank lines), or lines that have too many values.
 
 Here's what happens on the _server_ when the file has mistakes:
