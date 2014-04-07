@@ -12,7 +12,7 @@ And we specify these restrictions/alterations/clarifications:
 * We do not support a MySQL-like "escape" character. MySQL is weird.
 * We allow `\t`.
 * We nix `\0` and Unicode special characters (byte-order marker, surrogate characters).
-* We transform all other control characters into ` `.
+* We transform all other control characters into ` `. (Because really, who wants a parse error?)
 * We allow lines that don't have enough values (including blank lines), or lines that have too many values.
 
 Here's what happens on the _server_ when the file has mistakes:
