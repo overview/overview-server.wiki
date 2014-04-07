@@ -11,7 +11,7 @@ And we specify these restrictions/alterations/clarifications:
 * We only allow one quotation mark: `"`
 * We do not support a MySQL-like "escape" character. MySQL is weird.
 * We allow `\t`.
-* We nix `\0` and Unicode special characters (byte-order marker, surrogate characters).
+* We nix `\0` and Unicode special characters (byte-order marker, unpaired surrogates).
 * We transform all other control characters into ` `. (Because really, who wants a parse error?)
 * We allow lines that don't have enough values (including blank lines), or lines that have too many values.
 
