@@ -14,6 +14,13 @@ The overview-manage instance will run out of disk space if old releases are not 
 
         find . -maxdepth 1 -type d -mtime +7 ! -name repo -exec rm -rf {} \;
 
+## Upgrading to JDK 1.7
+
+Until we upgrade our images, we need to manually upgrade Java on the web and worker instances. After the instances are created, before deploying, run:
+
+        sudo apt-get install openjdk-7-jre-headless # and press Y
+        sudo update-alternatives --config java # and press 2 then Enter
+
 ## Database
 
 Rather than create a new database, we can create one from our latest backup. As a side effect, this verifies that our backups always work.
