@@ -5,9 +5,9 @@ You need to be comfortable with command-line tools.
 1. Install PostgreSQL, a Java Development Kit and Git.
 2. `git clone https://github.com/overview/overview-server.git`
 3. `cd overview-server`
-4. `./run`
+4. `./dev`
 
-That last command will take a long time -- maybe an hour as it downloads and compiles all required components. It will be clear when it's ready.
+That last command will take a long time -- maybe an hour as it downloads and compiles all required components. When the text stops, it's ready.
 
 ## Too quick? Let's break it down
 
@@ -22,7 +22,7 @@ Lost? Here's some guidance for the tricky bits:
 
 #### Installing Postgresql
 
-Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting it up or stopping it: Overview handles that by running its own instance (on port 9010).
+Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting, stopping, files or permissions: Overview handles that by running its own instance (on port 9010) in its own directory (`overview-server/database/`).
 
 * On Windows, we support [EnterpriseDB](http://www.enterprisedb.com/products-services-training/pgdownload#windows) if you install it in the default location.
 * On Mac OS X, we recommend [Postgres.app](http://postgresapp.com/): install it, run it once, shut it down and you'll be done. We also support [HomeBrew installation](https://github.com/mxcl/homebrew/wiki/installation): `brew install postgres`. 
@@ -50,7 +50,7 @@ You can follow the directions at https://help.github.com/articles/set-up-git, wh
 
 Run this in a terminal from the `overview-server` directory:
 
-    ./run
+    ./dev
 
 The first time you launch it, it will take a very long time: it will download all dependencies and compile all source code. Expect to wait 30 minutes on a reasonably fast computer with a decent Internet connection.
 
@@ -74,7 +74,7 @@ You have three options:
 * Register a new user from the main page. When you register, a confirmation "email" will be output on the console where you ran `./run`. Follow the link in the "email" to complete your registration.
 * Or just run in single-user mode: In conf/application.conf, set `overview.multi_user=false`.
 
-**Deprecation warning** Prior to 2014-01-17, the email and password of the default admin login were `admin@overview-project.org` (with a hyphen). If you never changed the default credentials, an upgrade will change them for you. If you _did_ change the default credentials, an upgrade will have no effect.
+**Deprecation warning** Prior to 2014-01-17, the email and password of the default admin login were `admin@overview-project.org` (with a hyphen). If you never changed the default credentials, the upgrade will change them for you. If you _did_ change the default credentials, the upgrade will have no effect.
 
 ## Developing
 
