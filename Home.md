@@ -12,6 +12,7 @@ Welcome to the overview-server wiki!
 
 ## Developing Overview
 * [[Setting up a development environment]]
+* [[Creating releases]]
 * [[Git Workflow]]
 * [[Unit Testing]]
 * Integration Testing
