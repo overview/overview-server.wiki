@@ -82,13 +82,23 @@ You have three options:
 
 When you're developing the workers, you probably won't want to keep them running all the time. So open one terminal and run this:
 
-    ./run --exclude-servers worker,documentset-worker
+    ./dev --exclude-servers worker,documentset-worker
 
 Then open a second terminal and run this:
 
-    ./run --only-servers worker,documentset-worker
+    ./dev --only-servers worker,documentset-worker --with-database=false
 
 Now you can run a compile-run-debug-edit cycle, by using Ctrl+C in the second terminal and leaving the first alone.
+
+(The `--with-database` flag is separate because the runner treats it separately: the database starts first and finishes last.)
+
+To run just the database:
+
+    # start the server
+    postgres -D /full/path/to/overview-server/database -k /full/path/to/overview-server/database
+
+    # connect with the client
+    psql -U overview -p 9010 -h localhost overview-dev
 
 ### Developing the web server
 
