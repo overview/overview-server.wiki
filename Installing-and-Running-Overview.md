@@ -19,6 +19,8 @@ Just run this:
 
 Leave that running, and browse to [http://localhost:9000](http://localhost:9000)
 
+To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe no matter when you quit.
+
 ## Without the command-line
 
 1. Using Ubuntu Software Center, install `openjdk-7-jre-headless` and `postgresql`.
@@ -27,3 +29,5 @@ Leave that running, and browse to [http://localhost:9000](http://localhost:9000)
 1. Double-click on the new `overview-server-YYYYMMDDRR` folder.
 1. Wait for the colorful text to stop scrolling in the terminal that pops up.
 1. Browse to [http://localhost:9000](http://localhost:9000)
+
+To quit, close the terminal. Don't worry: your data is safe no matter when you quit.
