@@ -17,7 +17,7 @@ Just run this:
     cd overview-server-YYYYMMDDRR
     ./run
 
-Leave that running, and browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
+Leave that running, browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe no matter when you quit.
 
