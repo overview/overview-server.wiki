@@ -16,7 +16,8 @@ Just run this:
     unzip /path/to/overview-server-YYYYMMDDRR.zip
     cd overview-server-YYYYMMDDRR
     ./run
-    # Now browse to http://localhost:9000
+
+Then browse to http://localhost:9000
 
 ## Without the command-line
 
