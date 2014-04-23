@@ -1,12 +1,14 @@
+# Installing on Windows 8
+
+...working on it...
+
 # Installing on Ubuntu Linux
 
 **Warning** *We support Overview on Ubuntu Linux 14.04 LTS and above. (Really, we support any distribution that includes Postgresql 9.3 or above.) Older versions of Postgresql might not work perfectly.*
 
-We have two ways of installing Overview on Ubuntu:
+First, download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. Done? Now you have two ways to install it.
 
 ## On the command-line
-
-Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://www.overviewproject.org/releases
 
 Just run this:
 
