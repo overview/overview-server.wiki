@@ -31,3 +31,13 @@ To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe
 1. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 To quit, close the terminal. Don't worry: your data is safe no matter when you quit.
+
+# Upgrading (on all operating systems)
+
+Want to download a new version? Download it from https://github.com/overview/overview-server/releases and then:
+
+1. Quit the old version of Overview.
+1. Extract the new version (probably near where you extracted the old version).
+1. Copy the `database` folder from the _first_ `overview-YYYYMMDDRR` folder into the _second_ `overview-YYYYMMDDRR` folder.
+1. Copy the `data` subfolder of the `search-index` folder from the _first_ `overview-YYYYMMDDRR` folder into the _second_ `overview-YYYYMMDDRR` folder's `search-index` subfolder. (Got that? You're copying `overview-server-1111111111/search-index/data` so it becomes `overview-server-2222222222/search-index/data`.)
+1. Run the new version of Overview.
