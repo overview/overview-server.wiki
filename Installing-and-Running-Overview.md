@@ -17,7 +17,7 @@ Just run this:
     cd overview-server-YYYYMMDDRR
     ./run
 
-Then browse to http://localhost:9000
+Leave that running, and browse to [http://localhost:9000](http://localhost:9000)
 
 ## Without the command-line
 
@@ -26,4 +26,4 @@ Then browse to http://localhost:9000
 1. Right-click on `overview-server-YYYYMMDDRR.zip` and click `Extract here`.
 1. Double-click on the new `overview-server-YYYYMMDDRR` folder.
 1. Wait for the colorful text to stop scrolling in the terminal that pops up.
-1. Browse to http://localhost:9000
+1. Browse to [http://localhost:9000](http://localhost:9000)
