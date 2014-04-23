@@ -17,7 +17,7 @@ Just run this:
     cd overview-server-YYYYMMDDRR
     ./run
 
-Leave that running, and browse to [http://localhost:9000](http://localhost:9000)
+Leave that running, and browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe no matter when you quit.
 
@@ -28,6 +28,6 @@ To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe
 1. Right-click on `overview-server-YYYYMMDDRR.zip` and click `Extract here`.
 1. Double-click on the new `overview-server-YYYYMMDDRR` folder.
 1. Wait for the colorful text to stop scrolling in the terminal that pops up.
-1. Browse to [http://localhost:9000](http://localhost:9000)
+1. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 To quit, close the terminal. Don't worry: your data is safe no matter when you quit.
