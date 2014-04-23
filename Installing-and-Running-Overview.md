@@ -16,4 +16,13 @@ Just run this:
     unzip /path/to/overview-server-YYYYMMDDRR.zip
     cd overview-server-YYYYMMDDRR
     ./run
+    # Now browse to http://localhost:9000
 
+## Without the command-line
+
+1. Using Ubuntu Software Center, install `openjdk-7-jre-headless` and `postgresql`.
+1. Move `overview-server-YYYYMMDDRR.zip` somewhere where you know you can find it again.
+1. Right-click on `overview-server-YYYYMMDDRR.zip` and click `Extract here`.
+1. Double-click on the new `overview-server-YYYYMMDDRR` folder.
+1. Wait for the colorful text to stop scrolling in the terminal that pops up.
+1. Browse to http://localhost:9000
