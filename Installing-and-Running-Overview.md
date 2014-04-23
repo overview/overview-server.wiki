@@ -13,8 +13,6 @@ First, download the latest release of `overview-server-YYYYMMDDRR.zip` from http
 Just run this:
 
     sudo apt-get install openjdk-7-jre-headless postgresql
-    sudo mkdir /opt/overview
-    cd /opt/overview
     unzip /path/to/overview-server-YYYYMMDDRR.zip
     cd overview-server-YYYYMMDDRR
     ./run
