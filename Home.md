@@ -7,7 +7,8 @@ Welcome to the overview-server wiki!
 
 ## Running your own Overview
 
-* (See [[Setting up a development environment]] for how to start up Overview relatively easily on your own computer.)
+* [[Installing and Running Overview]]
+* (Another way is to [[Set up a development environment|Setting up a development environment]])
 * [[Handling huge document sets]]
 
 ## Developing Overview
