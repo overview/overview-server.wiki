@@ -8,7 +8,7 @@
 
 2. Next you will need Java 7 installed (if it is not installed already. Go to System Preferences and look for the Java icon to see if Java is installed, and if so, what version.) Get Java 7 here: http://www.java.com/en/download/index.jsp
 
-3. Then download  the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
+3. Then download  the latest release which will have a filename like `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
 
 3. Unzip it, and open a Terminal window in the directory where all of the files are unzipped. You will need to `cd` into this directory.
 
