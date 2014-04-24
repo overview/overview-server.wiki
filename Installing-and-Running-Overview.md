@@ -1,6 +1,6 @@
 # Installing on Windows 8
 
-**These instructions are not well tested! If you do try this, please let us know how it works.**
+**2014-4-24 Windows instructions are not well tested! If you do try this, please let us know how it works.**
  
 0. You need a 64 bit version of Windows to run the Overview server. If you are unsure which version of Windows you have, [http://support.microsoft.com/kb/827218](check here).
 
