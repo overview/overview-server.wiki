@@ -1,8 +1,10 @@
+Follow these instructions to get your very own Overview server up and running. It's a bit more work than just using overviewproject.org, but provides much higher security as your documents will never leave your own computer.
+
 # Installing on Windows 8
 
 **2014-4-24 Windows instructions are not well tested! If you do try this, please let us know how it works.**
  
-0. You need a 64 bit version of Windows to run the Overview server. If you are unsure which version of Windows you have, [http://support.microsoft.com/kb/827218](check here).
+0. You need a 64 bit version of Windows to run the Overview server. If you are unsure which version of Windows you have, [check here](http://support.microsoft.com/kb/827218).
 
 1. First you will need the Postgres database software. The easiest way is to download and install from http://www.postgresql.org/download/windows/
 
