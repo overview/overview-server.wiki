@@ -14,7 +14,7 @@ Follow these instructions to get your very own Overview server up and running. I
 
 4. Extract all the files from this zip file into a folder.
 
-5. Inside the extracted folder, navigate to runner\target\universal\stage\bin and double-click on runner.bat
+5. Inside the extracted folder, navigate to `runner\target\universal\stage\bin` and double-click on `runner.bat`
 
 6. Open your web browser and go to `localhost:9000`. You should see a login screen! Login with the default username and password of `admin@overviewproject.org` and you are done!
 
