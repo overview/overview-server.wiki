@@ -1,6 +1,21 @@
 # Installing on Windows 8
 
-...working on it...
+**These instructions are not well tested! If you do try this, please let us know how it works.**
+ 
+0. You need a 64 bit version of Windows to run the Overview server. If you are unsure which version of Windows you have, [http://support.microsoft.com/kb/827218](check here).
+
+1. First you will need the Postgres database software. The easiest way is to download and install from http://www.postgresql.org/download/windows/
+
+2. Next you will need Java 7 installed (if it is not installed already. Go to Control Panel and see if Java is listed under Programs.) Get Java 7 here: http://www.java.com/en/download/index.jsp
+
+3. Then download the latest Overview release which will have a filename like `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
+
+4. Extract all the files from this zip file into a folder.
+
+5. Inside the extracted folder, navigate to runner\target\universal\stage\bin and double-click on runner.bat
+
+6. Open your web browser and go to `localhost:9000`. You should see a login screen! Login with the default username and password of `admin@overviewproject.org` and you are done!
+
 
 # Installing on Mac OS X
 
@@ -8,7 +23,7 @@
 
 2. Next you will need Java 7 installed (if it is not installed already. Go to System Preferences and look for the Java icon to see if Java is installed, and if so, what version.) Get Java 7 here: http://www.java.com/en/download/index.jsp
 
-3. Then download  the latest release which will have a filename like `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
+3. Then download the latest Overview release which will have a filename like `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
 
 3. Unzip it, and open a Terminal window in the directory where all of the files are unzipped. You will need to `cd` into this directory.
 
