@@ -5,10 +5,10 @@ Welcome to the overview-server wiki!
 * Issues tracked on [Github](https://github.com/overview/overview-server/issues?state=open)
 * Weekly Release [[Change Logs]]
 
-## Running your own Overview
+## Running Overview on your own computer
 
 * [[Installing and Running Overview]]
-* (Another way is to [[Set up a development environment|Setting up a development environment]])
+* Another way is to [[Set up a development environment|Setting up a development environment]]
 * [[Handling huge document sets]]
 
 ## Developing Overview
