@@ -2,6 +2,22 @@
 
 ...working on it...
 
+# Installing on Mac OS X
+
+First you will need the Postgres database software. The easiest way is to download and install from postgresapp.com 
+
+Next you will also need Java 7 installed. Get that here http://www.java.com/en/download/index.jsp
+
+Then download  the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
+
+Unzip it, and open a terminal window in the directory where all of the files are unzipped. You will need to `cd` into this directory.
+
+Then type `./run`. The server is ready when you see the following message:
+`[overview-server] [info] play - Application started (Prod)`
+`[overview-server] [info] play - Listening for HTTP on /0:0:0:0:0:0:0:0:9000`
+
+Open your web browser and go to `localhost:9000`. You should see a login screen! Login with the default username and password of `admin@overviewproject.org` and you are done!
+
 # Installing on Ubuntu Linux
 
 **Warning** *We support Overview on Ubuntu Linux 14.04 LTS and above. (Really, we support any distribution that includes Postgresql 9.3 or above.) Older versions of Postgresql might not work perfectly.*
