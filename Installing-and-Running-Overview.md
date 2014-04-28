@@ -18,7 +18,7 @@ Follow these instructions to get your very own Overview server up and running. I
     1. Click "Close". A web browser window will pop up; you may close it.
 3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases.
 4. Extract all the files from this zip file into a folder.
-5. Inside the extracted folder, double-click on `Overview`.
+5. Inside the extracted folder, double-click on `overview`. (If there are several, pick the one with a different icon from the rest.)
 6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 # Installing on Mac OS X
