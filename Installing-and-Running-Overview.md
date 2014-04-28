@@ -18,7 +18,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
     1. Click "Install"
     1. Uncheck "Install the Ask Toolbar" and click "Next".
     1. Click "Close". A web browser window will pop up; you may close it.
-3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases.
+3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest.
 4. Extract all the files from this zip file into a folder.
 5. Inside the extracted folder, double-click on `overview`. (If there are several, pick the one with a different icon from the rest.)
 6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
@@ -30,7 +30,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
     2. Install it
     3. Run it once, then exit
 2. Install Java 7 from https://www.java.com/en/download/index.jsp
-3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases.
+3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest.
 4. Extract it somewhere, and open the extracted directory in Finder.
 5. Double-click on "overview".
 6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
@@ -39,7 +39,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
 
 **Warning** *We support Overview on Ubuntu Linux 14.04 LTS and above. (Really, we support any distribution that includes Postgresql 9.3 or above.) Older versions of Postgresql might not work perfectly.*
 
-First, download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. Done? Now you have two ways to install it.
+First, download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest. Done? Now you have two ways to install it.
 
 ## On the command-line
 
