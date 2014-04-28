@@ -23,20 +23,15 @@ Follow these instructions to get your very own Overview server up and running. I
 
 # Installing on Mac OS X
 
-1. First you will need the Postgres database software. The easiest way is to download and install from http://postgresapp.com 
-
-2. Next you will need Java 7 installed (if it is not installed already. Go to System Preferences and look for the Java icon to see if Java is installed, and if so, what version.) Get Java 7 here: http://www.java.com/en/download/index.jsp
-
-3. Then download the latest Overview release which will have a filename like `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
-
-3. Unzip it, and open a Terminal window in the directory where all of the files are unzipped. You will need to `cd` into this directory.
-
-4. Type `./run`. The server is ready when you see the following message:
-
-     [overview-server] [info] play - Application started (Prod)
-     [overview-server] [info] play - Listening for HTTP on /0:0:0:0:0:0:0:0:9000
-
-5. Open your web browser and go to `localhost:9000`. You should see a login screen! Login with the default username and password of `admin@overviewproject.org` and you are done!
+1. Install PostgreSQL:
+    1. Download the latest version of Postgres.app from http://postgresapp.com/
+    2. Install it
+    3. Run it once, then exit
+2. Install Java 7 from https://www.java.com/en/download/index.jsp
+3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases.
+4. Extract it somewhere, and open the extracted directory in Finder.
+5. Double-click on "overview".
+6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 # Installing on Ubuntu Linux
 
@@ -75,5 +70,4 @@ Want to download a new version? Download it from https://github.com/overview/ove
 1. Quit the old version of Overview.
 1. Extract the new version (probably near where you extracted the old version).
 1. Copy the `database` folder from the _first_ `overview-YYYYMMDDRR` folder into the _second_ `overview-YYYYMMDDRR` folder.
-1. Copy the `data` subfolder of the `search-index` folder from the _first_ `overview-YYYYMMDDRR` folder into the _second_ `overview-YYYYMMDDRR` folder's `search-index` subfolder. (Got that? You're copying `overview-server-1111111111/search-index/data` so it becomes `overview-server-2222222222/search-index/data`.)
 1. Run the new version of Overview.
