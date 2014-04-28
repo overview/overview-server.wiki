@@ -1,4 +1,4 @@
-Follow these instructions to get your very own Overview server up and running. It's a bit more work than just using overviewproject.org, but provides much higher security as your documents will never leave your own computer.
+Follow these instructions to get your very own Overview server up and running. It's a more work (and it's probably slower) than using https://www.overviewproject.org, but it ensures your documents will never leave your own computer.
 
 # Installing on Windows 8
 
