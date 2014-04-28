@@ -20,7 +20,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
     1. Click "Close". A web browser window will pop up; you may close it.
 3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest.
 4. Extract all the files from this zip file into a folder.
-5. Inside the extracted folder, double-click on `overview`. (If there are several, pick the one with a different icon from the rest.)
+5. Inside the extracted folder, double-click on `Overview for Windows`.
 6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 # Installing on Mac OS X
@@ -32,7 +32,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
 2. Install Java 7 from https://www.java.com/en/download/index.jsp
 3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest.
 4. Extract it somewhere, and open the extracted directory in Finder.
-5. Double-click on "overview".
+5. Double-click on `Overview for Mac OS X.command`.
 6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 # Installing on Ubuntu Linux
@@ -59,7 +59,8 @@ To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe
 1. Using Ubuntu Software Center, install `openjdk-7-jre-headless` and `postgresql`.
 1. Move `overview-server-YYYYMMDDRR.zip` somewhere where you know you can find it again.
 1. Right-click on `overview-server-YYYYMMDDRR.zip` and click `Extract here`.
-1. Double-click on the new `overview-server-YYYYMMDDRR` folder.
+1. Enter the new `overview-server-YYYYMMDDRR` folder.
+1. Double-click on `Overview for Linux`.
 1. Wait for the colorful text to stop scrolling in the terminal that pops up.
 1. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
