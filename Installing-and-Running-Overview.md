@@ -2,22 +2,24 @@ Follow these instructions to get your very own Overview server up and running. I
 
 # Installing on Windows 8
 
-**2014-4-24 Windows instructions are not well tested! If you do try this, please let us know how it works.**
- 
-0. You need a 64 bit version of Windows to run the Overview server. If you are unsure which version of Windows you have, [check here](http://support.microsoft.com/kb/827218).
-
-1. First you will need the Postgres database software. The easiest way is to download and install from http://www.postgresql.org/download/windows/
-
-2. Next you will need Java 7 installed (if it is not installed already. Go to Control Panel and see if Java is listed under Programs.) Get Java 7 here: http://www.java.com/en/download/index.jsp
-
-3. Then download the latest Overview release which will have a filename like `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases. 
-
+1. Install the Postgres database from http://www.enterprisedb.com/products-services-training/pgdownload#windows. (This is [what PostgreSQL officially recommends](http://www.postgresql.org/download/windows/).)
+    1. First, click the relevant download: either "Win x86-32" or "Win x86-64". (If you know you're using 64-bit Windows, choose the "64". If you're unsure, choose "32".)
+    1. When prompted to save or run, choose "Run". Choose "Yes" when prompted to make changes to your computer.
+    1. Click "Next", "Next", "Next". (Don't change the installation directory, or Overview won't work.)
+    1. When asked for a password, enter `postgres` twice. (You can enter anything, really; Overview ignores this completely, and you won't ever need to type it in again.)
+    1. Click "Next", "Next", "Next"
+    1. Uncheck the "Stack Builder" checkbox, then click "Finish"
+    1. (If you care, open your "Control Panel", go to "Administrative Tasks", "Services", "Postgresql" and change "Startup Type" to "Manual". Overview needs PostgreSQL to be installed, but it doesn't need it to be running so you can disable it.)
+2. Install Java 7. (It might be installed already; you can check in "Programs" in the Control Panel.)
+    1. Browse to https://www.java.com and click "Free Java Download".
+    1. Click "Agree and Start Free Download". When prompted, choose "Run" and "Yes".
+    1. Click "Install"
+    1. Uncheck "Install the Ask Toolbar" and click "Next".
+    1. Click "Close". A web browser window will pop up; you may close it.
+3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases.
 4. Extract all the files from this zip file into a folder.
-
-5. Inside the extracted folder, navigate to `runner\target\universal\stage\bin` and double-click on `runner.bat`
-
-6. Open your web browser and go to `localhost:9000`. You should see a login screen! Login with the default username and password of `admin@overviewproject.org` and you are done!
-
+5. Inside the extracted folder, double-click on `Overview`.
+6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 # Installing on Mac OS X
 
