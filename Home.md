@@ -13,6 +13,7 @@ Welcome to the overview-server wiki!
 
 ## Developing Overview
 * [[Setting up a development environment]]
+* [[Incantations]] -- command line recipes for solving specific problems
 * [[Creating releases]]
 * [[Git Workflow]]
 * [[Unit Testing]]
