@@ -23,7 +23,6 @@ Welcome to the overview-server wiki!
   * [[Manual Integration Tests]]
 
 ## Configuring Overview
-* [[Setting the maximum number of documents]]
 * [[Using your own DocumentCloud server]]
 
 ## Deploying Overview
