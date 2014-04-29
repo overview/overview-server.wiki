@@ -35,18 +35,9 @@ Welcome to the overview-server wiki!
     * [[Tagging Policy]]
 
 
-## Design documents
+## Active design documents
 
-* [[User Stories]]
 * [[Client server protocol]]
-* Features
-  * [[CSV Parsing]]
-  * [[PDF Upload]]
-  * [[Distributed Job Handling]]
-* [[Transaction model]]
-  * [[Deltas]]
-* [[Archictectural Issues|Architecture]]
-* [[Cross-cutting concerns]]
 * Client
   * [[Asset management]]
 * [[Coding Style]]
@@ -54,6 +45,16 @@ Welcome to the overview-server wiki!
 * [[SQL]]
 * [[Security]]
 * [[Internationalization]] (also known as "i18n")
-* [[June 2012 Design Meeting]]
 * [[Developing with the database]]
 
+### Archive
+* Features
+  * [[Distributed Job Handling]]
+  * [[CSV Parsing]]
+  * [[PDF Upload]]
+* [[Transaction model]]
+  * [[Deltas]]
+* [[Archictectural Issues|Architecture]]
+* [[Cross-cutting concerns]]
+* [[June 2012 Design Meeting]]
+* [[User Stories]]
