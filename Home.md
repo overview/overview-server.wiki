@@ -1,8 +1,8 @@
 Welcome to the overview-server wiki!
 
 ## What are we working on?
-* [[News stories]] written with Overview
-* Issues tracked on [Github](https://github.com/overview/overview-server/issues?state=open)
+* [[News stories]] written with Overview. That we know of.
+* [Github issues](https://github.com/overview/overview-server/issues?state=open). This is not the primary issue tracker for the project, but used for third parties to submit and track issues.
 * Weekly Release [[Change Logs]]
 
 ## Running Overview on your own computer
