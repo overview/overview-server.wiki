@@ -20,9 +20,9 @@ That "-Xmx2g" means give the worker a maximum of 2GB of memory to play with.
 
 In normal operation you would set max_documents so that all user document sets are going to be truncated  rather than running out of memory on the worker. This seems to be about 2GB per hundred thousand documents. It does depend on the length of each document, though, so really you can only aim for "most document sets will succeed."
 
-If you set `-Xmx` too high, Overview may munch away at all your system's memory until the kernel kills it. When that happens, you'll see nothing but a graceless `Process killed` message on your console. Overview should behave equivalently after either `Process killed` or `OutOfMemoryError`, so pick your poison.
-
 If you want to try your luck getting that huge document set in, set max_documents some huge number and give the worker as much physical memory as you have, less a half gig or so for the OS.
+
+If you set `-Xmx` too high, Overview may munch away at all your system's memory until the kernel kills it. When that happens, you'll see nothing but a graceless `Process killed` message on your console. Overview should behave equivalently after either `Process killed` or `OutOfMemoryError`, so pick your poison.
 
 ### Use 64-bit Java 
 
