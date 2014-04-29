@@ -35,7 +35,7 @@ Welcome to the overview-server wiki!
     * [[Tagging Policy]]
 
 
-## Active design documents
+## Design documents
 
 * [[Client server protocol]]
 * Client
@@ -47,7 +47,8 @@ Welcome to the overview-server wiki!
 * [[Internationalization]] (also known as "i18n")
 * [[Developing with the database]]
 
-### Archive
+## Page Archive
+May or may not remain relevant
 * Features
   * [[Distributed Job Handling]]
   * [[CSV Parsing]]
