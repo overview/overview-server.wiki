@@ -280,6 +280,8 @@ Now, you don't need to run `ssh` directly any more:
 
 ### TODO: Setting up Logstash on the `logstash` instance
 
+(Don't do this quite yet: we haven't gotten Logstash installed....)
+
 Logstash will store all logs from all computers: both from staging and production.
 
 1. `wget -O - http://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -`
