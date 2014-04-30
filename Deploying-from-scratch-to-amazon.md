@@ -46,16 +46,14 @@ The manage instance is a special case, so we can't just follow those steps.
 Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 instances page) and go through the following:
 
 1. From the EC2 Management Console, create a new Standard, 1GiB EC2 volume. Attach it to `/dev/sdf` on the `manage` instance. Name it "Overview secrets and configuration" (because that's what it will store).
-1. Do the same with a 20GiB EC2 volume: `/dev/sdg`, "Logstash data".
-1. `sudo mkdir -p /opt/overview/config /opt/logstash/data`
-1. `sudo chown ubuntu:ubuntu /opt/overview /opt/logstash -R`
+1. `sudo mkdir -p /opt/overview/config`
+1. `sudo chown ubuntu:ubuntu /opt/overview -R`
 1. `sudo parted /dev/xvdf mklabel gpt`
 1. `sudo parted /dev/xvdf 'mkpart primary ext4 1 -1'`
 1. `sudo mkfs.ext4 /dev/xvdf1`
 1. `echo '/dev/xvdf1 /opt/overview/config auto defaults 0 0' | sudo tee -a /etc/fstab`
-1. Same last four instructions with `/dev/xvdg` and `/opt/logstash/data`.
-1. `sudo mount /opt/overview/config /opt/logstash/data`
-1. `sudo chown ubuntu:ubuntu /opt/overview/config /opt/logstash/data`
+1. `sudo mount /opt/overview/config`
+1. `sudo chown ubuntu:ubuntu /opt/overview/config`
 1. `mkdir /opt/overview/config/ssh-keys /opt/overview/config/manage`
 
 Now we have a place to store files. It will persist even if the instance shuts down. We will store all keys and passwords here, plus other configuration.
@@ -279,3 +277,13 @@ Now, you don't need to run `ssh` directly any more:
 * `overview-manage [COMMAND...]` will SSH in, run `overview-manage` and disconnect. (Try it with, say, `overview-manage status` and `overview-manage deploy production master`)
 * `overview-manage ssh` will SSH to the `manage` instance. (This is useful if there are build problems.)
 * `overview-manage ssh production web` will SSH through the `manage` instance to the first `production.web` instance. (Use `overview-manage status` to see all instances.)
+
+### TODO: Setting up Logstash on the `logstash` instance
+
+Logstash will store all logs from all computers: both from staging and production.
+
+1. `wget -O - http://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -`
+1. `sudo apt-add-repository 'deb http://packages.elasticsearch.org/logstash/1.4/debian stable main'`
+1. `sudo apt-add-repository 'deb http://packages.elasticsearch.org/elasticsearch/1.0/debian stable main'`
+1. `sudo apt-get update` (If you run into https://logstash.jira.com/browse/LOGSTASH-2150, delete the `deb-src` lines from `/etc/apt/sources.list`) 
+1. `sudo apt-get install logstash elasticsearch`
