@@ -41,19 +41,21 @@ First, create the instance:
 
 The manage instance is a special case, so we can't just follow those steps.
 
-### Adding an `/opt/overview/config` volume to the `manage` instance
+### Adding `/opt/overview/config` and `/opt/logstash/data` volumes to the `manage` instance
 
 Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 instances page) and go through the following:
 
-1. From the EC2 Management Console, create a new Standard, 1GiB EC2 volume. Attach it to /dev/sdf on the `manage` instance. Name it "Overview secrets and configuration" (because that's what it will store).
-1. `sudo mkdir -p /opt/overview/config`
-1. `sudo chown ubuntu:ubuntu /opt/overview -R`
+1. From the EC2 Management Console, create a new Standard, 1GiB EC2 volume. Attach it to `/dev/sdf` on the `manage` instance. Name it "Overview secrets and configuration" (because that's what it will store).
+1. Do the same with a 20GiB EC2 volume: `/dev/sdg`, "Logstash data".
+1. `sudo mkdir -p /opt/overview/config /opt/logstash/data`
+1. `sudo chown ubuntu:ubuntu /opt/overview /opt/logstash -R`
 1. `sudo parted /dev/xvdf mklabel gpt`
 1. `sudo parted /dev/xvdf 'mkpart primary ext4 1 -1'`
 1. `sudo mkfs.ext4 /dev/xvdf1`
 1. `echo '/dev/xvdf1 /opt/overview/config auto defaults 0 0' | sudo tee -a /etc/fstab`
-1. `sudo mount /opt/overview/config`
-1. `sudo chown ubuntu:ubuntu /opt/overview/config`
+1. Same last four instructions with `/dev/xvdg` and `/opt/logstash/data`.
+1. `sudo mount /opt/overview/config /opt/logstash/data`
+1. `sudo chown ubuntu:ubuntu /opt/overview/config /opt/logstash/data`
 1. `mkdir /opt/overview/config/ssh-keys /opt/overview/config/manage`
 
 Now we have a place to store files. It will persist even if the instance shuts down. We will store all keys and passwords here, plus other configuration.
