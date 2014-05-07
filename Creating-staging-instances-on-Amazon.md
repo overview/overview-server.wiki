@@ -102,11 +102,7 @@ We solve these concerns by shutting down the `staging` instance when it isn't in
 
 ## Shutting down
 
-1. Run 
-```
-for instance in $(overview-manage status | grep staging | cut -f2,3,4 | sed -e 's/[[:blank:]]/./g'); do overview-manage remove-instance $instance; done
-```
-(that runs `overview-manage remove-instance` for every `staging` instance.
+1. Run `for instance in $(overview-manage status | grep staging | cut -f2,3,4 | sed -e 's/[[:blank:]]/./g'); do overview-manage remove-instance $instance; done` (that runs `overview-manage remove-instance` for every `staging` instance.
 
 1. On the EC2 console, terminate all instances whose tags end in `-staging`.
 
