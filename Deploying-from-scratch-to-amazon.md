@@ -4,9 +4,9 @@ This guide is only for those who are happy with the command-line. It won't inclu
 
 ## Basic stuff
 
-* Ask Adam to manually add your public key to the `manage` instance.
+* Ask a developer to manually add your public key to the `manage` instance.
 
-## If you'll be developing
+## If you'll be developing `overview-manage` or spinning up instances
 
 * Install ruby 2.0+, and then `gem install bundler`
 * Download the `aws-overview-tools` repository; within each subdirectory, run `bundle install`
@@ -33,11 +33,15 @@ AWS_KEYPAIR_NAME=[keypair name]
 
 You need to run `source ~/.aws/aws-overview-credentials.sh` every time you want to run Overview management tools. Consider using wrapper scripts or adding it to your `.bashrc`.
 
+# Security groups
+
+This is already done; treat what's on AWS as the living documentation.
+
 # Creating the `manage` instance
 
 The `manage` instance is a critical Amazon EC2 instance ... but the entire system will run fine if it doesn't exist. It's the only SSH endpoint that's open to the outside world. It compiles Overview and all configuration files for all instances (except itself) that differ from Ubuntu's default config files.
 
-### Spin up the `manage` instance
+## Spin up the `manage` instance
 
 First, create the instance:
 
@@ -47,7 +51,7 @@ First, create the instance:
 
     Your next steps:
 
-    1. overview-manage add-instance staging.worker.10.10.1.1
+    1. overview-manage add-instance staging/worker/10.10.1.1
     2. overview-manage ssh staging worker to accept its identity
     3. overview-manage deploy aws-overview-config@[CONFIG_VERSION] staging/worker/10.10.1.1
     4. overview-manage deploy overview-server@[CONFIG VERSION] staging/worker/10.10.1.1
@@ -127,7 +131,7 @@ Create the instance from your development machine, using the `manage` key:
 
     Your next steps:
 
-    1. overview-manage add-instance staging.worker.10.10.1.2
+    1. overview-manage add-instance staging/worker/10.10.1.2
     2. overview-manage ssh staging worker to accept its identity
     3. overview-manage deploy-config staging.worker.10.10.1.2 [CONFIG_VERSION]
     4. overview-manage deploy staging.worker.10.10.1.2 [OVERVIEW_VERSION]
@@ -164,8 +168,8 @@ TODO: let's create separate roles for evolutions, worker, and web. (Right now, t
 
 ### Set up the `database` instance for managing
 
-1. Run `overview-manage add-instance production.database.10.10.1.2` to tell the `manage` instance about the new `database` instance.
-1. Run `overview-manage deploy-config production.database` to finish configuring the new database.
+1. Run `overview-manage add-instance production/database/10.10.1.2` to tell the `manage` instance about the new `database` instance.
+1. Run `overview-manage deploy aws-overview-config production/database/10.10.1.2` to finish configuring the new database.
 1. Log in to the database instance and run `sudo /etc/init.d/postgresql stop; sleep 2; sudo /etc/init.d/postgresql start`. (`overview-manage` does not restart Postgres automatically, because it's very rarely needed. It only reloads the configuration files. We need to restart Postgres when changing a few configuration parameters, such as the IP addresses the server listens on.)
 
 ### Back up the `database` instance
@@ -197,7 +201,7 @@ Each worker has a single Java program running, managed by an upstart script.
 Start one like this:
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker us-east-1a`
-1. Run `overview-manage add-instance production.worker.10.x.x.x`
+1. Run `overview-manage add-instance production/worker/10.x.x.x`
 1. ssh through the `manage` instance to the new one
 1. `overview-manage deploy aws-overview-config production/worker/10.x.x.x` (it may fail because the code isn't deployed)
 1. `overview-manage deploy overview-server production/worker/10.x.x.x`
@@ -211,7 +215,7 @@ At long last! The `web` instance runs both haproxy (for SSL) and a Netty server.
 Start one like this:
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web us-east-1a`
-1. Run `overview-manage add-instance production.web.10.x.x.x`
+1. Run `overview-manage add-instance production/web/10.x.x.x`
 1. ssh through the `manage` instance to the new one
 1. Run `overview-manage deploy aws-overview-config production/web/10.x.x.x` (it may fail because the code isn't deployed)
 1. Run `overview-manage deploy overview-server production/web/10.x.x.x`
