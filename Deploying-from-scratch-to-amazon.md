@@ -25,9 +25,9 @@ Do this before starting, on your development computer.
   * Select _Create Access Key_ and download or copy the Secret Key.
   * Create `~/.aws/aws-overview-credentials.sh` and add content like this:
 ```
-AWS_ACCESS_KEY_ID=[access key id]
-AWS_SECRET_ACCESS_KEY=[secret key]
-AWS_KEYPAIR_NAME=[keypair name]
+export AWS_ACCESS_KEY_ID=[access key id]
+export AWS_SECRET_ACCESS_KEY=[secret key]
+export AWS_KEYPAIR_NAME=[keypair name]
 ```
   * Run `source ~/.aws/aws-overview-credentials.sh`.
 
