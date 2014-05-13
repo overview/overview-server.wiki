@@ -7,9 +7,9 @@ Do this before starting, on your development computer. You need to, if you want 
 * Install ruby 2.0, and then `gem install bundler`
 * Install an RSA keypair in Amazon Web Services (this can be your usual SSH identity), and add the private key to your SSH agent (using ssh-add) if it isn't already there. This guide will refer to the keypair name you typed into Amazon as `[keypairname]`.
 * Create a new Access Key:
-** Visit the [User management](https://console.aws.amazon.com/iam/home#s=Users) page, select your user id, and select action _Manage Access Keys_
-** Select _Create Access Key_ and download or copy the Secret Key.
-** Create `~/.aws/aws-overview-credentials.sh` and add content like this:
+  * Visit the [User management](https://console.aws.amazon.com/iam/home#s=Users) page, select your user id, and select action _Manage Access Keys_
+  * Select _Create Access Key_ and download or copy the Secret Key.
+  * Create `~/.aws/aws-overview-credentials.sh` and add content like this:
 ```
 AWS_ACCESS_KEY_ID=[access key id]
 AWS_SECRET_ACCESS_KEY=[secret key]
