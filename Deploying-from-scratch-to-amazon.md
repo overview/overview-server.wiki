@@ -244,7 +244,7 @@ Create a script on your development machine, `overview-manage` (in your `PATH`--
         ssh "$MANAGE_SERVER"
       fi
     else
-      ssh "$MANAGE_SERVER" "bash --login overview-manage $@"
+      ssh "$MANAGE_SERVER" "bash --login env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY overview-manage $@"
     fi
 
 Now, you don't need to run `ssh` directly any more:
