@@ -1,32 +1,47 @@
-## Prerequisites
-
 This guide is only for those who are happy with the command-line. It won't include full paths, so you'll need to navigate on your own.
 
-Do this before starting, on your development computer. You need to, if you want to create AWS instances or deploy Overview.
+# Prerequisites
 
-* Install ruby 2.0, and then `gem install bundler`
-* Install an RSA keypair in Amazon Web Services (this can be your usual SSH identity), and add the private key to your SSH agent (using ssh-add) if it isn't already there. This guide will refer to the keypair name you typed into Amazon as `[keypairname]`.
-* Create a new Access Key:
+## Basic stuff
+
+* Ask Adam to manually add your public key to the `manage` instance.
+
+## If you'll be developing
+
+* Install ruby 2.0+, and then `gem install bundler`
+* Download the `aws-overview-tools` repository; within each subdirectory, run `bundle install`
+
+## Amazon Web Services (AWS) Authentication
+
+Do this before starting, on your development computer.
+
+* Create an SSH keypair (you have one of these already, right?)
+* Upload your SSH keypair, so you can log on to EC2 instances:
+  * Visit [Keypair management](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#KeyPairs:) and click _Import Key Pair_.
+  * Choose your SSH public key file and enter a helpful name, like `adamhooper`. This is your "keypair name".
+  * Click _Import_.
+* Create a new Access Key, so you can spin up and shut down EC2 instances and such:
   * Visit the [User management](https://console.aws.amazon.com/iam/home#s=Users) page, select your user id, and select action _Manage Access Keys_
   * Select _Create Access Key_ and download or copy the Secret Key.
   * Create `~/.aws/aws-overview-credentials.sh` and add content like this:
 ```
 AWS_ACCESS_KEY_ID=[access key id]
 AWS_SECRET_ACCESS_KEY=[secret key]
-AWS_KEYPAIR_NAME=[keypairname]
+AWS_KEYPAIR_NAME=[keypair name]
 ```
-* Ask Adam to manually add your public key to the `manage` instance.
-* Within each `aws-overview-tools` subdirectory, run `bundle install`
+  * Run `source ~/.aws/aws-overview-credentials.sh`.
 
-## The `manage` instance
+You need to run `source ~/.aws/aws-overview-credentials.sh` every time you want to run Overview management tools. Consider using wrapper scripts or adding it to your `.bashrc`.
+
+# Creating the `manage` instance
 
 The `manage` instance is a critical Amazon EC2 instance ... but the entire system will run fine if it doesn't exist. It's the only SSH endpoint that's open to the outside world. It compiles Overview and all configuration files for all instances (except itself) that differ from Ubuntu's default config files.
 
-### Creating the `manage` instance
+### Spin up the `manage` instance
 
 First, create the instance:
 
-    $ AWS_KEYPAIR_NAME=adamhooper ./create_instance.rb manage us-east-1a
+    $ ./create_instance.rb manage us-east-1a
     Waiting for new manage instance to start...
     Instance started. Private IP address: 10.10.1.1
 
@@ -34,12 +49,12 @@ First, create the instance:
 
     1. overview-manage add-instance staging.worker.10.10.1.1
     2. overview-manage ssh staging worker to accept its identity
-    3. overview-manage deploy-config staging.worker.10.10.1.1 [CONFIG_VERSION]
-    4. overview-manage deploy staging.worker.10.10.1.1 [OVERVIEW_VERSION]
+    3. overview-manage deploy aws-overview-config@[CONFIG_VERSION] staging/worker/10.10.1.1
+    4. overview-manage deploy overview-server@[CONFIG VERSION] staging/worker/10.10.1.1
 
-The manage instance is a special case, so we can't just follow those steps.
+The manage instance is a special case. Don't follow those steps. Do the following instead:
 
-### Adding `/opt/overview/config` and `/opt/logstash/data` volumes to the `manage` instance
+## Add the `/opt/overview/config` volume to the `manage` instance
 
 Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 instances page) and go through the following:
 
@@ -56,9 +71,9 @@ Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 inst
 
 Now we have a place to store files. It will persist even if the instance shuts down. We will store all keys and passwords here, plus other configuration.
 
-### Adding `aws-overview-tools` to the `manage` instance
+## Add `aws-overview-tools` to the `manage` instance
 
-The `manage` instance won't be able to spin up instances (because setting up permissions is too much hassle). But it _will_ be able to _manage_ instances. That means it will install Overview software on them and make them restart their services.
+The `manage` instance will install Overview software on the other instances and make them restart their services. It can also spin up build instances.
 
 That's done with the `aws-overview-tools` repository. Let's add it.
 
@@ -70,46 +85,7 @@ That's done with the `aws-overview-tools` repository. Let's add it.
 1. `echo '---' > /opt/overview/config/manage/state.yml && ln -sf /opt/overview/config/manage/state.yml /opt/overview/aws-overview-tools/manage/state.yml`
 1. `sudo ln -fs /opt/overview/aws-overview-tools/manage/run.sh /usr/local/bin/overview-manage`
 
-### Adding the other Git repositories to the `manage` instance
-
-The "overview-manage" tool is rearing to go, but we need to fiddle with more SSH keys first.
-
-1. `ssh-keygen -f /opt/overview/config/ssh-keys/overview-server`
-1. `ssh-keygen -f /opt/overview/config/ssh-keys/aws-overview-config`
-
-... and add those keys to the appropriate GitHub projects, always named `aws-overview-tools`.
-
-Unfortunately, we can't just put those keys in `~/.ssh/config`: GitHub will accept the first key and deny it access to these two projects. Our solution is to modify the `GIT_SSH` environment variable to choose the correct identity based on project.
-
-Create `~/bin` and add `ssh-with-github-keys`:
-
-    #!/bin/bash
-
-    USER_AND_HOST=$1
-    COMMAND=$2
-
-    if [[ $USER_AND_HOST == "git@github.com" ]]; then
-      if [[ $COMMAND =~ "aws-overview-config.git" ]]; then
-        ssh $1 -i /opt/overview/config/ssh-keys/aws-overview-config $2
-      elif [[ $COMMAND =~ "aws-overview-tools.git" ]]; then
-        ssh $1 -i /opt/overview/config/ssh-keys/aws-overview-tools $2
-      elif [[ $COMMAND =~ "overview-server.git" ]]; then
-        ssh $1 -i /opt/overview/config/ssh-keys/overview-server $2
-      else
-        ssh $1 $2
-      fi  
-    else
-      ssh $1 $2
-    fi  
-
-Now:
-
-1. `chmod +x ~/bin/ssh-with-github-keys`
-1. `echo "export GIT_SSH=/home/ubuntu/bin/ssh-with-github-keys" >> /home/ubuntu/.profile`
-1. Log out and log back in, to pick up the new GIT_SSH variable
-1. Test by running `overview-manage checkout` and `overview-manage checkout-config`. The checkouts should appear in `/opt/overview/managed-code/main/repo` and `/opt/overview/managed-code/config/repo`. (These commands would be run automatically in later steps anyway, but they're useful tests.)
-
-### Setting up the `manage` secrets and configuration files
+## Set up the `manage` secrets and configuration files
 
 The `manage` tool relies on a couple of configuration files to build configuration files for other servers. Let's set those up.
 
@@ -120,12 +96,12 @@ Now edit these files.
 
 These files contain all information that we can't store in our git repositories. Many of these configuration settings involve interactions between processes: our `database` URL, for instance, or the port Netty listens on for HTTP traffic.
 
-### Testing that the `manage` instance can build
+## Test that the `manage` instance can build
 
-1. `overview-manage build`. It should complete in 10-15 minutes.
-1. `overview-manage build-config`. It should be much faster.
+1. `overview-manage build overview-server`. It should complete in 10-15 minutes.
+1. `overview-manage build aws-overview-config`. It should be much faster.
 
-### Preparing to deploy other machines
+# Prepare other machines
 
 Now that the `manage` instance is up and running, we can use it to set up other machines.
 
@@ -141,7 +117,7 @@ The database is another complex component because it needs a special volume for 
 
 __This component is the most likely to change as we measure performance__
 
-### Creating the `database` instance
+### Create the `database` instance
 
 Create the instance from your development machine, using the `manage` key:
 
@@ -160,7 +136,7 @@ Now log into the database instance from the `manage` instance, using the IP prov
 
 Notice that Postgres is already running on this instance, because it was installed as part of the AWS image.
 
-### Storing data on another volume
+### Store data on another volume
 
 We want _all_ Postgres data to be stored on a separate volume which survives after the instance terminates. We shouldn't use `CREATE TABLESPACE`, because we want Postgres' own system tables to be on the volume. So instead, we'll create a volume for `/var/lib/postgresql`.
 
@@ -176,7 +152,7 @@ We want _all_ Postgres data to be stored on a separate volume which survives aft
 1. `sudo mv /home/ubuntu/9.1 /var/lib/postgresql/9.1`
 1. `sudo /etc/init.d/postgresql start`
 
-### Creating the Overview database on the `database` instance
+### Create the Overview database on the `database` instance
 
 Let's create the actual database for Overview. (Woo-hoo!)
 
@@ -186,13 +162,13 @@ Let's create the actual database for Overview. (Woo-hoo!)
 
 TODO: let's create separate roles for evolutions, worker, and web. (Right now, the web server executes the evolutions, which is a Play-imposed problem. Once we solve that, we'll have more to gain.)
 
-### Setting up the `database` instance for managing
+### Set up the `database` instance for managing
 
 1. Run `overview-manage add-instance production.database.10.10.1.2` to tell the `manage` instance about the new `database` instance.
 1. Run `overview-manage deploy-config production.database` to finish configuring the new database.
 1. Log in to the database instance and run `sudo /etc/init.d/postgresql stop; sleep 2; sudo /etc/init.d/postgresql start`. (`overview-manage` does not restart Postgres automatically, because it's very rarely needed. It only reloads the configuration files. We need to restart Postgres when changing a few configuration parameters, such as the IP addresses the server listens on.)
 
-### Backing up the `database` instance
+### Back up the `database` instance
 
 We need to back up databases.
 
@@ -223,8 +199,8 @@ Start one like this:
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker us-east-1a`
 1. Run `overview-manage add-instance production.worker.10.x.x.x`
 1. ssh through the `manage` instance to the new one
-1. Run `overview-manage deploy-config production.worker.10.x.x.x` (it may fail because the code isn't deployed)
-1. Run `overview-manage deploy production.worker.10.x.x.x`
+1. `overview-manage deploy aws-overview-config production/worker/10.x.x.x` (it may fail because the code isn't deployed)
+1. `overview-manage deploy overview-server production/worker/10.x.x.x`
 
 The worker will likely crash, because there's no database schema yet. We'll restart it later.
 
@@ -237,8 +213,8 @@ Start one like this:
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web us-east-1a`
 1. Run `overview-manage add-instance production.web.10.x.x.x`
 1. ssh through the `manage` instance to the new one
-1. Run `overview-manage deploy-config production.web.10.x.x.x` (it may fail because the code isn't deployed)
-1. Run `overview-manage deploy production.web.10.x.x.x`
+1. Run `overview-manage deploy aws-overview-config production/web/10.x.x.x` (it may fail because the code isn't deployed)
+1. Run `overview-manage deploy overview-server production/web/10.x.x.x`
 
 ### The `web` instance's public IP address
 
@@ -248,7 +224,7 @@ We want a permanent IP address, since it takes too long for an edited DNS record
 1. Associate the address with the `web` instance
 1. Use the Elastic IP address in DNS
 
-## Setting up shortcuts on your development machine
+# Set up shortcuts on your development machine
 
 You can't SSH directly to the web servers from your development machine, but you can avoid the hassle of remembering IPs.
 
@@ -256,6 +232,7 @@ Create a script on your development machine, `overview-manage` (in your `PATH`--
 
     #!/bin/sh
 
+    source ~/.aws/aws-overview-credentials.sh
     MANAGE_SERVER="ubuntu@the-manage-instance-public-DNS-address.amazonaws.com"
 
     if [ "$1" = "ssh" ]; then
@@ -272,9 +249,9 @@ Create a script on your development machine, `overview-manage` (in your `PATH`--
 
 Now, you don't need to run `ssh` directly any more:
 
-* `overview-manage [COMMAND...]` will SSH in, run `overview-manage` and disconnect. (Try it with, say, `overview-manage status` and `overview-manage deploy production master`)
+* `overview-manage [COMMAND...]` will SSH in, run `overview-manage` and disconnect. (Try it with, say, `overview-manage status` and `overview-manage deploy production/master`)
 * `overview-manage ssh` will SSH to the `manage` instance. (This is useful if there are build problems.)
-* `overview-manage ssh production web` will SSH through the `manage` instance to the first `production.web` instance. (Use `overview-manage status` to see all instances.)
+* `overview-manage ssh production web` will SSH through the `manage` instance to the first `production/web` instance. (Use `overview-manage status` to see all instances.)
 
 ### TODO: Setting up Logstash on the `logstash` instance
 
