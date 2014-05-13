@@ -236,7 +236,7 @@ Create a script on your development machine, `overview-manage` (in your `PATH`--
 
     #!/bin/sh
 
-    source ~/.aws/aws-overview-credentials.sh
+    . ~/.aws/aws-overview-credentials.sh
     MANAGE_SERVER="ubuntu@the-manage-instance-public-DNS-address.amazonaws.com"
 
     if [ "$1" = "ssh" ]; then
