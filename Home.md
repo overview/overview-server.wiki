@@ -30,6 +30,7 @@ Welcome to the overview-server wiki!
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
+* [[Viewing logs]]
 * Deployment Process
     * [[Deployment environment]]
     * [[Tagging Policy]]
