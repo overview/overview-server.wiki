@@ -8,5 +8,5 @@ It only works on Mac OS and Linux. The resulting binary can run on Windows thoug
 1. Run `auto/clean-fully.sh`. (This wipes `sbt`'s slate clean.)
 1. Run `./build overview-server-0.0.YYYYMMDDNN.zip`, where `YYYYMMDD` is the date and `NN` is `01` if this is the first release of that day, `02` if the second, and so on.
 1. Unzip that folder somewhere else. Enter the folder and type `xvfb-run ./run --sh /home/me/src/overview-server/travis/wait-and-test-integration.sh`, where `/home/me/src/overview-server` is the path to your development folder. If you don't have `xvfb-run` installed, omit it from the command; Firefox will pop up on top of everything while the tests run.
-1. Browse to https://github.com/overview/overview-server/releases/new and enter `releases/v0.0.YYYYMMDDNN` on the commit in question. Upload `overview-server-0.0.YYYYMMDDNN.zip` and enter some notes. Check the "this is a pre-release" box.
+1. Browse to https://github.com/overview/overview-server/releases/new and enter `release/0.0.YYYYMMDDNN` on the commit in question. Upload `overview-server-0.0.YYYYMMDDNN.zip` and enter some notes. Check the "this is a pre-release" box.
 1. Write to the `overview-users` mailing list.
