@@ -82,7 +82,7 @@ The `overview-manage` tool generates lots of source artifacts and component arti
 1. `sudo mkdir /opt/overview/manage`
 1. `sudo chown ubuntu:ubuntu /opt/overview/manage`
 1. `sudo umount /mnt`
-1. `sudo sed -i -e 's/mnt/opt\/overview\/manage/'`
+1. `sudo sed -i -e 's/mnt/opt\/overview\/manage/' /etc/fstab`
 1. `sudo mount /opt/overview/manage`
 1. `sudo chown ubuntu:ubuntu /opt/overview/manage`
 
