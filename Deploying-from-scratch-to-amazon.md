@@ -75,6 +75,17 @@ Log in (username ubuntu, and public DNS address discoverable on the AWS EC2 inst
 
 Now we have a place to store files. It will persist even if the instance shuts down. We will store all keys and passwords here, plus other configuration.
 
+## Put compiled code on instance storage
+
+The `overview-manage` tool generates lots of source artifacts and component artifacts. They can take up a lot of disk space, and they're all cached. Let's write them to instance storage, because there's so much of it.
+
+1. `sudo mkdir /opt/overview/manage`
+1. `sudo chown ubuntu:ubuntu /opt/overview/manage`
+1. `sudo umount /mnt`
+1. `sudo sed -i -e 's/mnt/opt\/overview\/manage/'`
+1. `sudo mount /opt/overview/manage`
+1. `sudo chown ubuntu:ubuntu /opt/overview/manage`
+
 ## Add `aws-overview-tools` to the `manage` instance
 
 The `manage` instance will install Overview software on the other instances and make them restart their services. It can also spin up build instances.
