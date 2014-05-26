@@ -38,6 +38,7 @@ Welcome to the overview-server wiki!
 
 ## Design documents
 
+* [[Glossary]]
 * [[Client server protocol]]
 * Client
   * [[Asset management]]
