@@ -8,5 +8,5 @@ This glossary is for developers.
 | tag | A small text string, selected by the user, that applies to a group of documents (selected by the user). |
 | search | A small text string, selected by the user, that finds a group of documents (selected by their text). |
 | tree | A hierarchical clustering of documents in a document set. |
-| node | One entry in the tree. A node is either a leaf (and contains only documents) or contains child nodes (which contain all its documents). The root node contains all documents; the sum of all leaf nodes contains all documents. |
+| node | One entry in the tree. The root node is the top of the tree. Each node has child nodes. Through following the links you'll arrive at leaf nodes (nodes with no children). These leaf nodes point to documents. |
 | viz | A way of grouping and displaying documents for the user. (The _tree_ is a viz.) |
