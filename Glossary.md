@@ -1,3 +1,5 @@
+This glossary is for developers.
+
 | term | meaning |
 | ---- | ------- |
 | document | A bunch of text (characters that can be represented in XML 1.0 _and_ XML 1.1). Every document has metadata, both for its intrinsic value and to help Overview display it. |
