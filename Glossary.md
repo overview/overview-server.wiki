@@ -1,4 +1,4 @@
-This glossary is for developers.
+This glossary is for developers. A computer-science degree isn't required, but it will help.
 
 | term | meaning |
 | ---- | ------- |
