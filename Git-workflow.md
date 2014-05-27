@@ -11,7 +11,14 @@
 
 ### Examples
 
-#### Main flow
+#### Simple workflow
+    git pull --rebase               # Get latest version and move any of your changes on top
+    (edit)                          # Make your changes
+    git commit                      # Save your changes
+    git pull --rebase               # Get latest version and move any of your changes on top
+    git push                        # Share and enjoy
+
+#### Working on a branch (required if you're going to submit a pull request)
 
     git checkout -b branchname      # Create and checkout a new branch named 'branchname'
     git fetch origin                # Get the latest version from the repository
