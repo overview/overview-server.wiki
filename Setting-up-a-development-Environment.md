@@ -109,7 +109,7 @@ The `overview-server` component is special: if you edit files in `app/`, they wi
 
 Postgres must be running before tests can be run. Run `./dev` first or `./dev --database --except-servers search-index,message-broker,overview-server,documentset-worker,worker` if you only want the database up.
 
-* `./sbt test` runs the server tests _and_ sets up the test database (run this first!)
+* `./sbt test` runs the server tests _and_ sets up the test database (run this first, or try it if you get weird db errors running the other tests)
 * `./sbt all/test` runs all the tests (server, workers)
 * `./sbt it:test` runs the integration tests
 * `./sbt {project}/test` runs the tests for subproject `{project}` only.
