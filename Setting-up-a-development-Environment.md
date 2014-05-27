@@ -104,6 +104,21 @@ To run just the database:
 
 The `overview-server` component is special: if you edit files in `app/`, they will be recompiled on the fly the next time you request a page. Read the Play documentation for more details.
 
+
+### Testing
+
+Postgres must be running before tests can be run. Run `./dev` first or `./dev --database --except-servers search-index,message-broker,overview-server,documentset-worker,worker` if you only want the database up.
+
+* `./sbt test` runs the server tests _and_ sets up the test database (run this first!)
+* `./sbt all/test` runs all the tests (server, workers)
+* `./sbt it:test` runs the integration tests
+* `./sbt {project}/test` runs the tests for subproject `{project}` only.
+
+You may test projects while they are running in other terminals. You may run into problems if you run unit tests at the same time as integration tests, as they use the same database.
+
+### JavaScript unit-testing
+
+If you plan on hacking JavaScript, follow the instructions in `test/assets/javascripts/autotest/README.md`
 ### Setup Eclipse
 
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
@@ -117,19 +132,6 @@ The `overview-server` component is special: if you edit files in `app/`, they wi
 * worker-common
 * documentset-worker
 * worker
-
-### Testing
-
-* `./sbt test` runs the server tests _and_ sets up the test database (run this first!)
-* `./sbt all/test` runs all the tests (server, workers)
-* `./sbt it:test` runs the integration tests
-* `./sbt {project}/test` runs the tests for subproject `{project}` only.
-
-You may test projects while they are running in other terminals. You may run into problems if you run unit tests at the same time as integration tests, as they use the same database.
-
-### JavaScript unit-testing
-
-If you plan on hacking JavaScript, follow the instructions in `test/assets/javascripts/autotest/README.md`
 
 ### CSS editing speedups
 
