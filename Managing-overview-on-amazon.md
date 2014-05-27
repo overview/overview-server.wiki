@@ -50,7 +50,7 @@ This will save you from committing embarrassing typos.
 
 ## Deploying a new version
 
-`overview-manage deploy production [TAG]`. If you don't specify TAG, it will use `master`.
+See https://github.com/overview/aws-overview-tools/tree/master/manage
 
 ## Updating `overview-manage` on the `manage` instance
 
