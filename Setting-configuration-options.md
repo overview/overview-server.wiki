@@ -34,6 +34,14 @@ Instead of double-clicking on the "Overview" icon, do this:
 4. Save the file.
 5. Double-click on the shortcut to run it.
 
+# If you have your own server setup
+
+If you're running Overview's components separately, follow these instructions:
+
+* When we suggest using `-Dworker.jvm.Xmx1400M=`, for instance, you should pass `-Xmx1400M` to the `java` command when you're invoking the worker.
+
+* When we suggest using `-Dworker.props.max_documents=200000`, for instance, then drop the "worker.props" part and add the rest to the `java` command. For instance, in this case you would be calling `java -Dmax_documents=200000 ...`
+
 # Supported options
 
 Overview is rife with undocumented options. Here, we document the ones we strive to support.
