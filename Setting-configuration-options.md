@@ -48,7 +48,7 @@ Overview is rife with undocumented options. Here, we document the ones we strive
 
 | Option | What it does |
 | ------ | ------------ |
-| `-Dworker.jvm.Xmx3G=` | Allocates 3GB for clustering documents. |
+| `-Dworker.jvm.Xmx3G=` | Allocates 3GB for clustering documents. (The `=` at the end is intentional.) |
 | `-Dworker.props.max_documents=200000` | Sets a maximum of 200,000 documents per document set. |
 | `-Doverview-server.props.overview.multi_user=true` | Sets "multi-user" mode, which asks users for a username and password. When `false`, you're in "single-user" mode, where you are always an administrator. |
 
