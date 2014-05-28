@@ -63,7 +63,7 @@ Here's what the programs are called:
 | `overview-server` | A web server. (This is what gives web pages to your web browser.) |
 | `worker` | Downloads documents from DocumentCloud; parses CSV files; clusters document sets. |
 | `documentset-worker` | Processes PDFs; handles searching. |
-| `searchindex` | Indexes documents so searching is fast. |
+| `search-index` | Indexes documents so searching is fast. |
 | `message-broker` | Helps these separate programs send messages to one another. |
 | *`database` | (This one is special, and you can't configure it.) Stores all your data. |
 
