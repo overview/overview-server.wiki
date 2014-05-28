@@ -10,6 +10,7 @@ Welcome to the overview-server wiki!
 * [[Installing and Running Overview]]
 * Another way is to [[Set up a development environment|Setting up a development environment]]
 * [[Handling huge document sets]]
+* [[Setting configuration options]]
 
 ## Developing Overview
 * [[Setting up a development environment]]
