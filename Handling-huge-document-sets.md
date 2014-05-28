@@ -2,9 +2,14 @@ Overview is designed to support document sets that contain hundreds of thousands
 
 Before reading these tips, try simply uploading your huge document set. Maybe it will work! If it doesn't, read on....
 
-**Sad note: these configuration changes are currently supported on development installations only (as opposed to the Release configurations you just download and double-click.) We're working on it.**
+# How to tweak things
+
+When we say "set `max_documents` to `200000`, what do we mean? We have a page about that: [[Setting configuration options]]
+
+# What you can tweak
 
 ### Setting the maximum number of documents 
+
 Overview runs with a maximum document set size. It will read a CSV file or uploaded PDFs past this size, but all of the documents over this limit will be discarded. It's set in [worker-conf/application.conf](https://github.com/overview/overview-server/blob/master/worker-conf/application.conf):
 
     # Maximum number of documents to retrieve for a document set
