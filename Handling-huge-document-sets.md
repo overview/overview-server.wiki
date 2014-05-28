@@ -4,7 +4,7 @@ Before reading these tips, try simply uploading your huge document set. Maybe it
 
 # How to tweak things
 
-When we say "set `max_documents` to `200000`," what do we mean? We have a page about that: [[Setting configuration options]]
+When we say "set `-Dworker.props.max_documents=200000`" what do we mean? We have a page about that: [[Setting configuration options]]
 
 # What you can tweak
 
