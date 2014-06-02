@@ -9,5 +9,13 @@ Afrer running `./dev` to start the development server, run `auto/psql.sh overvie
 ### Really, really clean
 Run the `auto/clean-fully.sh` script. Cleans up "everything SBT ever did."
 
+### Run an integration test
 
+`cd test/integration && mocha --grep PdfUpload`
+
+Notes:
+
+* `ls test/integration/test` to see the full list of test files
+* The `--grep` argument is a regex, and it applies to the full test name. So you can use, say, `PdfUpload.*in.the.default.tree`
+* On Linux, use `xvfb-run mocha` instead of just `mocha` to hide Firefox, so you can multitask in peace.
 
