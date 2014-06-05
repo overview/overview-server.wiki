@@ -1,16 +1,16 @@
 Welcome to the overview-server wiki!
 
-## What are we working on?
-* [[News stories]] written with Overview. That we know of.
-* [Github issues](https://github.com/overview/overview-server/issues?state=open). This is not the primary issue tracker for the project, but used for third parties to submit and track issues.
-* Weekly Release [[Change Logs]]
-
 ## Running Overview on your own computer
 
 * [[Installing and Running Overview]]
 * Another way is to [[Set up a development environment|Setting up a development environment]]
 * [[Handling huge document sets]]
 * [[Setting configuration options]]
+
+## What are we working on?
+* [[News stories]] written with Overview. That we know of (lots of people don't tell us)
+* [Github issues](https://github.com/overview/overview-server/issues?state=open). This is not the primary issue tracker for the project, but used for third parties to submit and track issues.
+* Weekly Release [[Change Logs]]
 
 ## Developing Overview
 * [[Setting up a development environment]]
