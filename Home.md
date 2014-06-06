@@ -49,6 +49,7 @@ Welcome to the overview-server wiki!
 * [[Security]]
 * [[Internationalization]] (also known as "i18n")
 * [[Developing with the database]]
+* [[Actor Error handling]]
 
 ## Page Archive
 May or may not remain relevant
