@@ -27,7 +27,6 @@ Welcome to the overview-server wiki!
 * [[Using your own DocumentCloud server]]
 
 ## Deploying Overview
-* [[Local Deployment]]
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
