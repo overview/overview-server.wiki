@@ -127,7 +127,7 @@ If you plan on hacking JavaScript, follow the instructions in `test/assets/javas
 * In a terminal, `play eclipse`
 * Start Eclipse
 * Import `overview-server` as a project, along with the following sub-directories:
-** common
-** worker-common
-** documentset-worker
-** worker
+  * common
+  * worker-common
+  * documentset-worker
+  * worker
