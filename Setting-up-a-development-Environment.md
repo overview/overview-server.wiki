@@ -111,7 +111,6 @@ Postgres must be running before tests can be run. Run `./dev` first or `./dev --
 
 * `./sbt test` runs the server tests _and_ sets up the test database (run this first, or try it if you get weird db errors running the other tests)
 * `./sbt all/test` runs all the tests (server, workers)
-* `./sbt it:test` runs the integration tests
 * `./sbt {project}/test` runs the tests for subproject `{project}` only.
 
 You may test projects while they are running in other terminals. You may run into problems if you run unit tests at the same time as integration tests, as they use the same database.
@@ -132,8 +131,3 @@ If you plan on hacking JavaScript, follow the instructions in `test/assets/javas
 * worker-common
 * documentset-worker
 * worker
-
-### CSS editing speedups
-
-If you are going to edit CSS files, follow the instructions in `auto/compile-less-on-linux.sh` for a huge speed increase.
-    
