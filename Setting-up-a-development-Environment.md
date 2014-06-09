@@ -72,7 +72,7 @@ You have three options:
 
 * Use the default admin login. Email and password are `admin@overviewproject.org`.
 * Register a new user from the main page. When you register, a confirmation "email" will be output on the console where you ran `./dev`. Follow the link in the "email" to complete your registration.
-* Or just run in single-user mode: In conf/application.conf, set `overview.multi_user=false`.
+* Or just run in single-user mode run `./dev -Doverview-server.props.overview.multi_user=false`. (This is the default when running downloadable binaries' `./run`.)
 
 **Deprecation warning** Prior to 2014-01-17, the email and password of the default admin login were `admin@overview-project.org` (with a hyphen). If you never changed the default credentials, the upgrade will change them for you. If you _did_ change the default credentials, the upgrade will have no effect.
 
