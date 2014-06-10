@@ -6,7 +6,7 @@ In the DocumentSetWorker, Akka actors are used to perform various tasks. The act
 - An unexpected failure, that our code should recover from and log as an error (generating an email to us).
 - A catastrophic failure, such as an Out of Memory Error, where we can make no guarantees about the consistency of the JVM, and should lead to restarting the whole process.
 
-Our current approach is to also retry the failing operations in the last 2 cases. We retry an infinity number of times, relying on log emails to notify us to intervene manually.
+Our current approach is to also retry the failing operations in the last 2 cases. We retry each top level job a fixed number of times, as configured by the max_job_retry_attempts key, then set the job to a permanent error state.
 
 
 ### Expected Failures
@@ -25,5 +25,4 @@ Failures such as Out of Memory errors leave the JVM in a state where it is not g
 
 #### Optimistic retry
 
-Whether an error led to restarting a single actor or the entire jvm, the system will attempt to retry the task that was in process when the failure occurred. If the failure was due to some random event, it is possible that the task will succeed when it is retried. However, if the failure  consistently occurs with the same input, the system will continuously fail and retry. Our philosophy has been that error log emails will notify us of these situations, and allow us to intervene manually. A more hands-off approach would require remembering the number of retry attempts and fail the entire job after some limit has been reached.
-
+Whether an error led to restarting a single actor or the entire jvm, the system will attempt to retry the task that was in process when the failure occurred. If the failure was due to some random event, it is possible that the task will succeed when it is retried. However, if the failure  consistently occurs with the same input, the system will continuously fail and retry. This is why we retry each job at most max_job_retry_attempts times.
