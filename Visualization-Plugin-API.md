@@ -9,7 +9,7 @@ The Visualization API is designed to allow you to replace Overview's default Top
 ## Architecture
 The basic idea is that your plugin gets access to the text of all documents, and must render an HTML/JS page to be displayed inside the visualization iframe within the Overview UI.
 
-In general, Overview handles all the hard parts: importing the documents, displaying them, search, access control, persistence for private plugin data, etc. All you have to write is the text processing and interactive visualization.
+In general, Overview handles all the boring parts: importing the documents, displaying them, search, persistence for private plugin data, etc. All you have to write is the text processing and interactive visualization.
 
 Your plugin can read the text of all documents in the document set, as well as document tags and metadata (extra fields imported along with the documents, such as extra columns in the [CSV that Overview reads](http://overview.ap.org/blog/2014/05/importing-documents-from-a-csv-file/)). Your plugin can also write metadata, which allows the creation of machine-assisted tagging or information extraction applications.
 
