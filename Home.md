@@ -14,14 +14,15 @@ Welcome to the overview-server wiki!
 
 ## Developing Overview
 * [[Setting up a development environment]]
+* [[Visualization Plugin API]]
 * [[Incantations]] -- command line recipes for solving specific problems
-* [[Creating releases]]
-* [[Git Workflow]]
 * [[Unit Testing]]
 * Integration Testing
   * [[Integration Testing Brief Overview]]
   * [[Integration Testing Details|Integration Testing]]
   * [[Manual Integration Tests]]
+* [[Creating releases]]
+* [[Git Workflow]]
 
 ## Configuring Overview
 * [[Using your own DocumentCloud server]]
