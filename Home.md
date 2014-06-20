@@ -35,13 +35,9 @@ Welcome to the overview-server wiki!
     * [[Deployment environment]]
     * [[Tagging Policy]]
 
-
 ## Design documents
-
 * [[Glossary]]
 * [[Client server protocol]]
-* Client
-  * [[Asset management]]
 * [[Coding Style]]
 * [[Server Ports]]
 * [[SQL]]
@@ -51,7 +47,7 @@ Welcome to the overview-server wiki!
 * [[Actor Error handling]]
 
 ## Page Archive
-May or may not remain relevant
+These pages or may not be relevant now. Many of them concern early designs for features.
 * Features
   * [[Distributed Job Handling]]
   * [[CSV Parsing]]
@@ -62,3 +58,4 @@ May or may not remain relevant
 * [[Cross-cutting concerns]]
 * [[June 2012 Design Meeting]]
 * [[User Stories]]
+* [[Asset management]]
