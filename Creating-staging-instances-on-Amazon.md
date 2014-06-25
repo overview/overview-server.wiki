@@ -24,11 +24,6 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 1. Still in the instance: `sudo -u postgres psql overview -c "ALTER USER overview PASSWORD 'overview'"` (so if there's a security hole in the staging server, it won't expose our database password).
 
-## Worker
-
-1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker_staging us-east-1a`
-1. `overview-manage add-instance staging/worker/10.x.x.x`
-
 ## SearchIndex
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb searchindex_staging us-east-1a`
@@ -45,6 +40,11 @@ Rather than create a new database, we can create one from our latest backup. As 
          sudo mkdir /etc/apollo
          sudo mkdir /var/lib/apollo && echo '/dev/xvdg /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
          sudo mv /var/lib/elasticsearch/data/overview-search-index /var/lib/elasticsearch/data/overview-search-index-staging
+
+## Worker
+
+1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker_staging us-east-1a`
+1. `overview-manage add-instance staging/worker/10.x.x.x`
 
 ## Web
 
