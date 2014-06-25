@@ -8,19 +8,6 @@ You'll need the `overview-manage` script on your desktop, described at the botto
 
 You'll also need the prerequisites from [[Deploying from scratch to Amazon]], so you can spin the instances up. (TODO: add spin-up functionality to overview-manage?)
 
-## Housecleaning
-
-The overview-manage instance will run out of disk space if old releases are not removed. In all subdirs of `/opt/overview/managed-code`, occasionally run:
-
-        find . -maxdepth 1 -type d -mtime +7 ! -name repo -exec rm -rf {} \;
-
-## Upgrading to JDK 1.7
-
-Until we upgrade our images, we need to manually upgrade Java on the web and worker instances. After the instances are created, before deploying, run:
-
-        sudo apt-get install openjdk-7-jre-headless # and press Y
-        sudo update-alternatives --config java # and press 2 then Enter
-
 ## Database
 
 Rather than create a new database, we can create one from our latest backup. As a side effect, this verifies that our backups always work.
@@ -41,11 +28,6 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker_staging us-east-1a`
 1. `overview-manage add-instance staging.worker.10.x.x.x`
-1. On the EC2 Management Console, go to "Snapshots", pick the most recent _apollo_ "Daily backup"and click "Create volume". Make it "Standard" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `worker-staging` instance under `/dev/sdf`.
-1. `overview-manage ssh staging worker` 
-
-         sudo mkdir /etc/apollo
-         sudo mkdir /var/lib/apollo && echo '/dev/xvdf /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
 
 ## SearchIndex
 
@@ -57,7 +39,12 @@ Rather than create a new database, we can create one from our latest backup. As 
          sudo mkdir /etc/elasticsearch
          sudo mkdir /var/lib/elasticsearch && echo '/dev/xvdf1 /var/lib/elasticsearch auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/elasticsearch
 
-1. In `/var/lib/elasticsearch/data`, remove `overview-search-index-staging` and rename `overview-search-index` to `overview-search-index-staging`.
+1. On the EC2 Management Console, go to "Snapshots", pick the most recent _apollo_ "Daily backup" and click "Create volume". Make it "Standard" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `worker-staging` instance under `/dev/sdg`.
+1. `overview-manage ssh staging worker` 
+
+         sudo mkdir /etc/apollo
+         sudo mkdir /var/lib/apollo && echo '/dev/xvdg /var/lib/apollo auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/apollo
+         sudo mv /var/lib/elasticsearch/data/overview-search-index /var/lib/elasticsearch/data/overview-search-index-staging
 
 ## Web
 
@@ -70,7 +57,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. Run `overview-manage deploy-config staging`
 1. `overview-manage ssh staging database` and `sudo /etc/init.d/postgresql restart` to pick up the new configuration.
 1. Run `overview-manage deploy staging [TAG]`
-1. Edit the DNS `CNAME` entry for `staging.overviewproject.org` to point to the "Public DNS" of the web instance. (It's visible in the EC2 Management Console.)
+1. Attach the correct AWS "Elastic IP" to the `staging` instance.
 
 And test away, at http://staging.overviewproject.org
 
@@ -78,11 +65,8 @@ And test away, at http://staging.overviewproject.org
 
       overview-manage deploy staging origin/<branch-name>
 
-
 ## Differences between `staging` and `production`
 
-* Production uses an Elastic IP; staging does not. This may frustrate you if you try to browse to staging before your browser or DNS server have updated to the newest entry. If DNS works as it should, the cache should be flushed within a minute.
-* The production `database` instance is more powerful than the staging one. Everything `staging` can do `production` can do better, but not vice-versa.
 * The `staging` database has a different password.
 * The cookie domain is different. We don't have any cookies on `overviewproject.org`: we only have them on `www.overviewproject.org` and `staging.overviewproject.org`. That ensures no overlaps.
 * Only on `production` do we redirect from `http(?:s)://overviewproject.org` to `https://www.overviewproject.org`.
@@ -98,7 +82,7 @@ And test away, at http://staging.overviewproject.org
 
 * Our users' sensitive data is on the `database-staging` instance, so if that database is hacked, we expose real data. Our only comfort is that the hacker can't edit the live database (it's on a different computer, with a different password, in a different security group).
 
-We solve these concerns by shutting down the `staging` instance when it isn't in use.
+Shut down the `staging` instance when it isn't in use.
 
 ## Shutting down
 
