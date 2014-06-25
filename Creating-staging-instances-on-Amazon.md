@@ -42,6 +42,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb worker_staging us-east-1a`
 1. `overview-manage add-instance staging/worker/10.x.x.x`
+1. `overview-manage ssh staging worker` and then log out
 
 ## Web
 
