@@ -59,10 +59,6 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 And test away, at http://staging.overviewproject.org
 
-## Deploying a branch to staging
-
-      overview-manage deploy staging origin/<branch-name>
-
 ## Differences between `staging` and `production`
 
 * The `staging` database has a different password.
