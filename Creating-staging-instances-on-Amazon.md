@@ -49,6 +49,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web_staging us-east-1a`
 1. `overview-manage add-instance staging/web/10.x.x.x`
 1. `overview-manage ssh staging web` and then log out
+1. Attach the Elastic IP for `staging.overviewproject.org` to the new instance.
 
 ## All together
 
