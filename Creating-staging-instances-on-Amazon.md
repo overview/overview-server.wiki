@@ -53,7 +53,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 ## All together
 
-1. Run `overview-manage deploy aws-overview-config@[treeish] staging`
+1. Run `overview-manage deploy aws-overview-config@[treeish] staging`. (**Warning** if you're executing this before we upgrade production to PostgreSQL 9.3+, then you'll have to use `overview-manage deploy aws-overview-config@postgres-9.3 staging`.)
 1. `overview-manage ssh staging database` and `sudo /etc/init.d/postgresql restart` to pick up the new configuration.
 1. Run `overview-manage deploy overview-server@[treeish] staging`
 1. Attach the correct AWS "Elastic IP" to the `staging` instance.
