@@ -54,7 +54,7 @@ See https://github.com/overview/aws-overview-tools/tree/master/manage
 
 ## Checking deployed version
 1. `overview-manage ssh production web`
-2. `/opt/overview/frontend`
+2. `ls /opt/overview/frontend`
 
 That gives the SHA1 commit that's deployed on web.
 
