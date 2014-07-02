@@ -2,6 +2,7 @@ Stories that we know of; we believe that we miss most of the work done by our us
 
 ### OverviewProject.org
 
+* [Locally, veterans have mixed opinions](http://poststar.com/news/local/locally-veterans-have-mixed-opinions/article_d2ebccd0-f028-11e3-b7c1-001a4bcf887a.html) - Scott Donnelly, PostStar.com. Overview used to quickly determine that available documents were *not* relevant, before writing the story a different way.
 * [Surprise! Many credit card agreements allow repossession](http://www.creditcards.com/credit-card-news/agreement-purchases-repossessed-1276.php) - Fred O. Williams, CreditCards.com, February 18, 2014
 * [For Their Eyes Only - Police misconduct hidden from public by secrecy law](http://data.newsday.com/crime/police-misconduct/) - Adam Playford, Newsday, December 19, 2013
 * [DHHS downplayed food stamp issues] (http://www.wral.com/records-dhhs-downplayed-food-stamp-glitches/13173174/) Tyler Dukes, WRAL, December 9, 2013
