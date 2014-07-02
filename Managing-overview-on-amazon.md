@@ -52,6 +52,12 @@ This will save you from committing embarrassing typos.
 
 See https://github.com/overview/aws-overview-tools/tree/master/manage
 
+## Checking deployed version
+`overview-manage ssh production web`
+`ls /opt/overview/frontend`
+
+That gives the SHA1 commit that's deployed on web.
+
 ## Updating `overview-manage` on the `manage` instance
 
 1. Push a new version to Git
