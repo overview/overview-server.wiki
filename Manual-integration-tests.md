@@ -55,14 +55,13 @@ To test successful import, check:
 - Import file with http twitter url column
 - Import file and set language, important words and ignored words
 
-#### PDF Upload
-- Only list pdf files
-- Don't enable done if there are less than 3 documents
-- Add more documents after initial batch
-- Import pdfs and set language, important words, and ignored words
+#### File Upload
+- ☑ Add more documents after initial batch
+- ☑ Import pdfs and set language, important words, and ignored words
+- ☑ Import txt, docx, html, pptx files
 - Cancel upload by clicking cancel button
 - Cancel upload by clicking on document sets
-- Resume upload (cancel by closing browser window) _Is this a feature?_ [Not yet](https://www.pivotaltracker.com/story/show/58356160)
+
 
 
 #### Example document set
@@ -86,9 +85,11 @@ To test successful import, check:
 
 ### New Tree
 - Create a new tree
+- Start multiple concurrent tree creation jobs (in one document set)
 - Create new tree with different language, important words, and ignored words
 - Create new tree based on tag
 - Disallow creating new tree based on tag with fewer than 3 documents
+- Cancel new tree
 
 ### Delete
 - Delete document sets
@@ -98,7 +99,7 @@ To test successful import, check:
 ### Cancel
 - Cancel import
 - Cancel import moves other jobs up in queue  _Probably race condition in test_
-- Cancel new tree
+
 
 ### View Tree 
 - Click on (+) in node to expand
