@@ -23,7 +23,10 @@ Rather than create a new database, we can create one from our latest backup. As 
         sudo /etc/init.d/postgresql stop && sudo rm -rf /var/lib/postgresql/* && echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/postgresql && sudo /etc/init.d/postgresql start
 
 1. Still in the instance: 
-`sudo -u postgres psql overview -c "ALTER USER overview PASSWORD 'overview'"` (so if there's a security hole in the staging server, it won't expose our database password).
+
+        sudo -u postgres psql overview -c "ALTER USER overview PASSWORD 'overview'"
+
+(so if there's a security hole in the staging server, it won't expose our database password).
 
 ## SearchIndex
 
