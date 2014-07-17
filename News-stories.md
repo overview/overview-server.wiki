@@ -2,6 +2,7 @@ Stories that we know of; we believe that we miss most of the work done by our us
 
 ### OverviewProject.org
 
+* [The Brilliance of Louis C.K.'s Emails: He Writes Like a Politician](http://www.theatlantic.com/technology/archive/2014/07/the-brilliance-of-louis-cks-emails-he-writes-like-a-politician/374034/) - Adrienne LaFrance, The Atlantic, July 16, 2014
 * [Locally, veterans have mixed opinions](http://poststar.com/news/local/locally-veterans-have-mixed-opinions/article_d2ebccd0-f028-11e3-b7c1-001a4bcf887a.html) - Scott Donnelly, PostStar.com. Overview used to quickly determine that available documents were *not* relevant, before writing the story a different way.
 * [Surprise! Many credit card agreements allow repossession](http://www.creditcards.com/credit-card-news/agreement-purchases-repossessed-1276.php) - Fred O. Williams, CreditCards.com, February 18, 2014
 * [For Their Eyes Only - Police misconduct hidden from public by secrecy law](http://data.newsday.com/crime/police-misconduct/) - Adam Playford, Newsday, December 19, 2013
