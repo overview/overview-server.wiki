@@ -23,6 +23,3 @@ Plugin calls to Overview:
 Overview calls to Plugin
 - display visualization (render HTML/JS for iframe)
 - selection changed
-
-
-Plugins will run within the Worker process Java Virtual Machine. They can be written in any language that will run on the JVM, which includes Python (via [Jython](http://www.jython.org/)) and Ruby (via [JRuby](http://jruby.org/))
