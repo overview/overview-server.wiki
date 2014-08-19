@@ -1,4 +1,4 @@
-Coming Soon! We are actively developing the plugin-API and hope to have a preliminary version available in July 2014.
+Coming Soon! We are actively developing the plugin-API.
 
 If you want to know when the plugin API is ready for developers to test, follow [overviewproject](https://twitter.com/overviewproject) on Twitter, register for our mailing list when you sign up on [overviewproject.org](http://overviewproject.org) or just email info@overviewproject.org and tell us you're interested.
 
