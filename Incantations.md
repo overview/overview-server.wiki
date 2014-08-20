@@ -19,3 +19,8 @@ Notes:
 * The `--grep` argument is a regex, and it applies to the full test name. So you can use, say, `PdfUpload.*in.the.default.tree`
 * On Linux, use `xvfb-run mocha` instead of just `mocha` to hide Firefox, so you can multitask in peace.
 
+### View document conversion times (and other logs)
+* Start `overview-manage show-logs`
+* Browse to http://localhost:9292
+* Click the "Load" icon in the upper-right, then choose "Conversion".
+You should see how many conversions we've had recently, and whether they've been quick, slow, very slow or ridiculously slow.
