@@ -71,3 +71,30 @@ It wouldn't be the end of the world if you modified the repository directly on t
 Edit `/home/ubuntu/.ssh/authorized_keys`.
 
 After revoking somebody's access, remember that they may still own the private keys on the `manage` instance. Those give access to Overview's GitHub projects (until they're open-source and come from a read-only `https://` URL) and, if the firewall isn't on, the `production` and `staging` instances. So rotate those keys. by editing `/home/ubuntu/.ssh/authorized_keys` on all instances, making them all use a new private key from the `manage` instance. Delete and create a new `manage` key on the EC2 Management Console, too, so future instances will use the new one.
+
+## Clearing overview-manage's caches
+(Written for https://www.pivotaltracker.com/n/projects/928628/stories/69190832)
+
+`overview-manage` stores files in a few places.
+
+Let's iterate over them:
+
+### The `build-cache` volume
+
+This stores Ivy and Node caches, so that the build system doesn't need to download the same files over and over again from remote repositories every time you deploy.
+
+To wipe it, just attach the volume on the `manage` instance, `mkfs.ext4` it, and detach it.
+
+### `/opt/overview/manage`
+
+This stores git checkouts and compiled code, so that repeated deploys don't need repeated builds.
+
+We use instance storage. (In case of data loss, it would be faster to rebuild Overview than to revive the data.) So unmount `/dev/xvdb`, `mkfs.ext4` it, and mount it.
+
+### `/opt/overview/*` on other instances
+
+`overview-manage` deploys to other servers. You may want to delete some files from there, too.
+
+But that's a dangerous thing. If the servers are running, they're using the code in there. So shut down the servers first.
+
+Also: config files get deployed throughout the other instances. If you're trying for a truly clean setup, it might be quicker to just spin up a new instance.
