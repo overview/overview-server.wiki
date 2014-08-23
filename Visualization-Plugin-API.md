@@ -16,7 +16,8 @@ Your plugin can read the text of all documents in the document set, as well as d
 Plugins can set a selection (a set of documents), and must respond to selection changed events. In this way, plugins written by different authors can be used in the same system. For example, a user could select all documents within a certain geographic region using a map visualization, then see where these documents fall in time by viewing that same selection in a timeline visualization. 
 
 Plugin calls to Overview:
-- get document text
+- get document text and other attributes
+- search document set, returning list of matching documents
 - write/read persistent objects
 - read/write document metadata
 
@@ -24,9 +25,6 @@ Overview calls to Plugin
 - display visualization (render HTML/JS for iframe)
 - selection changed
 
-# Introduction
-
-Use the Overview Application Programming Interface (API) to write scripts and plugins that take advantage of features and data in Overview.
 
 # Calling the API
 
@@ -49,3 +47,7 @@ This API endpoint will list all the tags on the document set.
 * Requests and responses are always in [JSON](http://json.org).
 * All requests must be authorized. That means they must have an `Authorization` header of `Basic #{base64encode("MYTOKEN:x-auth-token")}`.
 * `GET` and `HEAD` requests won't modify the document set. `POST`, `PUT`, `PATCH` and `DELETE` requests will.
+
+## Detailed Documentation
+
+http://docs.overviewproject.apiary.io/
