@@ -24,3 +24,7 @@ Notes:
 * Browse to `http://localhost:9292`
 * Click the "Load" icon in the upper-right, then choose "Conversion".
 You should see how many conversions we've had recently, and whether they've been quick, slow, very slow or ridiculously slow.
+
+### How many release build downloads from github?
+https://api.github.com/repos/overview/overview-server/releases
+ 
