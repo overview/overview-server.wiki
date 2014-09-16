@@ -17,7 +17,6 @@ Welcome to the overview-server wiki!
 * Writing an App
   * [[How Apps Work]]
   * [[Developing your first App]]
-  * [[Writing a Standalone App]]
   * [[Writing a View App]]
   * [Overview API](http://docs.overviewproject.apiary.io/)
 * [[Visualization Plugin API]]
