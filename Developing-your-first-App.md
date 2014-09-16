@@ -1,4 +1,6 @@
-Start with nothing. By the end of this tutorial, you'll have a real app.
+Start with nothing. By the end of this tutorial, you'll have a real app: a program you run on your computer that does something useful.
+
+This App will print a list of documents.
 
 # You
 
