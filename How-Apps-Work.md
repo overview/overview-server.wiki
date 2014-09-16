@@ -97,3 +97,13 @@ Here's what's different:
 * Your App still reads and writes using the Overview API
 * Your App and the Overview website communicate using [Window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window.postMessage)
 * Your App can alter the "selection", which is the set of parameters that decides what's in the document list. The Overview API server may query your App to translate the "selection" to a list of document IDs.
+
+## Whoa, isn't a whole web server a lot of work?
+
+We're talking a _minimal_ web server:
+
+* You don't need to store anything. Overview can handle storage for you.
+* You only need to handle two routes: `/metadata` and `/show`.
+* You don't need server-side logic. `/metadata` and `/show` can be flat files.
+
+Start by hosting flat files somewhere. Then if you want to add advanced features such as selections, add server-side logic.
