@@ -80,7 +80,7 @@ You can do anything. The API gives you complete access to your documents.
 
 ## View Apps
 
-A standalone app is missing a user interface. You can make your standalone app into a fully-fledged web server, but you'll probably need to re-implement search, tags, document lists, and so on.
+A standalone app is missing a user interface. You can make your standalone app into a full-fledged web server, but you'll probably need to re-implement search, tags, document lists, and so on.
 
 You're probably using Overview because you don't hate the website. Now you can put your program _in_ Overview, like this:
 
