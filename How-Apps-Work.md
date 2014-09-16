@@ -95,7 +95,7 @@ Here's what's different:
 * Overview includes your App in an `<iframe>` element
 * Overview passes your App `server`, `documentSetId`, `vizId` and `apiToken`, by opening the URL `https://your.app/show?server=https%3a%2f%2fwww.overviewproject.org&apiToken=api-token&documentSetId=123&vizId=456`
 * Your App still reads and writes using the Overview API
-* Your App and the Overview website communicate using [Window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window.postMessage)
+* Your App's iframe and the main page communicate using [Window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window.postMessage)
 * Your App can alter the "selection", which is the set of parameters that decides what's in the document list. The Overview API server may query your App to translate the "selection" to a list of document IDs.
 
 ## Whoa, isn't a whole web server a lot of work?
