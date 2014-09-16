@@ -16,7 +16,7 @@ Follow the instructions in [[Setting up a development Environment]]. By the end 
 
 Then upload a document set to Overview. The simplest way is to upload a bunch of PDFs.
 
-# Get your authentication variables
+# Get some template source code
 
 Your app needs three variables to access your document set: the document set ID, a viz ID and an API token.
 
@@ -49,15 +49,19 @@ import base64
 import json
 import io
 import urllib.request
-# Alternatively, use the requests module
 
-document_set_id = "8"
-viz_id = "34359738368"
-api_token = "o1q5v0bzem9mm6ju3xh9a7rb"
-server = "http://localhost:9000"
+# Set up variables
+server = "http://localhost:9000"       # Overview API host
+document_set_id = "8"                  # points to documents
+viz_id = "34359738368"                 # points to App-private data
+api_token = "o1q5v0bzem9mm6ju3xh9a7rb" # password
 
+# URL to list documents
 docs_path = '%s/api/v1/document-sets/%s/documents' % (server, document_set_id)
 
+# Create HTTP(S) request, using HTTP Basic Authentication
+# urllib.request certainly doesn't make it simple. An alternative:
+# the requests module
 auth_base64 = base64.b64encode(
   ('%s:%s' % (api_token, 'x-auth-token')).encode('ascii')
 ).decode('ascii')
@@ -65,30 +69,38 @@ headers = {
   'Content-Type': 'application/json',
   'Authorization': 'Basic %s' % auth_base64
 }
-
 req = urllib.request.Request(docs_path, headers=headers)
-res = urllib.request.urlopen(req) # synchronous
+
+# Send the request, synchronously
+# The response is raw bytes
+res = urllib.request.urlopen(req)
+
+# Convert from bytes to Unicode string. (Again, this should be
+# simpler. The Python standard library is a lacklustre option.)
+# The string contains JSON.
 buf = io.TextIOWrapper(res, res.headers.get_content_charset())
+
+# Parse the JSON string into a list of dicts
 data = json.load(buf)
 
 print("Number of documents: %d" % len(data))
 print(data)
 ```
 
-# Understand
+# Run it
 
-The sample program needs four variables:
+```sh
+chmod +x app.py
+python app.py
+```
 
-* `server`, the protocol, hostname and port of the Overview API server.
-* `document_set_id`, which points to the document set.
-* `viz_id`, which points to your App's private data. (You start with none, and you may keep it that way.)
-* `api_token`, your App's password.
+# Change it
 
-Given all those variables, it does this:
+This is a real Overview App. You're done! You may want to change this in several ways:
 
-1. Builds the URL to an API call, [/document-sets/{id}/documents](http://docs.overviewproject.apiary.io/reference/documents/documents-collection/list-all-documents)
-2. Builds an HTTP Request from the URL, using [HTTP Basic authentication](http://en.wikipedia.org/wiki/Basic_access_authentication#Client_side). (The username is your API token; the password is `x-auth-token`.)
-3. Queries Overview using the Request, using [urllib.request.urlopen](https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen). (We pass a Request to `urlopen()` rather than a string, because we need to add the `Authorization` header.)
-4. [Decodes](https://docs.python.org/3/library/io.html#io.TextIOWrapper) the bytes of the response into a Unicode string. The string is a JSON representation of information about your documents.
-5. [Parses](https://docs.python.org/3/library/json.html#json.load) the JSON string.
-6. Prints the result.
+* You can call other [Overview API](http://docs.overviewproject.apiary.io/) methods.
+* You can save data on Overview for later retrieval. You can do that with the [Viz](http://docs.overviewproject.apiary.io/reference/vizs), [VizObject](http://docs.overviewproject.apiary.io/reference/vizobjects) and [DocumentVizObject](http://docs.overviewproject.apiary.io/reference/documentvizobjects) APIs.
+* You can import and export data.
+* You can use other libraries and web services to process your data.
+* You can create a website centred around your data.
+* You can embed that website as a **View App**. See [[Writing a View App]].
