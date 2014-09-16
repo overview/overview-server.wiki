@@ -4,13 +4,16 @@ You can make one. You know you want to.
 
 ## You
 
-You need to know how to program to understand these documents. You can use any programming language.
+We assume:
+
+* You know how to program (in the language of your choice).
+* You know how to programmatically send HTTP requests.
 
 ## Standalone Apps
 
 Here's a diagram of the simplest app:
 
-![Standalone App Diagram](https://docs.google.com/drawings/d/1JsKocMsVSl3yybwcG1phKkUCM3tNDwKo0Dkg42nc2lk/pub?w=459&amp;h=300)
+![Standalone App Diagram](https://docs.google.com/drawings/d/1JsKocMsVSl3yybwcG1phKkUCM3tNDwKo0Dkg42nc2lk/pub?w=459&h=300)
 
 Here's what it means:
 
@@ -22,6 +25,8 @@ Here's what it means:
 ### What an app looks like
 
 Here's an example simple Node app, written in JavaScript. It searches for documents containing the word `"word"` and then tags them.
+
+***Warning*** Overview's API isn't complete yet! These methods might not all work.
 
 ```javascript
 var documentSetId = 1; // REPLACE ME
@@ -67,3 +72,28 @@ GET('/documents?fields=id&q=' + encodeURIComponent(search), function(error, resp
   }
 }));
 ```
+
+### Can I do [IMPORTANT THING]?
+
+You can do anything. The API gives you complete access to your documents.
+
+## View Apps
+
+A standalone app is missing a user interface. You can make your standalone app into a fully-fledged web server, but you'll probably need to re-implement search, tags, document lists, and so on.
+
+You're probably using Overview because you don't hate the website. Now you can put your program _in_ Overview, like this:
+
+![Overview visualization plugin - your visualization goes here!](http://i.imgur.com/uK3t88W.png)
+
+Here's a diagram of how the pieces fit together:
+
+![View App Diagram](https://docs.google.com/drawings/d/1YDy5xt_-B3sEQRl7-G20B0IGGdIACPuV4wBpS34Fr-8/pub?w=700&h=374)
+
+Here's what's different:
+
+* Your App is a web server
+* Overview includes your App in an `<iframe>` element
+* Overview passes your App `server`, `documentSetId`, `vizId` and `apiToken`, by opening the URL `https://your.app/show?server=https%3a%2f%2fwww.overviewproject.org&apiToken=api-token&documentSetId=123&vizId=456`
+* Your App still reads and writes using the Overview API
+* Your App and the Overview website communicate using [Window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window.postMessage)
+* Your App can alter the "selection", which is the set of parameters that decides what's in the document list. The Overview API server may query your App to translate the "selection" to a list of document IDs.
