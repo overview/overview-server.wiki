@@ -12,7 +12,7 @@ You need to install [NodeJS](http://nodejs.org/) to finish this tutorial. (You c
 
 # Set up Overview locally
 
-Follow the instructions in [[Setting up a development Environment]]. By the end of it, you should be able to browse to http://localhost:9000
+Follow the instructions in [[Setting up a development Environment]]. By the end of it, you should be able to log in to [http://localhost:9000](http://localhost:9000).
 
 Then upload a document set to Overview. The simplest way is to upload a bunch of PDFs.
 
