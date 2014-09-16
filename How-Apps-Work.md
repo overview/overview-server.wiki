@@ -8,6 +8,7 @@ We assume:
 
 * You know how to program (in the language of your choice).
 * You know how to programmatically send HTTP requests.
+* You know a bit of JavaScript.
 
 ## Standalone Apps
 
