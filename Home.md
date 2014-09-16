@@ -16,7 +16,9 @@ Welcome to the overview-server wiki!
 * [[Setting up a development environment]]
 * Writing an App
   * [[How Apps Work]]
-  * [[Standalone Apps]]
+  * [[Writing a Standalone App]]
+  * [[Writing a View App]]
+  * [Overview API](http://docs.overviewproject.apiary.io/)
 * [[Visualization Plugin API]]
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Unit Testing]]
