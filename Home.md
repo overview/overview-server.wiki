@@ -12,8 +12,11 @@ Welcome to the overview-server wiki!
 * [Github issues](https://github.com/overview/overview-server/issues?state=open). This is not the primary issue tracker for the project, but used for third parties to submit and track issues.
 * Weekly Release [[Change Logs]]
 
-## Developing Overview
+## Developing
 * [[Setting up a development environment]]
+* Writing an App
+  * [[How Apps Work]]
+  * [[Standalone Apps]]
 * [[Visualization Plugin API]]
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Unit Testing]]
@@ -25,38 +28,4 @@ Welcome to the overview-server wiki!
 * [[Git Workflow]]
 
 ## Configuring Overview
-* [[Using your own DocumentCloud server]]
-
-## Deploying Overview
-* [[Deploying from scratch to Amazon]]
-* [[Managing Overview on Amazon]]
-* [[Creating staging instances on Amazon]]
-* [[Viewing logs]]
-* Deployment Process
-    * [[Deployment environment]]
-    * [[Tagging Policy]]
-
-## Design documents
-* [[Glossary]]
-* [[Client server protocol]]
-* [[Coding Style]]
-* [[Server Ports]]
-* [[SQL]]
-* [[Security]]
-* [[Internationalization]] (also known as "i18n")
-* [[Developing with the database]]
-* [[Actor Error handling]]
-
-## Page Archive
-These pages or may not be relevant now. Many of them concern early designs for features.
-* Features
-  * [[Distributed Job Handling]]
-  * [[CSV Parsing]]
-  * [[PDF Upload]]
-* [[Transaction model]]
-  * [[Deltas]]
-* [[Archictectural Issues|Architecture]]
-* [[Cross-cutting concerns]]
-* [[June 2012 Design Meeting]]
-* [[User Stories]]
-* [[Asset management]]
+* [[Using your own DocumentCloud se
