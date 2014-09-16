@@ -12,7 +12,7 @@ We assume:
 
 ## Standalone Apps
 
-Here's a diagram of simple apps:
+Here's a diagram of a simple app:
 
 ![Standalone App Diagram](https://docs.google.com/drawings/d/1JsKocMsVSl3yybwcG1phKkUCM3tNDwKo0Dkg42nc2lk/pub?w=459&h=300)
 
