@@ -20,7 +20,7 @@ Here's what it means:
 
 * Overview is a web service that stores documents.
 * Your App is a program that you write (possibly from scratch). Use whatever programming language you like.
-* Your App can reads and writes information on Overview using [API methods](http://docs.overviewproject.apiary.io/).
+* Your App can read and write information on Overview using [API methods](http://docs.overviewproject.apiary.io/).
 * Overview does not control or restrict your App. You may store as much data as you wish in Overview's databases; you may use as many or as few API calls as you wish.
 
 ### What an app looks like
