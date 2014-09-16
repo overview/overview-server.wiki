@@ -105,5 +105,8 @@ We're talking a _minimal_ web server:
 * You don't need to store anything. Overview can handle storage for you.
 * You only need to handle two routes: `/metadata` and `/show`.
 * You don't need server-side logic. `/metadata` and `/show` can be flat files.
+* You don't need any background processes.
 
-Start by hosting flat files somewhere. Then if you want to add advanced features such as selections, add server-side logic.
+Start by hosting flat files somewhere. You can code everything in JavaScript. Then if you want to add advanced features such as selections, add server-side logic.
+
+On the other hand, you may prefer to code background processes and lots of routes. If so, go for it!
