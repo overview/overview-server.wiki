@@ -104,3 +104,7 @@ This is a real Overview App. You're done! You may want to change this in several
 * You can use other libraries and web services to process your data.
 * You can create a website centred around your data.
 * You can embed that website as a **View App**. See [[Writing a View App]].
+
+# Run it on production Overview
+
+Go through the same sample-code App steps on production to generate another combination of server, document set ID, viz ID and API token. Plug those into your App and it'll work on production instead of your development machine.
