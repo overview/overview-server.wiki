@@ -86,7 +86,7 @@ You're done! [http://localhost:8000](http://localhost:8000) is a View App, and i
 
 Here's what happens:
 
-* When you enter the URL and click through the SSL warning, _your browser_ verifies that it can access `http://localhost:8000`.
+* When you enter the URL and click through the SSL warning, _your browser_ verifies that it can access `http://localhost:8000`. (This is why you need to add the `Access-Control-Allow-Origin` header.)
 * When you submit the form, _Overview_ verifies that it can access `http://localhost:8000`. (Advanced features may require this.)
 * Overview creates an API Token (to give you access) and a Viz (to store your private data).
 * Your browser opens an `iframe` to `http://localhost:8000/show?server=http://localhost:9000&documentSetId=ID&vizId=ID&apiToken=TOKEN`
