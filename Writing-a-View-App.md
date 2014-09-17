@@ -44,3 +44,35 @@ edit urls.py
 cd ..
 python3 manage.py runserver
 ```
+
+Now write `my_view_app/my_view_app/views.py`:
+
+```python3
+from django.http import HttpResponse
+from django.shortcuts import render
+
+def metadata(request):
+    response = HttpResponse('ok')
+    response['Access-Control-Allow-Origin'] = '*'
+    return response
+
+def show(request):
+    return render(request, 'show.html', { 'request': request })
+```
+
+Then create `my_view_app/my_view_app/templates` and write `my_view_app/my_view_app/templates/show.html`:
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <title>My View App</title>
+  </head>
+  <body>
+    <p>This is my view app.</p>
+    <p>My parent is <strong>{{ request.GET.server }}</strong>.</p>
+  </body>
+</html>
+```
+
+You're done! [http://localhost:8000](http://localhost:8000) is a View App, and it's up and running.
