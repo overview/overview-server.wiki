@@ -131,3 +131,52 @@ And change the `body` of your `templates/show.html`:
 ```
 
 Refresh the page, and you'll see your documents in the app.
+
+## Deploying
+
+Deploy your App as you would deploy any website. Be sure it's accessible both to external users and to the Overview web server.
+
+# Alternate approach: flat files
+
+If you use a web framework, you need to deploy it. That means it's _your_ server using bandwidth, processing power and memory. If you get a spike in users, it's your problem.
+
+The easiest web server to set up is one without server-side logic. Just host flat files!
+
+You need two files:
+
+* `metadata`, which may be empty. Be sure your web server sends the `Access-Control-Allow-Origin: *` header.
+* `show`, which uses JavaScript to parse the query string, call the Overview API, and so forth.
+
+## An example with Gulp, Jade, Less, CoffeeScript and Browserify
+
+It can be tedious to write HTML, CSS and JavaScript by hand. Many developers prefer to use tools to make it easier. Look at [an example app](https://github.com/overview/overview-apps/tree/master/gulp-jade-less-coffee-browserify) to see how it's done.
+
+## Deploying
+
+Flat-file Apps can scale to everybody on the Internet. Upload all your files to whatever file server you're comfortable with.
+
+Be sure your file server adds the header, `Access-Control-Allow-Origin: *` when responding to `.../metadata`.
+
+## Advantages
+
+Flat-file apps are superior to server-side apps because:
+
+* They cut out a source of errors. No server means no server failures.
+* They scale better. You can jump from one user to a million users without any slowdown.
+* They're easier to deploy.
+
+## Limitations
+
+Flat files can't do everything. In particular, they have trouble with:
+
+* Background tasks. You can run long-running tasks in the browser, but they stop as soon as the user leaves the page.
+* Programming languages. If you can't abide JavaScript, you may not enjoy using flat files.
+* Queries _from_ the API. For some advanced features (e.g., custom selections), the API server needs to query your App. You can't use flat files for that.
+* Cross-domain requests. Web browsers won't let you do requests to web services that don't allow them. (This probably won't affect you, and if it does you can always build a proxy server in the future to work around the problem.)
+* Bandwidth. If you use flat files, the client must talk directly with the API; that means the client must pay for the bandwidth. If your App needs to process the entire text of a 1GB document set, that'll take over 13 minutes on a 10mbps connection; compare that to 8 seconds for a server-side app hosted on Amazon EC2 in the us-east-1a zone. Aside from time, big uploads and downloads will cost users money, slow down their other programs, and fail frequently.
+* Optimization. Text processing can take lots of CPU and memory; if you need to optimize your code, you'll find a web browser more limiting than other programming environments.
+* Compatibility. Any code you put in flat files must work on IE10, Firefox, Chrome and Safari.
+
+Despite these limitations, we recommend that you _use flat files whenever possible_. If you run into one of the above-mentioned problems, you can create a server at that point and use it to complement the client.
+
+Why? Well, it's a bit self-serving, but ... we'd love to host your Apps for you, so all our users can benefit from them. With flat files, hosting is a no-brainer.
