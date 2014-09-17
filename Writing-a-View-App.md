@@ -76,3 +76,18 @@ Then create `my_view_app/my_view_app/templates` and write `my_view_app/my_view_a
 ```
 
 You're done! [http://localhost:8000](http://localhost:8000) is a View App, and it's up and running.
+
+## Trying it out
+
+1. Browse to [http://localhost:9000](http://localhost:9000).
+2. Open a document set.
+3. Click "New Viz..."; enter a title and `http://localhost:8000` as the URL; click through the SSL warning; click "Create Visualization".
+4. Look in the frame.
+
+Here's what happens:
+
+* When you enter the URL and click through the SSL warning, _your browser_ verifies that it can access `http://localhost:8000`.
+* When you submit the form, _Overview_ verifies that it can access `http://localhost:8000`. (Advanced features may require this.)
+* Overview creates an API Token (to give you access) and a Viz (to store your private data).
+* Your browser opens an `iframe` to `http://localhost:8000/show?server=http://localhost:9000&documentSetId=ID&vizId=ID&apiToken=TOKEN`
+* Your App serves the `show` template.
