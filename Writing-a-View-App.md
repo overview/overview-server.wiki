@@ -91,3 +91,43 @@ Here's what happens:
 * Overview creates an API Token (to give you access) and a Viz (to store your private data).
 * Your browser opens an `iframe` to `http://localhost:8000/show?server=http://localhost:9000&documentSetId=ID&vizId=ID&apiToken=TOKEN`
 * Your App serves the `show` template.
+
+## Developing
+
+### Easier refresh
+
+You may prefer to open the iframe in a separate tab for some stages of development. That way, Refresh will be faster.
+
+### API calls
+
+Let's say you're a Django fiend and you want to use it to access the Overview API. No problem!
+
+First, `pip3 install requests` to get a decent request library. Then change your `show` method in `views.py`:
+
+```
+import requests
+...
+
+def show(request):
+    # URL to list documents
+    url = '%s/api/v1/document-sets/%s/documents' % (
+        request.GET['server'],
+        request.GET['documentSetId'],
+    )
+    r = requests.get(url, auth=(request.GET['apiToken'], 'x-auth-token'))
+    documents = r.json()
+    return render(request, 'show.html', { 'documents': documents })
+```
+
+And change the `body` of your `templates/show.html`:
+
+```html
+<p>This is my view app. It can show my documents:</p>
+<ul>
+  {% for document in documents %}
+    <li>{{ document.title }}</li>
+  {% endfor %}
+</ul>
+```
+
+Refresh the page, and you'll see your documents in the app.
