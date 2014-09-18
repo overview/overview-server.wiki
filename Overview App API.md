@@ -100,7 +100,7 @@ You're probably using Overview because you don't hate the website. Now you can p
 Here's what's different:
 
 * Your App is a web server
-* Overview includes your App in an `<iframe>` element
+* Overview includes your App in an `<iframe>` element. The user activates your app by creating a new "view" of some type that is supported by your app (just like the user creates a new Topic Tree now.)
 * Overview passes your App `server`, `documentSetId`, `vizId` and `apiToken`, by opening the URL `https://your.app/show?server=https%3a%2f%2fwww.overviewproject.org&apiToken=api-token&documentSetId=123&vizId=456`
 * Your App still reads and writes using the Overview API
 * Your App's iframe and the main page communicate using [Window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window.postMessage)
