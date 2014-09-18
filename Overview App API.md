@@ -40,8 +40,6 @@ Overview calls to App
 
 Here's an example simple Node app, written in JavaScript. It searches for documents containing the word `"word"` and then tags them.
 
-***Warning*** Overview's API isn't complete yet! These methods might not all work.
-
 ```javascript
 var documentSetId = 1; // REPLACE ME
 var apiToken = 'api-token'; // REPLACE ME
