@@ -3,7 +3,7 @@ Using Overview's App API you can drive Overview's document handling engine from 
 ![Overview visualization plugin - your visualization goes here!](http://i.imgur.com/uK3t88W.png)
 
 ## Architecture
-Your app gets access to the text of all documents and can read and write document tags and metadata. It can optionally render an HTML/JS page to be displayed inside the visualization iframe within the Overview UI.
+Your app gets access to the text of all documents and can read and write document tags and metadata. It can optionally render an HTML/JS page to be displayed inside the visualization iframe within the Overview UI, called a "View."
 
 In general, Overview handles all the boring parts: importing the documents, displaying them, search, persistence for private data, etc. All you have to write is the text processing and interactive visualization.
 
@@ -49,6 +49,6 @@ This API endpoint will list all the tags on the document set.
 
 ## Next steps
 
-Steps to [Develop your first app]
-How to (Writing a View App)[develop a view app] which can display a visualization or other interactive UI within Overview 
-[Full API docs](http://docs.overviewproject.apiary.io/)
+* Steps to [Develop your first app](https://github.com/overview/overview-server/wiki/Developing-your-first-App)
+* How to [develop a view app](https://github.com/overview/overview-server/wiki/Writing-a-View-App) which can display a visualization or other interactive UI within Overview 
+* [Full API docs](http://docs.overviewproject.apiary.io/)
