@@ -3,6 +3,8 @@ Using Overview's App API you can drive Overview's document handling engine from 
 ![Overview visualization plugin - your visualization goes here!](http://i.imgur.com/uK3t88W.png)
 
 ## Architecture
+An Overview app is a web application that communicates with Overview bidirectionally through HTTP.
+
 Your app gets access to the text of all documents and can read and write document tags and metadata. It can optionally render an HTML/JS page to be displayed inside the visualization iframe within the Overview UI, called a "View."
 
 In general, Overview handles all the boring parts: importing the documents, displaying them, search, persistence for private data, etc. All you have to write is the text processing and interactive visualization.
@@ -11,13 +13,11 @@ Your app can read the text of all documents in the document set, as well as docu
 
 Apps can set a selection (a set of documents), and must respond to selection changed events. In this way, plugins written by different authors can be used in the same system. For example, a user could select all documents within a certain geographic region using a map visualization, then see where these documents fall in time by viewing that same selection in a timeline visualization. 
 
-An Overview app is a web application that communicates with Overview bidirectionally through HTTP.
-
 App calls to Overview:
 - get document text and other attributes
 - search document set, returning list of matching documents
-- write/read persistent objects (used by the visualization to store state)
-- read/write document metadata (shared by all plugins, visible to user.)
+- write/read persistent objects (use this to store state or preprocessed data)
+- read/write document metadata (shared by all apps, visible to user.)
 - set selection (a selection is a list of documents)
 
 Overview calls to App
