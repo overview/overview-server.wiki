@@ -18,6 +18,26 @@ Here's what it means:
 * Your App can read and write information on Overview using [API methods](http://docs.overviewproject.apiary.io/).
 * Overview does not control or restrict your App. You may store as much data as you wish in Overview's databases; you may use as many or as few API calls as you wish.
 
+Your app gets access to the text of all documents and can read and write document tags and metadata. It can optionally render an HTML/JS page to be displayed inside the visualization iframe within the Overview UI, called a "View."
+
+In general, Overview handles all the boring parts: importing the documents, displaying them, search, persistence for private data, etc. All you have to write is the text processing and interactive visualization.
+
+Your app can read the text of all documents in the document set, as well as document tags and metadata (extra fields imported along with the documents, such as extra columns in the [CSV that Overview reads](http://overview.ap.org/blog/2014/05/importing-documents-from-a-csv-file/)). Your plugin can also write metadata, which allows the creation of machine-assisted tagging or information extraction applications.
+
+Apps can set a selection (a set of documents), and must respond to selection changed events. In this way, apps written by different authors can be used together. For example, a user could select all documents within a certain geographic region using a map visualization, then see where these documents fall in time by viewing that same selection in a timeline visualization. 
+
+App calls to Overview:
+- get document text and other attributes
+- search document set, returning list of matching documents
+- write/read persistent objects (use this to store state or preprocessed data)
+- read/write document metadata (shared by all apps, visible to user.)
+- set selection (a selection is a list of documents)
+
+Overview calls to App
+- display visualization, if your app creates Views (see below; render HTML/JS for iframe)
+- selection changed (plugin should change highlighted or displayed objects)
+
+
 ### What an app looks like
 
 Here's an example simple Node app, written in JavaScript. It searches for documents containing the word `"word"` and then tags them.
@@ -69,27 +89,41 @@ GET('/documents?fields=id&q=' + encodeURIComponent(search), function(error, resp
 }));
 ```
 
-Your app gets access to the text of all documents and can read and write document tags and metadata. It can optionally render an HTML/JS page to be displayed inside the visualization iframe within the Overview UI, called a "View."
+### View Apps
 
-In general, Overview handles all the boring parts: importing the documents, displaying them, search, persistence for private data, etc. All you have to write is the text processing and interactive visualization.
+A standalone app is missing a user interface. You can make your standalone app into a full-fledged web server, but you'll probably need to re-implement search, tags, document lists, and so on.
 
-Your app can read the text of all documents in the document set, as well as document tags and metadata (extra fields imported along with the documents, such as extra columns in the [CSV that Overview reads](http://overview.ap.org/blog/2014/05/importing-documents-from-a-csv-file/)). Your plugin can also write metadata, which allows the creation of machine-assisted tagging or information extraction applications.
+You're probably using Overview because you don't hate the website. Now you can put your program _in_ Overview, like this:
 
-Apps can set a selection (a set of documents), and must respond to selection changed events. In this way, plugins written by different authors can be used in the same system. For example, a user could select all documents within a certain geographic region using a map visualization, then see where these documents fall in time by viewing that same selection in a timeline visualization. 
+![Overview visualization plugin - your visualization goes here!](http://i.imgur.com/uK3t88W.png)
 
-App calls to Overview:
-- get document text and other attributes
-- search document set, returning list of matching documents
-- write/read persistent objects (use this to store state or preprocessed data)
-- read/write document metadata (shared by all apps, visible to user.)
-- set selection (a selection is a list of documents)
+Here's a diagram of how the pieces fit together:
 
-Overview calls to App
-- display visualization, if your app creates Views (see below; render HTML/JS for iframe)
-- selection changed (plugin should change highlighted or displayed objects)
+![View App Diagram](https://docs.google.com/drawings/d/1YDy5xt_-B3sEQRl7-G20B0IGGdIACPuV4wBpS34Fr-8/pub?w=700&h=374)
 
+Here's what's different:
 
-# Calling the API
+* Your App is a web server
+* Overview includes your App in an `<iframe>` element
+* Overview passes your App `server`, `documentSetId`, `vizId` and `apiToken`, by opening the URL `https://your.app/show?server=https%3a%2f%2fwww.overviewproject.org&apiToken=api-token&documentSetId=123&vizId=456`
+* Your App still reads and writes using the Overview API
+* Your App's iframe and the main page communicate using [Window.postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window.postMessage)
+* Your App can alter the "selection", which is the set of parameters that decides what's in the document list. The Overview API server may query your App to translate the "selection" to a list of document IDs.
+
+### Whoa, isn't a whole web server a lot of work?
+
+We're talking a _minimal_ web server:
+
+* You don't need to store anything. Overview can handle storage for you.
+* You only need to handle two routes: `/metadata` and `/show`.
+* You don't need server-side logic. `/metadata` and `/show` can be flat files.
+* You don't need any background processes.
+
+Start by hosting flat files somewhere. You can code everything in JavaScript. Then if you want to add advanced features such as selections, add server-side logic.
+
+On the other hand, you may prefer to code background processes and lots of routes. If so, go for it!
+
+## Calling the API
 
 To access the API, your program needs an **API Token**. That token allows a script to behave like the user who created it, granting permissions on one document set. Keep it secret: anybody who can figure out the token has full read/write access to that document set.
 
@@ -105,7 +139,7 @@ Now you can test your token. On a command-line:
 
 This API endpoint will list all the tags on the document set.
 
-## Rules of API requests
+### Rules of API requests
 
 * Requests and responses are always in [JSON](http://json.org).
 * All requests must be authorized. That means they must have an `Authorization` header of `Basic #{base64encode("MYTOKEN:x-auth-token")}`.
