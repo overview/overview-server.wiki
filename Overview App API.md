@@ -91,7 +91,7 @@ GET('/documents?fields=id&q=' + encodeURIComponent(search), function(error, resp
 
 ### View Apps
 
-A standalone app is missing a user interface. You can make your standalone app into a full-fledged web server, but you'll probably need to re-implement search, tags, document lists, and so on.
+A standalone app is missing a user interface. You can make your standalone app into a full-fledged interactive application, but you'll probably end up to re-implementing search, tags, document lists, and so on.
 
 You're probably using Overview because you don't hate the website. Now you can put your program _in_ Overview, like the picture above. Here's a diagram of how the pieces fit together:
 
