@@ -39,13 +39,13 @@ Welcome to the overview-server wiki!
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
 * [[Viewing logs]]
-* [[Deployment Process]]
-* Deployment environment
+* Deployment Process
+  * [[Deployment environment]]
   * [[Tagging Policy]]
-  * [[Design documents]]
 
-## Glossary
+## Design documents
 
+* [[Glossary]]
 * [[Client server protocol]]
 * [[Coding Style]]
 * [[Server Ports]]
