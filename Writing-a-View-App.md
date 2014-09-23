@@ -116,7 +116,7 @@ def show(request):
     )
     r = requests.get(url, auth=(request.GET['apiToken'], 'x-auth-token'))
     documents = r.json()
-    return render(request, 'show.html', { 'documents': documents })
+    return render(request, 'show.html', { 'documents': documents['items'] })
 ```
 
 And change the `body` of your `templates/show.html`:
