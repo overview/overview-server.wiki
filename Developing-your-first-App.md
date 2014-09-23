@@ -85,8 +85,8 @@ buf = io.TextIOWrapper(res, res.headers.get_content_charset())
 # Parse the JSON string into a list of dicts
 data = json.load(buf)
 
-print("Number of documents: %d" % len(data))
-print(data)
+print("Number of documents: %d" % data.pagination.total)
+print(data.items)
 ```
 
 # Run it
