@@ -1,4 +1,4 @@
-Stories that we know of; we believe that we miss most of the work done by our users, because we only know if they tell us :)
+Stories completed using Overview. (Have you used Overview for something? We only know if you tell us :)
 
 ### OverviewProject.org
 
