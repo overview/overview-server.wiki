@@ -8,18 +8,17 @@ Welcome to the overview-server wiki!
 * [[Setting configuration options]]
 
 ## What are we working on?
-* [[News stories]] written with Overview. That we know of (lots of people don't tell us)
+* [[News stories]] written with Overview.
 * [Github issues](https://github.com/overview/overview-server/issues?state=open). This is not the primary issue tracker for the project, but used for third parties to submit and track issues.
 * Weekly Release [[Change Logs]]
 
 ## Developing
 * [[Setting up a development environment]]
 * Writing an App
-  * [[How Apps Work]]
+  * [[Overview App API]]
   * [[Developing your first App]]
   * [[Writing a View App]]
-  * [Overview API](http://docs.overviewproject.apiary.io/)
-* [[Visualization Plugin API]]
+  * [Overview API reference](http://docs.overviewproject.apiary.io/)
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Unit Testing]]
 * Integration Testing
