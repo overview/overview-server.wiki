@@ -33,7 +33,8 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
 3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest.
 4. Extract it somewhere, and open the extracted directory in Finder.
 5. Ctrl-Click or Right-click on `Overview for Mac OS X.command` and select `Open`. When the dialog box asks if you are sure you want to open the application, click on  the `Open` button. From then on, you can start Overview by double-clicking on `Overview for Mac OS X.command`.
-6. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
+6. If you're prompted to install XCode, click "Install". When installation finishes, re-do step 5.
+7. Browse to [http://localhost:9000](http://localhost:9000) and log in as `admin@overviewproject.org` with password `admin@overviewproject.org`.
 
 # Installing on Ubuntu Linux
 
@@ -45,7 +46,7 @@ First, download the latest release of `overview-server-YYYYMMDDRR.zip` from http
 
 Just run this:
 
-    sudo apt-get install openjdk-7-jre-headless postgresql
+    sudo apt-get install openjdk-7-jre-headless postgresql build-essential
     unzip /path/to/overview-server-YYYYMMDDRR.zip
     cd overview-server-YYYYMMDDRR
     ./run
@@ -56,7 +57,7 @@ To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe
 
 ## Without the command-line
 
-1. Using Ubuntu Software Center, install `openjdk-7-jre-headless` and `postgresql`.
+1. Using Ubuntu Software Center, install `openjdk-7-jre-headless`, `postgresql` and `build-essential`.
 1. Move `overview-server-YYYYMMDDRR.zip` somewhere where you know you can find it again.
 1. Right-click on `overview-server-YYYYMMDDRR.zip` and click `Extract here`.
 1. Enter the new `overview-server-YYYYMMDDRR` folder.
