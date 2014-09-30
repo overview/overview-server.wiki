@@ -16,7 +16,8 @@ That last command will take a long time -- maybe an hour as it downloads and com
 1. Install [PostgreSQL](http://www.postgresql.org/). For Mac users we recommend [Postgres.app](http://postgresapp.com/)
 2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
 3. [Install Git](https://help.github.com/articles/set-up-git).
-4. `git clone https://github.com/overview/overview-server.git`
+4. (On Linux) Install build tools: `build-essential` on Ubuntu, `make` and `gcc` on Fedora, etc.
+5. `git clone https://github.com/overview/overview-server.git`
 
 Lost? Here's some guidance for the tricky bits:
 
@@ -53,6 +54,8 @@ Run this in a terminal from the `overview-server` directory:
     ./dev
 
 The first time you launch it, it will take a very long time: it will download all dependencies and compile all source code. Expect to wait 30 minutes on a reasonably fast computer with a decent Internet connection.
+
+On Mac, you may be prompted to install XCode at some point. If you are, click "Install", wait for the install to finish, then run `./dev` again.
 
 You'll be able to tell when it's done because you'll see text like this:
 
