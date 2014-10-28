@@ -1,6 +1,6 @@
 Start with nothing. By the end of this tutorial, you'll have a real app: a program you run on your computer that does something useful.
 
-This App will print a list of documents.
+This program will print a list of documents.
 
 # You
 
@@ -22,7 +22,7 @@ Then upload a document set to Overview. The simplest way is to upload a bunch of
 
 Your app needs three variables to access your document set: the document set ID, a viz ID and an API token.
 
-The easiest way to get all three is through one of the simplest apps there is: the Sample Code app.
+The easiest way to get all three is through one of the simplest apps there is: the Sample Code plugin.
 
 Let's start the app:
 
@@ -37,13 +37,13 @@ npm start
 Invoke it:
 
 1. Browse to [http://localhost:9000/documentsets](http://localhost:9000/documentsets) and open your desired document set.
-2. Click "New Viz..."
+2. Click "New View / Custom..."
 3. Enter "Sample Code" as the name and `http://localhost:9001` as the URL. (The `sample-code-generator` app is running on `localhost:9001`)
-4. Click through the no-SSL warning and click "Create Visualization"
+4. Click through the no-SSL warning and click "Create View"
 
-Now you'll be looking at the "Sample Code" visualization. Scroll down and click on "Python" to load up some Python sample code.
+Now you'll be looking at the "Sample Code" view. Scroll down and click on "Python" to load up some Python sample code.
 
-Copy the source code to a new file, `app.py`. That's it -- your first plugin!
+Copy the source code to a new file, `app.py`. That's it -- your first program!
 
 ```python3
 #!/usr/bin/env python3
@@ -55,7 +55,6 @@ import urllib.request
 # Set up variables
 server = "http://localhost:9000"       # Overview API host
 document_set_id = "8"                  # points to documents
-viz_id = "34359738368"                 # points to App-private data
 api_token = "o1q5v0bzem9mm6ju3xh9a7rb" # password
 
 # URL to list documents
@@ -98,15 +97,15 @@ python app.py
 
 # Change it
 
-This is a real Overview App. You're done! You may want to change this in several ways:
+This is a real Overview program. You're done! You may want to change this in several ways:
 
 * You can call other [Overview API](http://docs.overviewproject.apiary.io/) methods.
-* You can save data on Overview for later retrieval. You can do that with the [Viz](http://docs.overviewproject.apiary.io/reference/vizs), [VizObject](http://docs.overviewproject.apiary.io/reference/vizobjects) and [DocumentVizObject](http://docs.overviewproject.apiary.io/reference/documentvizobjects) APIs.
+* You can save data on Overview for later retrieval. You can do that with the [State](http://docs.overviewproject.apiary.io/reference/state), [StoreObject](http://docs.overviewproject.apiary.io/reference/storeobjects) and [DocumentStoreObject](http://docs.overviewproject.apiary.io/reference/documentstoreobjects) APIs.
 * You can import and export data.
 * You can use other libraries and web services to process your data.
 * You can create a website centred around your data.
-* You can embed that website as a **View App**. See [[Writing a View App]].
+* You can embed that website as a **Plugin**. See [[Writing a Plugin]].
 
 # Run it on production Overview
 
-Go through the same sample-code App steps on production to generate another combination of server, document set ID, viz ID and API token. Plug those into your App and it'll work on production instead of your development machine.
+Go through the same sample-code steps on production to generate another combination of server, document set ID and API token. Plug those into your program and it'll work on production instead of your development machine.
