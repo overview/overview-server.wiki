@@ -17,7 +17,7 @@ Welcome to the overview-server wiki!
 * Writing an App
   * [[Overview App API]]
   * [[Developing your first program]]
-  * [[Writing a View App]]
+  * [[Writing a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Unit Testing]]
