@@ -16,7 +16,8 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb database_staging us-east-1a`
 1. `overview-manage add-instance staging/database/10.x.x.x`
 1. `overview-manage ssh staging database`
-1.  (**Warning** if you're executing this before we upgrade production to PostgreSQL 9.3+, use the already existing `staging-database` volume) On the EC2 Management Console, go to "Snapshots", pick the most recent "[Database] Daily backup" and click "Create volume". Make it "Magnetic" and the same size as the original. (On EC2, it can't be any smaller.) Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `database-staging` instance under `/dev/sdf`.
+1. Install postgres-9.1 according to instructions at http://ubuntuhandbook.org/index.php/2014/02/install-postgresql-ubuntu-14-04/
+1. On the EC2 Management Console, go to "Snapshots", pick the most recent "[Database] Daily backup" and click "Create volume". Make it "Magnetic" and the same size as the original. (On EC2, it can't be any smaller.) Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `database-staging` instance under `/dev/sdf`.
 1. Give the volume a Tag: `Name` `database-staging`.
 1. In the `staging-database` instance: 
 
@@ -32,8 +33,8 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb searchindex_staging us-east-1a`
 1. `overview-manage add-instance staging/searchindex/10.x.x.x`
-1.  (**Warning** if you're executing this before we upgrade production to PostgreSQL 9.3+, use the already existing volume `elasticsearch-staging`) On the EC2 Management Console, go to "Snapshots", pick the most recent _searchindex_ "Daily backup"and click "Create volume". Make it "Magnetic" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `searchindex-staging` instance under `/dev/sdf`.
-1.  (**Warning** if you're executing this before we upgrade production to PostgreSQL 9.3+, use the already existing volumne `apollo-staging`) On the EC2 Management Console, go to "Snapshots", pick the most recent _apollo_ "Daily backup" and click "Create volume". Make it "Magnetic" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `worker-staging` instance under `/dev/sdg`.
+1.  On the EC2 Management Console, go to "Snapshots", pick the most recent _searchindex_ "Daily backup"and click "Create volume". Make it "Magnetic" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `searchindex-staging` instance under `/dev/sdf`.
+1. On the EC2 Management Console, go to "Snapshots", pick the most recent _apollo_ "Daily backup" and click "Create volume". Make it "Magnetic" and the same size as the original. Go to "Volumes", find the new volume (its status will be "Available" or "Loading...", the latter meaning it can be mounted but will initially be a bit slow), and "Attach" it to the `worker-staging` instance under `/dev/sdg`.
 1. `overview-manage ssh staging searchindex` 
 
          sudo mkdir /etc/elasticsearch
