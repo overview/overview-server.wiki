@@ -82,6 +82,10 @@ To test successful import, check:
 - Export xlsx all tags in one column
 - Export xlsx each tag in separate column
 
+### Export Zip Archive
+- Export uploaded document set
+- Export document set with sub-folders
+- Export unsupported document sets 
 
 ### New Tree
 - Create a new tree
