@@ -21,7 +21,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. Give the volume a Tag: `Name` `database-staging`.
 1. In the `staging-database` instance: 
 
-        sudo /etc/init.d/postgresql stop && sudo rm -rf /var/lib/postgresql/* && echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/postgresql && sudo /etc/init.d/postgresql start
+        sudo /etc/init.d/postgresql stop && sudo rm -rf /var/lib/postgresql/* && echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/postgresql && sudo chgrp -R postgres /var/lib/postgres/9.1 && sudo /etc/init.d/postgresql start
 
 1. Still in the instance: 
 
