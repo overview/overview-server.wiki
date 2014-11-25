@@ -18,5 +18,14 @@
 
 # Steps
 
-Ran all these steps on staging/database first, then on production/database.
+I ran all these steps on staging/database first, then on production/database.
 
+```bash
+# We'll need libpq5-dev@9.1, because @9.3 will break
+echo "deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main 9.1" | sudo tee /etc/apt/sources.list.d/pgdg.list
+echo -e "Package: libpq-dev\nPin: version 9.1.*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/libpq-dev
+echo -e "Package: libpq5\nPin: version 9.1.*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/libpq5
+sudo apt-get updatesudo apt-get install postgresql-server-dev-9.1 build-essential # to compile extension
+sudo apt-get install pgxnclient # pgxn installs Postgres extensions
+
+```
