@@ -35,3 +35,50 @@ sudo -u postgres psql overview -c 'CREATE EXTENSION pg_repack'
 ```
 
 ## Step 2: add new volume
+
+1. Create a volume named `database-main`, 500GB SSD
+2. Attach it to the "database" instance, as `/dev/sdg`
+3. Run the following:
+
+```bash
+sudo mkfs.ext4 /dev/xvdg
+echo "/dev/xvdg /var/lib/pgdata-main auto defaults 0 0" | sudo tee -a /etc/fstab
+sudo mkdir /var/lib/pgdata-main
+sudo chown postgres:postgres /var/lib/pgdata-main
+sudo mount /var/lib/pgdata-main
+sudo chown postgres:postgres /var/lib/pgdata-main -R
+```
+
+## Step 3: make it a tablespace
+
+```bash
+sudo -u postgres psql -c "CREATE TABLESPACE main LOCATION '/var/lib/pgdata-main'"
+```
+
+## Step 3: move tables
+
+```bash
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=view --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=api_token --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=play_evolutions --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=file_group --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=uploaded_file --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document_set_creation_job --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=store_object --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document_set --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document_set_user --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=session --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=tree --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=temp_document_set_file --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=search_result --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=tag --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=user --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document_processing_error --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=grouped_file_upload --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=file --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document_search_result --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document_tag --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=node --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=node_document --tablespace=main --moveidx overview
+sudo -u postgres /usr/lib/postgresql/9.1/bin/pg_repack --table=document --tablespace=main --moveidx overview
+```
