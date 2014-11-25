@@ -28,9 +28,12 @@ echo "deb http://apt.postgresql.org/pub/repos/apt/ trusty-pgdg main 9.1" | sudo 
 echo -e "Package: libpq-dev\nPin: version 9.1.*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/libpq-dev
 echo -e "Package: libpq5\nPin: version 9.1.*\nPin-Priority: 1001" | sudo tee /etc/apt/preferences.d/libpq5
 wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test # for GCC 4.8, on Ubuntu Precise
 sudo apt-get update
 sudo apt-get install postgresql-server-dev-9.1 build-essential libedit-dev # to compile extension
 sudo apt-get install pgxnclient # pgxn installs Postgres extensions
+sudo apt-get install gcc-4.8 # on Ubuntu Precise
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 50 # on Ubuntu Precise
 sudo pgxn install pg_repack
 sudo -u postgres psql overview -c 'CREATE EXTENSION pg_repack'
 ```
