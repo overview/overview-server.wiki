@@ -1,7 +1,7 @@
 Stories completed using Overview. (Have you used Overview for something? We only know if you tell us :)
 
 ### OverviewProject.org
-
+* [Another way the Army can deny justice to victims of sexual assault](http://fusion.net/story/25901/another-way-the-army-can-deny-justice-to-victims-of-sexual-assault/) - Alissa Figueroa, Fusion, November 7, 2014
 * [A Losing Battle: How the Army denies veterans justice without anyone knowing](http://interactive.fusion.net/a-losing-battle/) - Alissa Figueroa, Fusion, November 6, 2014
 * [Private memo reveals winding tale involving John McCain, the NRA and ... condors](http://sunlightfoundation.com/blog/2014/09/18/private-memo-reveals-winding-tale-involving-john-mccain-the-nra-and-condors/) - Nancy Watzman, Sunlight Foundation, September 18, 2014
 * [Missouri Swore It Wouldn’t Use A Controversial Execution Drug. It Did.](http://news.stlpublicradio.org/post/missouri-swore-it-wouldn-t-use-controversial-execution-drug-it-did) - Chris McDaniel, St. Louis Public Radio, September 2, 2014
