@@ -19,7 +19,7 @@ Reindexing does _not_ make Overview return any different results (unless the ori
 
 ## How to reindex
 
-### 1. Learn the concepts
+### 1. Learn the concepts (if you want)
 
 You need some ElasticSearch concepts:
 
