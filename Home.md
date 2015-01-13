@@ -38,6 +38,7 @@ Welcome to the overview-server wiki!
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
 * [[Viewing logs]]
+* [[Reindexing documents]]
 * Deployment Process
   * [[Deployment environment]]
   * [[Tagging Policy]]
