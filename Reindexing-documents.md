@@ -47,7 +47,7 @@ For the purposes of this example, we'll use these settings:
 We'll use [curl](http://curl.haxx.se/) to do this from the command line.
 
 ```sh
-curl -XPUT 'http://esserver:9200/documents_v2' -d - <<EOT
+curl -XPUT 'http://esserver:9200/documents_v2' -d @- <<EOT
 {
   "settings": {
     "number_of_shards": 1,
