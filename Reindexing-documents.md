@@ -78,3 +78,30 @@ You should see a response like this:
 ```
 {"ok":true,"acknowledged":true}
 ```
+
+### 3. Run the reindexer (within checked-out Overview source code)
+
+1. Compile it: `./sbt upgradeReindexDocuments:stage`
+2. Run it:
+
+```
+upgrade/reindex-documents/target/universal/stage/bin/reindex-documents \
+  --database-url "postgres://overview:overview@dbserver:9010/overview" \
+  --elasticsearch-url "localhost:9300" \
+  --elasticsearch-cluster "SearchIndex" \
+  --index-name "documents_v2"
+```
+
+This will take a long time. If you cancel it by mistake, run it again to resume.
+
+### 4. Check the aliases have moved
+
+1. Upload a new document set and test that you can search it.
+2. `curl -XGET 'http://esserver:9200/documents_v2/_aliases'` should output a lot of aliases. That's because it's the new main index. One of those aliases should be for the document set you just created.
+3. `curl -XGET 'http://esserver:9200/documents_v1/_aliases'` should output `{"documents_v1":{"aliases":{}}}` That proves that Overview has forgotten about it.
+
+### 5. Delete the old index
+
+When you're ready: `curl -XDELETE 'http://esserver:9200/documents_v1'`
+
+Remember, you're only deleting _derived_ data. If you delete the wrong index by mistake, just run these steps again to rebuild it.
