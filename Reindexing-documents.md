@@ -81,7 +81,7 @@ You should see a response like this:
 
 ### 3. Run the reindexer (within checked-out Overview source code)
 
-1. Compile it: `./sbt upgradeReindexDocuments:stage`
+1. Compile it: `./sbt reindex-documents/stage`
 2. Run it:
 
 ```
