@@ -31,7 +31,7 @@ You need some ElasticSearch concepts:
 
 Overview follows [best practices](http://www.elasticsearch.org/guide/en/elasticsearch/guide/current/index-aliases.html). It uses an index, `documents_v1`, with a mapping. It _writes_ new documents to `documents`, an _alias_ which points to `documents_v1`. When you create a document set with ID `1234`, Overview creates an alias `documents_1234` which also points to `documents_v1`.
 
-Upgrading involves creating a new index -- say, `documents_v2`, within the same cluster -- and pointing all the aliases to it as we fill it with documents from Postgres. Overview will automatically forget about `documents_v1` and start using `documents_v2` exclusively.
+Upgrading involves creating a new index within the same cluster -- say, `documents_v2` -- and pointing all the aliases to it as we fill it with documents from Postgres. Overview will automatically forget about `documents_v1` and start using `documents_v2` exclusively.
 
 For the purposes of this example, we'll use these settings:
 
