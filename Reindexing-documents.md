@@ -92,7 +92,7 @@ upgrade/reindex-documents/target/universal/stage/bin/reindex-documents \
   --index-name "documents_v2"
 ```
 
-This will take a long time. If you cancel it by mistake, run it again to resume.
+This will take a long time. If you cancel it by mistake, run it again to start over.
 
 ### 4. Check the aliases have moved
 
