@@ -15,7 +15,7 @@ You may wish to reindex:
 
 Reindexing can take a few hours, and it will slow down Overview noticeably.
 
-Reindexing does _not_ make Overview return any different results (unless the original data was wrong).
+That's all. In particular, reindexing does _not_ make Overview return incorrect results -- even while it's in progress.
 
 ## How to reindex
 
