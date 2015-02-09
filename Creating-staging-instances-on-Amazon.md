@@ -26,7 +26,7 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. Give the volume a Tag: `Name` `database-staging`.
 1. In the `staging-database` instance: 
 
-        sudo /etc/init.d/postgresql stop && sudo rm -rf /var/lib/postgresql/* && echo '/dev/xvdf1 /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/postgresql && sudo chgrp -R postgres /var/lib/postgresql/9.1 && sudo /etc/init.d/postgresql start
+        sudo /etc/init.d/postgresql stop && sudo rm -rf /var/lib/postgresql/* && echo '/dev/xvdf /var/lib/postgresql auto defaults 0 0' | sudo tee -a /etc/fstab && sudo mount /var/lib/postgresql && sudo chgrp -R postgres /var/lib/postgresql/9.1 && sudo /etc/init.d/postgresql start
 
 1. Still in the instance: 
 
@@ -58,8 +58,6 @@ Rather than create a new database, we can create one from our latest backup. As 
 
 1. `AWS_KEYPAIR_NAME=manage ./create_instance.rb web_staging us-east-1a`
 1. `overview-manage add-instance staging/web/10.x.x.x`
-1. `overview-manage ssh staging web` and then run the following:
-    `sudo /etc/init.d/redis restart && sudo restart overview-web-server`. (This both accepts the SSH key _and_ works around https://www.pivotaltracker.com/story/show/81024770)
 1. Attach the Elastic IP for `staging.overviewproject.org` to the new instance.
 
 ## All together
@@ -67,9 +65,12 @@ Rather than create a new database, we can create one from our latest backup. As 
 1. Run `overview-manage deploy aws-overview-config@[treeish] staging`.
 1. `overview-manage ssh staging database` and `sudo /etc/init.d/postgresql restart` to pick up the new configuration.
 1. Run `overview-manage deploy overview-server@[treeish] staging`
+1. `overview-manage ssh staging web` and then run the following:
+    `sudo /etc/init.d/redis restart && sudo restart overview-web-server`. (This both accepts the SSH key _and_ works around https://www.pivotaltracker.com/story/show/81024770)
 1. Attach the correct AWS "Elastic IP" to the `staging` instance.
 
 And test away, at http://staging.overviewproject.org
+_Note:_ Do not attempt to delete any document sets created on production. Their file content location  is incorrect, and deletion will fail.
 
 ## Differences between `staging` and `production`
 
