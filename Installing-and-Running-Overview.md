@@ -1,6 +1,8 @@
 # *NOTE: THE BELOW INSTRUCTIONS ARE OBSOLETE.*
-To create a local installation, follow the directions for [[Setting up a development Environment]]. 
+Instead, follow the directions for [[Setting up a development Environment]]. 
 
+-----
+-----
 Follow these instructions to get your very own Overview server up and running.
 
 It's a more work (and it's probably slower) than using https://www.overviewproject.org, but it ensures your documents will never leave your own computer.
