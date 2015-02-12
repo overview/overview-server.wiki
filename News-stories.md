@@ -3,7 +3,7 @@ Stories completed using Overview. (Have you used Overview for something? We only
 ### OverviewProject.org
 * [Another way the Army can deny justice to victims of sexual assault](http://fusion.net/story/25901/another-way-the-army-can-deny-justice-to-victims-of-sexual-assault/) - Alissa Figueroa, Fusion, November 7, 2014
 * [A Losing Battle: How the Army denies veterans justice without anyone knowing](http://interactive.fusion.net/a-losing-battle/) - Alissa Figueroa, Fusion, November 6, 2014
-* [The Sweetest Heist](http://globalnews.ca/video/1597440/full-story-the-sweetest-heist) An alleged band of thieves, a black market and a sticky haul worth millions – 16×9 investigates the incredible case of missing maple syrup.  @Carolyn16x9 @FrancescaFionda @DavidWeisz of GlobalNews.ca, October 4, 2014
+* [The Sweetest Heist](http://globalnews.ca/video/1597440/full-story-the-sweetest-heist) @Carolyn16x9 @FrancescaFionda @DavidWeisz of GlobalNews.ca, October 4, 2014
 * [Private memo reveals winding tale involving John McCain, the NRA and ... condors](http://sunlightfoundation.com/blog/2014/09/18/private-memo-reveals-winding-tale-involving-john-mccain-the-nra-and-condors/) - Nancy Watzman, Sunlight Foundation, September 18, 2014
 * [Missouri Swore It Wouldn’t Use A Controversial Execution Drug. It Did.](http://news.stlpublicradio.org/post/missouri-swore-it-wouldn-t-use-controversial-execution-drug-it-did) - Chris McDaniel, St. Louis Public Radio, September 2, 2014
 * [The Brilliance of Louis C.K.'s Emails: He Writes Like a Politician](http://www.theatlantic.com/technology/archive/2014/07/the-brilliance-of-louis-cks-emails-he-writes-like-a-politician/374034/) - Adrienne LaFrance, The Atlantic, July 16, 2014
