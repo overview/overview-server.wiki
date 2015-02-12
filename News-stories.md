@@ -17,6 +17,6 @@ Stories completed using Overview. (Have you used Overview for something? We only
 
 ### Prototype
 
-* [What did private security contractors do in Iraq?](http://overview.ap.org/blog/2012/02/iraq-security-contractors/) Jonathan Stray. February 21, 2012
-* [TPD working through flawed mobile system](http://www.tulsaworld.com/news/article.aspx?subjectid=11&articleid=20120603_11_A1_CUTLIN136616) Tulsa World. June 3, 2012
 * [Ryan Asked for Federal Help as he Championed Cuts](http://bigstory.ap.org/article/ryan-asked-federal-help-he-championed-cuts) Associated Press. October 12, 2012
+* [TPD working through flawed mobile system](http://www.tulsaworld.com/news/article.aspx?subjectid=11&articleid=20120603_11_A1_CUTLIN136616) Tulsa World. June 3, 2012
+* [What did private security contractors do in Iraq?](http://overview.ap.org/blog/2012/02/iraq-security-contractors/) Jonathan Stray. February 21, 2012
