@@ -33,9 +33,9 @@ Rather than create a new database, we can create one from our latest backup. As 
         sudo -u postgres psql overview -c "ALTER USER overview PASSWORD 'overview'"
         # so if there's a security hole in the staging server, it won't expose our database password
 
-        sudo -u postgres psql overview -c "UPDATE file SET contents_location = REPLACE(contents_location, 's3:overview-production-file-contents:', 's3:overview-staging-file-contents:')"
-        sudo -u postgres psql overview -c "UPDATE file SET view_location = REPLACE(view_location, 's3:overview-production-file-view:', 's3:overview-staging-file-view:')"
-        sudo -u postgres psql overview -c "UPDATE page SET data_location = REPLACE(data_location, 's3:overview-production-page-data:', 's3:overview-staging-page-data:')"
+        sudo -u postgres psql overview -c "UPDATE file SET contents_location = REPLACE(contents_location, 's3:overview-production-', 's3:overview-staging-')"
+        sudo -u postgres psql overview -c "UPDATE file SET view_location = REPLACE(view_location, 's3:overview-production-', 's3:overview-staging-')"
+        sudo -u postgres psql overview -c "UPDATE page SET data_location = REPLACE(data_location, 's3:overview-production-', 's3:overview-staging-')"
 
 ## SearchIndex
 
