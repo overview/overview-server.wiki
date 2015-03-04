@@ -4,7 +4,7 @@
 
 ```bash
 sudo apt-get update
-sudo apt-get -q -y install openjdk-7-jre-headless ruby2.0 ruby2.0-dev build-essential git
+sudo apt-get -q -y install openjdk-7-jre-headless ruby2.0 ruby2.0-dev build-essential git haproxy
 
 # Download/install stuff
 wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.4.4.deb
@@ -21,10 +21,19 @@ sudo update-rc.d elasticsearch defaults 95 10
 sudo /etc/init.d/elasticsearch start
 
 # Start Logstash
-# ... set up the configuration files in /etc/logstash ...
 git clone https://github.com/elasticsearch/logstash.git
 cd logstash
 git checkout 1.5
 rake2.0 artifact:deb
-sudo dpkg -i /home/ubuntu/logstash/rakelib/../build/logstash_1.5.0.rc1.1-1_all.deb
+sudo dpkg -i /home/ubuntu/logstash/rakelib/../build/logstash_2.0.0.dev-1_all.deb
+sudo /opt/logstash/bin/plugin install logstash-input-relp
+sudo /opt/logstash/bin/plugin install logstash-output-elasticsearch
+# ... [not documented here] set up the configuration files in /etc/logstash ...
+
+# Start Kibana
+/home/ubuntu/kibana-4.0.0-linux-x64/bin/kibana &
+
+# Start haproxy
+echo 'ENABLED=1' | sudo tee -a /etc/default/haproxy
+echo -e "frontend kibana\n\tbind 0.0.0.0:80\n\tdefault_backend kibana_backend\n\nbackend kibana_backend\n\tserver kibana localhost:5601" | sudo tee -a /etc/haproxy/haproxy.cfg
 ```
