@@ -9,7 +9,9 @@ sudo apt-get -q -y install openjdk-7-jre-headless ruby2.0 ruby2.0-dev build-esse
 # Download/install stuff
 wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.4.4.deb
 wget https://download.elasticsearch.org/kibana/kibana/kibana-4.0.0-linux-x64.tar.gz
-sudo dpkg -i elasticsearch-1.4.4.deb logstash_1.5.0.beta1-1_all.deb
+wget https://download.elasticsearch.org/logstash/logstash/packages/debian/logstash_1.4.2-1-2c0f5a1_all.deb
+wget https://download.elasticsearch.org/logstash/logstash/packages/debian/logstash-contrib_1.4.2-1-efd53ef_all.deb
+sudo dpkg -i elasticsearch-1.4.4.deb logstash_1.5.0.beta1-1_all.deb logstash_1.4.2-1-2c0f5a1_all.deb logstash-contrib_1.4.2-1-efd53ef_all.deb
 
 # Start ElasticSearch (with data on /dev/xvdf)
 sudo mkdir -p /var/lib/elasticsearch
@@ -31,7 +33,9 @@ sudo /opt/logstash/bin/plugin install logstash-output-elasticsearch
 # ... [not documented here] set up the configuration files in /etc/logstash ...
 
 # Start Kibana
-/home/ubuntu/kibana-4.0.0-linux-x64/bin/kibana &
+screen # and then...
+/home/ubuntu/kibana-4.0.0-linux-x64/bin/kibana
+# and then Ctrl+a Ctrl+d
 
 # Start haproxy
 echo 'ENABLED=1' | sudo tee -a /etc/default/haproxy
