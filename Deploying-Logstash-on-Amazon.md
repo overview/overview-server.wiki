@@ -25,7 +25,7 @@ git clone https://github.com/elasticsearch/logstash.git
 cd logstash
 git checkout 1.5
 rake2.0 artifact:deb
-sudo dpkg -i /home/ubuntu/logstash/rakelib/../build/logstash_2.0.0.dev-1_all.deb
+sudo dpkg -i /home/ubuntu/logstash/rakelib/../build/logstash_1.5.0.rc1.1-1_all.deb
 sudo /opt/logstash/bin/plugin install logstash-input-relp
 sudo /opt/logstash/bin/plugin install logstash-output-elasticsearch
 # ... [not documented here] set up the configuration files in /etc/logstash ...
