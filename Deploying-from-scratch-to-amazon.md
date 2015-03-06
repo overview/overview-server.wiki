@@ -1,5 +1,9 @@
 This guide is only for those who are happy with the command-line. It won't include full paths, so you'll need to navigate on your own.
 
+**WARNING** This is obsolete! We have no good way to deploy from scratch. See our staging instructions for a good hint.
+
+What follows is **historical**. It may help you set up the `manage` instance, but it won't get you online.
+
 # Prerequisites
 
 ## Basic stuff
