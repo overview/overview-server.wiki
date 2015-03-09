@@ -2,7 +2,7 @@ You need to be comfortable with command-line tools.
 
 ## For the hasty
 
-1. Install PostgreSQL, a Java Development Kit and Git.
+1. Install PostgreSQL, a Java 8 Development Kit and Git.
 2. `git clone https://github.com/overview/overview-server.git`
 3. `cd overview-server`
 4. `./dev`
@@ -14,7 +14,7 @@ That last command will take a long time -- maybe an hour as it downloads and com
 ### Prerequisites
 
 1. Install [PostgreSQL](http://www.postgresql.org/). For Mac users we recommend [Postgres.app](http://postgresapp.com/)
-2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
+2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 3. [Install Git](https://help.github.com/articles/set-up-git).
 4. (On Linux) Install build tools: `build-essential` on Ubuntu, `make` and `gcc` on Fedora, etc.
 5. `git clone https://github.com/overview/overview-server.git`
@@ -35,9 +35,9 @@ Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting, st
 
 You need to install a JDK to compile Overview's source code. It needs to be Java 7 or higher. (Mac users: don't use Apple's Java version. As of February 2014, Apple only distributes Java 6.)
 
-* On Mac OS X and Windows, install from the [Java SE download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html). The "x64" versions are better for Overview; only install "x32" if you know "x64" won't work.
-* On Ubuntu, `sudo apt-get install openjdk-7-jdk`
-* On Fedora, `su -c "yum install java-1.7.0-openjdk"`
+* On Mac OS X and Windows, install from the [Java SE download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). The "x64" versions are better for Overview; only install "x32" if you know "x64" won't work.
+* On Ubuntu, `sudo apt-get install openjdk-8-jdk`
+* On Fedora, `su -c "yum install java-1.8.0-openjdk"`
 
 #### Installing Git
 
