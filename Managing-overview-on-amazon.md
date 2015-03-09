@@ -38,6 +38,7 @@ But if you're logged into the `database` instance, it's easier (as long as you'r
 1. `edit $SERVER-env.sh`
 1. `aws s3 cp $SERVER-env.sh s3://overview-$ENV-secrets/$SERVER-env.sh`
 1. `overview-manage restart staging` (or `staging/web`, for instance)
+1. ***Important*** `rm $SERVER-env.sh`. ***Do not let our SSL key, API keys or Play application secret get public***
 
 ## Editing service configuration files
 
