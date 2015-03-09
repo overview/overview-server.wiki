@@ -36,7 +36,7 @@ But if you're logged into the `database` instance, it's easier (as long as you'r
 1. Pick `ENV=(production|stagin)`, `SERVER=(worker|frontend)`
 1. `aws s3 cp s3://overview-$ENV-secrets/$SERVER-env.sh .`
 1. `edit $SERVER-env.sh`
-1. `aws s3 cp $SERVER-env.sh s3://overview-$ENV-secrets/$server-env.sh
+1. `aws s3 cp $SERVER-env.sh s3://overview-$ENV-secrets/$SERVER-env.sh`
 1. `overview-manage restart staging` (or `staging/web`, for instance)
 
 ## Editing service configuration files
