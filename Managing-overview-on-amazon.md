@@ -31,32 +31,28 @@ But if you're logged into the `database` instance, it's easier (as long as you'r
 1. Copy/paste all resulting commands back into the same database shell.
 1. `overview-manage restart production`
 
-## Editing configuration files on any instance
+## Editing Overview configuration files
 
-1. Check out `aws-overview-config`
-1. Edit the appropriate file--for instance, `templates/web/root/etc/init/overview-web-server.conf` will map to `/etc/init/overview-web-server.conf` on the `web` instance. Look at `config/config-sample.yml` and `config/secrets-sample.yml` to see which variables are available to you; there are also `database_ip` and `database_url`.
-1. Commit and push the changes
-1. `overview-manage deploy-config ENV.INSTANCE`, e.g., `production.web`
+1. Pick `ENV=(production|stagin)`, `SERVER=(worker|frontend)`
+1. `aws s3 cp s3://overview-$ENV-secrets/$SERVER-env.sh .`
+1. `edit $SERVER-env.sh`
+1. `aws s3 cp $SERVER-env.sh s3://overview-$ENV-secrets/$server-env.sh
+1. `overview-manage restart staging` (or `staging/web`, for instance)
 
-You may overwrite any system file, but you can never delete configuration files through this system. (You'll have to log in to each system manually.)
+## Editing service configuration files
 
-It may be more practical to:
-
-1. SSH to an instance (e.g., `overview-manage ssh production web`)
-1. Edit the config file and then make it take effect--for instance, `sudo restart overview-web-server`
-1. Follow the above steps
-
-This will save you from committing embarrassing typos.
+1. SSH to an instance (e.g., `overview-manage ssh production database`) and edit the configuration file.
+2. Test that your edits work.
+3. Copy your edits into `aws-overview-tools/script/user-data/$SERVER.txt`, which follows [Yaml](http://yaml.org/) format.
 
 ## Deploying a new version
 
-See https://github.com/overview/aws-overview-tools/tree/master/manage
+`overview-manage deploy overview-server@[TAG] staging`
 
-## Checking deployed version
-1. `overview-manage ssh production web`
-2. `ls /opt/overview/frontend`
+Alternatively:
 
-That gives the SHA1 commit that's deployed on web.
+`overview-manage publish overview-server@[TAG] staging`
+`overview-manage restart staging`
 
 ## Updating `overview-manage` on the `manage` instance
 
@@ -70,7 +66,7 @@ It wouldn't be the end of the world if you modified the repository directly on t
 
 Edit `/home/ubuntu/.ssh/authorized_keys`.
 
-After revoking somebody's access, remember that they may still own the private keys on the `manage` instance. Those give access to Overview's GitHub projects (until they're open-source and come from a read-only `https://` URL) and, if the firewall isn't on, the `production` and `staging` instances. So rotate those keys. by editing `/home/ubuntu/.ssh/authorized_keys` on all instances, making them all use a new private key from the `manage` instance. Delete and create a new `manage` key on the EC2 Management Console, too, so future instances will use the new one.
+After revoking somebody's access, remember that they may still own the `manage` SSH private key. That shouldn't be a security concern (anything it can ssh into is firewalled), but better safe than sorry. Rotate those keys by editing `/home/ubuntu/.ssh/authorized_keys` on all instances, making them all use a new private key from the `manage` instance. Delete and create a new `manage` key on the EC2 Management Console, too, so future instances will use the new one.
 
 ## Clearing overview-manage's caches
 (Written for https://www.pivotaltracker.com/n/projects/928628/stories/69190832)
@@ -87,14 +83,4 @@ To wipe it, just attach the volume on the `manage` instance, `mkfs.ext4` it, and
 
 ### `/opt/overview/manage`
 
-This stores git checkouts and compiled code, so that repeated deploys don't need repeated builds.
-
-We use instance storage. (In case of data loss, it would be faster to rebuild Overview than to revive the data.) So unmount `/dev/xvdb`, `mkfs.ext4` it, and mount it.
-
-### `/opt/overview/*` on other instances
-
-`overview-manage` deploys to other servers. You may want to delete some files from there, too.
-
-But that's a dangerous thing. If the servers are running, they're using the code in there. So shut down the servers first.
-
-Also: config files get deployed throughout the other instances. If you're trying for a truly clean setup, it might be quicker to just spin up a new instance.
+This stores bare git repositories. Just `rm -rf /opt/overview/manage`.
