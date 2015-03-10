@@ -65,7 +65,6 @@ These pages or may not be relevant now. Many of them concern early designs for f
   * [[PDF Upload]]
 * [[Transaction model]]
   * [[Deltas]]
-* [[Archictectural Issues]]
 * [[Cross-cutting concerns]]
 * [[June 2012 Design Meeting]]
 * [[User Stories]]
