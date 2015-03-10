@@ -120,23 +120,22 @@ Create a script on your development machine, `overview-manage` (in your `PATH`--
 #!/bin/sh
 
 . ~/.aws/aws-overview-credentials.sh
-MANAGE_SERVER="ubuntu@the-manage-instance-public-DNS-address.amazonaws.com"
 
 if [ "$1" = "ssh" ]; then
   if [ -n "$2" ] && [ -n "$3" ]; then
     IP_ADDRESS_COMMAND="overview-manage status | grep '$2' | grep '$3' | head -n 1 | cut -f 4"
     SSH_COMMAND="ssh \$($IP_ADDRESS_COMMAND)"
-    ssh -t "$MANAGE_SERVER" $SSH_COMMAND
+    ssh -t "$OVERVIEW_MANAGE_HOST" $SSH_COMMAND
   else
-    ssh -t "$MANAGE_SERVER" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login"
+    ssh -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login"
   fi
 elif [ "$1" = "show-logs" ]; then
   IP_ADDRESS=$(overview-manage status 2>/dev/null | grep logstash | head -n1 | cut -f4 | sed 's/\s//g')
   echo "Browse to http://localhost:9292 to browse production _and_ staging server logs"
   set -x
-  ssh -NL "9292:$IP_ADDRESS:80" "$MANAGE_SERVER"
+  ssh -NL "9292:$IP_ADDRESS:80" "$OVERVIEW_MANAGE_HOST"
 else
-  ssh -t "$MANAGE_SERVER" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login /usr/local/bin/overview-manage $@"
+  ssh -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login /usr/local/bin/overview-manage $@"
 fi
 ```
 
@@ -145,6 +144,7 @@ Now, you don't need to run `ssh` directly any more:
 * `overview-manage [COMMAND...]` will SSH in, run `overview-manage` and disconnect. (Try it with, say, `overview-manage status` and `overview-manage deploy production/master`)
 * `overview-manage ssh` will SSH to the `manage` instance. (This is useful if there are build problems.)
 * `overview-manage ssh production web` will SSH through the `manage` instance to the first `production/web` instance. (Use `overview-manage status` to see all instances.)
+* `overview-manage show-logs` will let you browse to http://localhost:9292 to see recent logs.
 
 ### TODO: Setting up Logstash on the `logstash` instance
 
