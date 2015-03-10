@@ -41,7 +41,6 @@ Welcome to the overview-server wiki!
 * [[Viewing logs]]
 * [[Reindexing documents]]
 * Deployment Process
-  * [[Deployment environment]]
   * [[Tagging Policy]]
 
 ## Design documents
