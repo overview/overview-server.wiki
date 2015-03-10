@@ -17,7 +17,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
     1. Click "Next", "Next", "Next"
     1. Uncheck the "Stack Builder" checkbox, then click "Finish"
     1. (If you care, open your "Control Panel", go to "Administrative Tasks", "Services", "Postgresql" and change "Startup Type" to "Manual". Overview needs PostgreSQL to be installed, but it doesn't need it to be running so you can disable it.)
-2. Install Java 7. (It might be installed already; you can check in "Programs" in the Control Panel.)
+2. Install Java 8. (It might be installed already; you can check in "Programs" in the Control Panel.)
     1. Browse to https://www.java.com and click "Free Java Download".
     1. Click "Agree and Start Free Download". When prompted, choose "Run" and "Yes".
     1. Click "Install"
@@ -34,7 +34,7 @@ It's a more work (and it's probably slower) than using https://www.overviewproje
     1. Download the latest version of Postgres.app from http://postgresapp.com/
     2. Install it
     3. Run it once, then exit
-2. Install Java 7 from https://www.java.com/en/download/index.jsp
+2. Install Java 8 from https://www.java.com/en/download/index.jsp
 3. Download the latest release of `overview-server-YYYYMMDDRR.zip` from https://github.com/overview/overview-server/releases/latest.
 4. Extract it somewhere, and open the extracted directory in Finder.
 5. Ctrl-Click or Right-click on `Overview for Mac OS X.command` and select `Open`. When the dialog box asks if you are sure you want to open the application, click on  the `Open` button. From then on, you can start Overview by double-clicking on `Overview for Mac OS X.command`.
@@ -51,7 +51,7 @@ First, download the latest release of `overview-server-YYYYMMDDRR.zip` from http
 
 Just run this:
 
-    sudo apt-get install openjdk-7-jre-headless postgresql build-essential
+    sudo apt-get install openjdk-8-jre-headless postgresql build-essential
     unzip /path/to/overview-server-YYYYMMDDRR.zip
     cd overview-server-YYYYMMDDRR
     ./run
@@ -62,7 +62,7 @@ To quit, press `Ctrl+C` where `./run` is running. Don't worry: your data is safe
 
 ## Without the command-line
 
-1. Using Ubuntu Software Center, install `openjdk-7-jre-headless`, `postgresql` and `build-essential`.
+1. Using Ubuntu Software Center, install `openjdk-8-jre-headless`, `postgresql` and `build-essential`.
 1. Move `overview-server-YYYYMMDDRR.zip` somewhere where you know you can find it again.
 1. Right-click on `overview-server-YYYYMMDDRR.zip` and click `Extract here`.
 1. Enter the new `overview-server-YYYYMMDDRR` folder.
