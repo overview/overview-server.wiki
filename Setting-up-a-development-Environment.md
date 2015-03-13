@@ -36,7 +36,12 @@ Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting, st
 You need to install a JDK to compile Overview's source code. It needs to be Java 8 or higher.
 
 * On Mac OS X and Windows, install from the [Java SE download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). The "x64" versions are better for Overview; only install "x32" if you know "x64" won't work.
-* On Ubuntu, `sudo apt-get install openjdk-8-jdk`
+* On Ubuntu:
+
+           sudo add-apt-repository ppa:openjdk-r/ppa
+           sudo apt-get update
+           sudo apt-get install openjdk-8-jdk
+
 * On Fedora, `su -c "yum install java-1.8.0-openjdk"`
 
 #### Installing Git
