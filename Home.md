@@ -55,6 +55,8 @@ Welcome to the overview-server wiki!
 * [[Internationalization]] (also known as "i18n")
 * [[Developing with the database]]
 * [[Actor Error handling]]
+* Plugins
+  * [[Plugin FAQ]]
 
 ## Page Archive
 
