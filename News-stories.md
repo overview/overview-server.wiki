@@ -1,6 +1,7 @@
 Stories completed using Overview. (Have you used Overview for something? We only know if you tell us :)
 
 ### OverviewProject.org
+* [The Prodigal Daughter‏](https://occrp.org/occrp/en/investigations/3782-the-prodigal-daughter) - Documents over $1 billion in bribes to the daughter of the president of Uzbekistan. Miranda Patrucic, Organized Crime and Corruption Reporting Project, March 23, 2015
 * [Another way the Army can deny justice to victims of sexual assault](http://fusion.net/story/25901/another-way-the-army-can-deny-justice-to-victims-of-sexual-assault/) - Alissa Figueroa, Fusion, November 7, 2014
 * [A Losing Battle: How the Army denies veterans justice without anyone knowing](http://interactive.fusion.net/a-losing-battle/) - Alissa Figueroa, Fusion, November 6, 2014
 * [The Sweetest Heist](http://globalnews.ca/video/1597440/full-story-the-sweetest-heist) @Carolyn16x9 @FrancescaFionda @DavidWeisz of GlobalNews.ca, October 4, 2014
