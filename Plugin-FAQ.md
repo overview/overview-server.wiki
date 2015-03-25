@@ -1,6 +1,8 @@
 ## Why don't plugins use OAuth?
 
-Let's bring Overview's terms into OAuth's language:
+OAuth does not apply here.
+
+Don't believe us? Okay, here's our rationale. First, let's bring Overview's terms into OAuth's language:
 
 * The OAuth *resource owner* is an Overview *user*
 * The OAuth *client* is an Overview *plugin*
@@ -21,5 +23,3 @@ Here's what OAuth would *cost* us:
 
 * Every plugin would need to implement an OAuth client.
 * The user would be prompted to authorize plugins. That's plain annoying: the only way Overview passes a plugin an API token is if Overview is made aware of the URL, and that can only happen if a server administrator or end user has vetted the plugin.
-
-The conclusion is clear, if unintuitive: OAuth does not apply here.
