@@ -14,7 +14,7 @@ Welcome to the overview-server wiki!
 
 ## Developing
 * [[Setting up a development environment]]
-* Writing an App
+* Writing Plugins and Apps
   * [[Overview API Overview]]
   * [[Developing your first program]]
   * [[Writing a Plugin]]
