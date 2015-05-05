@@ -18,6 +18,7 @@ Welcome to the overview-server wiki!
   * [[Overview API Overview]]
   * [[Developing your first program]]
   * [[Writing a Plugin]]
+  * [[Accessing the main page from a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Unit Testing]]
