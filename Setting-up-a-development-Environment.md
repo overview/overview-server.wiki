@@ -90,7 +90,7 @@ You have three options:
 
 When you're developing the workers, you probably won't want to keep them running all the time. So open one terminal and run this:
 
-    ./dev --exclude-servers worker,documentset-worker
+    ./dev --except-servers worker,documentset-worker
 
 Then open a second terminal and run this:
 
