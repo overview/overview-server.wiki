@@ -94,11 +94,11 @@ When you're developing the workers, you probably won't want to keep them running
 
 Then open a second terminal and run this:
 
-    ./dev --only-servers worker,documentset-worker --with-database=false
+    ./dev --only-servers worker,documentset-worker --database=false
 
 Now you can run a compile-run-debug-edit cycle, by using Ctrl+C in the second terminal and leaving the first alone.
 
-(The `--with-database` flag is separate because the runner treats it separately: the database starts first and finishes last.)
+(The `--database` flag is separate because the runner treats it separately: the database starts first and finishes last.)
 
 To run just the database:
 
