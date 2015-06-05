@@ -20,35 +20,13 @@
   ```python
 #!/usr/bin/python
 
-import sys
 import os
 import boto
 import math
-import smtplib
-from email.mime.text import MIMEText
 from subprocess import check_call, CalledProcessError
 from boto.s3.key import Key
 from datetime import datetime
 from filechunkio import FileChunkIO
-
-# Create an email helper we'll use if the backup fails
-def email_error(error_string):
-        from_addr = "admin@overviewproject.org";
-        to_addr = "studip101@gmail.com";
-        msg = MIMEText("The exact error was: " + error_string)
-        msg['subject'] = "Overview Blog Backup failed!";
-        msg['From'] = from_addr;
-        msg['To'] = to_addr;
-
-        SMTP_USERNAME=PUT_SMTP_USERNAME_HERE
-        SMTP_PASSWORD=PUT_SMTP_PASSWORD_HERE
-
-        smtpObj = smtplib.SMTP("email-smtp.us-east-1.amazonaws.com")
-        smtpObj.starttls()
-        smtpObj.login(SMTP_USERNAME, SMTP_PASSWORD)
-        smtpObj.sendmail(from_addr, [to_addr], msg.as_string())
-        smtpObj.quit();
-        sys.exit("encountered an error...emailing it and terminating")
 
 # Create the backup files in tmp.
 # Note: path names aren't portably joined, but who cares.
@@ -58,11 +36,12 @@ wordpress_tar_dst = os.path.normpath(dir + "/../tmp/wordpress-app-with-certs.tar
 sql_dump_dst = os.path.normpath(dir + "/../tmp/db-dump.sql")
 
 try:
-        check_call("sudo mysqldump --user=root --password=b3dZmeaJ9psb bitnami_wordpress > " + sql_dump_dst, shell=True)
+        check_call("sudo mysqldump --user=root --password=PASSWORD_FOR_DB bitnami_wordpress > " + sql_dump_dst, shell=True)
         check_call("tar -cvzf " + wordpress_tar_dst + " " + wordpress_src_glob + "", shell=True)
 
 except CalledProcessError as e:
-        email_error('"{0}" returned with code {1}'.format(e.cmd, e.returncode))
+        print '"{0}" returned with code {1}'.format(e.cmd, e.returncode)
+
 
 # Connect to S3
 s3 = boto.connect_s3()
@@ -70,28 +49,26 @@ bucket = s3.get_bucket('overview-blog')
 
 # Do the S3 uploads, in chunks
 def do_multipart_upload(source_path):
-        try:
-                chunk_size = 52428800
-                source_size = os.stat(source_path).st_size
-                chunk_count = int(math.ceil(source_size / float(chunk_size)))
+        chunk_size = 52428800
+        source_size = os.stat(source_path).st_size
+        chunk_count = int(math.ceil(source_size / float(chunk_size)))
 
-                mp = bucket.initiate_multipart_upload(os.path.basename(source_path))
+        mp = bucket.initiate_multipart_upload(os.path.basename(source_path))
 
-                for i in range(chunk_count):
-                        offset = chunk_size*i
-                        bytes = min(chunk_size, source_size - offset)
-                        with FileChunkIO(source_path, 'r', offset=offset, bytes=bytes) as fp:
-                                mp.upload_part_from_file(fp, part_num=i + 1)
+        for i in range(chunk_count):
+                offset = chunk_size*i
+                bytes = min(chunk_size, source_size - offset)
+                with FileChunkIO(source_path, 'r', offset=offset, bytes=bytes) as fp:
+                        mp.upload_part_from_file(fp, part_num=i + 1)
 
-                mp.complete_upload()
-                return True
-        except:
-                email_error("Problem uploading to s3; check the backup file to debug further.");
+        mp.complete_upload()
+
+        return True
 
 do_multipart_upload(wordpress_tar_dst)
 do_multipart_upload(sql_dump_dst)
   ```
-  Of course, you need to sub in the password for the database where it says `PASSWORD_FOR_DB` above. That password is generated (and can be changed) when you're doing the original bitnami install. For the SMTP username and password, which must also be subbed in, use the values in the credentials.csv file in the s3 "overview-blog" bucket. This file isn't readable with the blog role (i.e. it's not readable to the script above), but, if you have extra permissions, you can sign in and download it through the EC2 Web Console.
+  Of course, you need to sub in the password for the database where it says `PASSWORD_FOR_DB` above.
 
   4. Register the above script as a cronjob:
     1. `crontab -e`
