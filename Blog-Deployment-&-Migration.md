@@ -1,11 +1,13 @@
 # (Re)creating the Blog instance on EC2
-1. Launch an EC2 instance with the pre-made "WordPress powered by Bitnami (HVM)" configuration, which is available on the AWS Marketplace. The instance should be a t2.micro.
+1. Launch an EC2 instance with the pre-made "WordPress powered by Bitnami (HVM)" configuration, which is available on the AWS Marketplace. The instance should be a t2.micro. Copy the initial bitnami randomly-generated password, and optionally change it, so you can sub it in later.
 
 2. Add it to the existing "blog" VPC and Subnet, and give it the "blog" IAM role. Among other things, that IAM role is associated with a policy that grants write access to the "overview-blog" bucket on S3, for backups.
 
-3. If applicable, restore our Wordpress customizations and the blog database. (See below.)
+3. Disable the banner from the bitnami install: https://wiki.bitnami.com/Components/Bitnami_info_page
 
-4. Set up backups to run in the future, as follows:
+4. If applicable, restore our Wordpress customizations and the blog database. (See below.)
+
+5. Set up backups to run in the future, as follows:
   1. SSH into the server, using bitnami's [standard instructions](https://wiki.bitnami.com/Amazon_cloud/Where_can_I_find_my_AWS_Marketplace_credentials%253f).
 
   2. Install modules that the backup script needs, and create the `tmp` directory:
