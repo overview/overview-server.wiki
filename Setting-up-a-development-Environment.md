@@ -1,4 +1,4 @@
-You need to be comfortable with command-line tools.
+You need to be comfortable with command-line tools and setting up environment variables.
 
 ## For the hasty
 
@@ -59,7 +59,11 @@ LibreOffice will help Overview parse several document formats, such as Microsoft
 
 * On Ubuntu, `sudo apt-get install libreoffice`
 * On Fedora, `sudo dnf install libreoffice`
-* On Mac OS X or Windows, download and install the [official version](https://www.libreoffice.org/download/libreoffice-fresh/).
+* On Mac OS X or Windows, download and install the [official version](https://www.libreoffice.org/download/libreoffice-fresh/).  
+  * Find the location of the installed program called `soffice`
+  * Set an environment variable `LIBRE_OFFICE_PATH` to the location of `soffice`. For example: 
+
+``export LIBRE_OFFICE_PATH=/Applications/LibreOffice.app/Contents/MacOS/soffice``
 
 ### <a id="launching" />Launching Overview on your development machine
 
