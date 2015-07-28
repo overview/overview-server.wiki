@@ -2,7 +2,7 @@ You need to be comfortable with command-line tools.
 
 ## For the hasty
 
-1. Install PostgreSQL, a Java 8 Development Kit and Git.
+1. Install PostgreSQL, a Java 8 Development Kit and Git. Optionally, install LibreOffice.
 2. `git clone https://github.com/overview/overview-server.git`
 3. `cd overview-server`
 4. `./dev`
@@ -16,8 +16,9 @@ That last command will take a long time -- maybe an hour as it downloads and com
 1. Install [PostgreSQL](http://www.postgresql.org/). For Mac users we recommend [Postgres.app](http://postgresapp.com/)
 2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 3. [Install Git](https://help.github.com/articles/set-up-git).
-4. (On Linux) Install build tools: `build-essential` on Ubuntu, `make` and `gcc` on Fedora, etc.
-5. `git clone https://github.com/overview/overview-server.git`
+4. (optionally) [Install LibreOffice](https://www.libreoffice.org/download/libreoffice-fresh/).
+5. (On Linux) Install build tools: `build-essential` on Ubuntu, `make` and `gcc` on Fedora, etc.
+6. `git clone https://github.com/overview/overview-server.git`
 
 Lost? Here's some guidance for the tricky bits:
 
