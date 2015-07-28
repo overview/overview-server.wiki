@@ -29,7 +29,7 @@ Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting, st
 * On Windows, we support [EnterpriseDB](http://www.enterprisedb.com/products-services-training/pgdownload#windows) if you install it in the default location.
 * On Mac OS X, we recommend [Postgres.app](http://postgresapp.com/): install it, run it once, shut it down and you'll be done. We also support [HomeBrew installation](https://github.com/mxcl/homebrew/wiki/installation): `brew install postgres`. 
 * On Debian/Ubuntu, `sudo apt-get install postgresql`.
-* On Fedora, `su -c "yum install postgresql-server"`
+* On Fedora, `su -c "dnf install postgresql-server"`
 * On anything else, try the [generic instructions](http://www.postgresql.org/download/). Overview will run if `initdb` and `postgres` are in your `PATH`.
 
 #### Installing Java
@@ -43,15 +43,23 @@ You need to install a JDK to compile Overview's source code. It needs to be Java
            sudo apt-get update
            sudo apt-get install openjdk-8-jdk
 
-* On Fedora, `su -c "yum install java-1.8.0-openjdk"`
+* On Fedora, `su -c "dnf install java-1.8.0-openjdk"`
 
 #### Installing Git
 
 You can follow the directions at https://help.github.com/articles/set-up-git, which provide native apps for Mac OS X and Windows.
 
 * On Ubuntu, `sudo apt-get install git`
-* On Fedora, `su -c "yum install git-core"`
+* On Fedora, `su -c "dnf install git-core"`
 * On Mac OS X or Windows, try the [official install instructions](http://git-scm.com/book/en/Getting-Started-Installing-Git) or the [GitHub install instructions](https://help.github.com/articles/set-up-git) -- whichever is easiest.
+
+#### Installing LibreOffice
+
+LibreOffice will help Overview parse several document formats, such as Microsoft Word `.doc` and `.docx` files.
+
+* On Ubuntu, `sudo apt-get install libreoffice`
+* On Fedora, `sudo dnf install libreoffice`
+* On Mac OS X or Windows, download and install the [official version](https://www.libreoffice.org/download/libreoffice-fresh/).
 
 ### <a id="launching" />Launching Overview on your development machine
 
