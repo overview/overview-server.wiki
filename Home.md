@@ -20,6 +20,7 @@ Welcome to the overview-server wiki!
   * [[Writing a Plugin]]
   * [[Accessing the main page from a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
+  * [[Plugins on Docker]]
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Unit Testing]]
 * Integration Testing
