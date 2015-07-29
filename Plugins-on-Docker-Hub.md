@@ -50,3 +50,15 @@ If the plugin _is_ running, then please excuse our laziness: we guessed at an IP
 * **Mac/Windows**: Find the address by running `boot2docker ip`.
 
 Plug *that* IP address into Overview: that is, `http://[ip address]:3000`.
+
+# Developers: publishing an Overview plugin on Docker Hub
+
+Docker Hub automatically rebuilds each plugin we've registered, so you need only follow these steps once:
+
+1. Add a `Dockerfile` to the project. Also add a `.dockerignore`, which should probably be very similar to `.gitignore`. The `.dockerignore` can save a lot of time when building images.
+2. Run `docker build -t test-app .` to ensure the Dockerfile is correct.
+3. Run `docker run -t -i -p 3000:3000 --name=test-app test-app` (or pick a different port: say, `3005:3000`) and ensure you can use the plugin correctly from within Overview. Make sure you're using the correct IP addresses and ports, as specified above. When you're done testing, kill it with `docker rm -f test-app`.
+4. Commit the Dockerfile and push it to GitHub.
+5. Register the plugin:  From https://registry.hub.docker.com/repos/ go to `Add Repository` -> `Automated Build`. Choose `GitHub` (you're sharing private repositories, right?) and then `Select` the repository you want. Change the `Namespace` to `overview`, and click `Create Repository`.
+6. Wait until the build completes.
+7. Rejoice.
