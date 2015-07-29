@@ -30,7 +30,7 @@ Whew! Now, here are some commands that will prove useful:
 
 Check that you can see Overview at `http://localhost:9000`. If you can't, Overview isn't set up properly; go to [[Setting up a development environment]].
 
-If `localhost` works and the other address we supplied doesn't, that's because we were lazy: we just _guessed_ at the correct address. You'll have to plug in a different address:
+If `localhost` works and the other address we supplied doesn't, that's because we were lazy: we just _guessed_ what the IP address would be, and we guessed wrong. You can find an address like so:
 
 * **Linux**: Find the address by running `ip -o addr show docker0 | cut -d'/' -f1`.
 * **Mac OS**: Find the address by running `ifconfig | grep 'Link\|inet'`. Try out the "inet addr" values whose names start with `vboxnet` first; otherwise, any other address (except `127.0.0.1`) will work.
