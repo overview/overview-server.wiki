@@ -79,6 +79,8 @@ Docker Hub automatically rebuilds each plugin we've registered, so you need only
 10. **Create ecsInstanceRole**: iAM -> `Roles` -> `Create New Role` -> `ecsInstanceRole` and attach the policy `AmazonEC2ContainerServiceforEC2Role`.
 11. **Create ecsServiceRole**: iAM -> `Roles` -> `Create New Role` -> `ecsServiceRole` and attach the policy `AmazonEC2ContainerServiceRole`.
 12. **Launch an instance** as specified at http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html. Use instance type `t2.large`. Ensure the instance has a public IP. Do chose `Advanced Details` to set `ECS_CLUSTER=plugins` as explained in the guide. Choose a `30GB` gp2 volume, tag `Name=plugins`, choose the `plugins` security group. Choose whatever keypair -- we should never need to connect to this instance via SSH.
+13. **Register an elastic IP** for the load balancer.
+14. **Point plugins.overviewdocs.com to the elastic IP**.
 
 ### AWS setup: launching a plugin
 
