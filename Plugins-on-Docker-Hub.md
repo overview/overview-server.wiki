@@ -10,7 +10,7 @@ Is Overview running on your machine now? Great. Here's what you do.
 1. **Install Docker**. The official Docker website has complete installation instructions: https://docs.docker.com/installation/.
 1. **Find a project**. The full list is at https://registry.hub.docker.com/repos/overview/. A project might be named, say, `overview/overview-word-cloud`.
 1. **Open a command prompt**. The Docker instructions tell you how to do it on your operating system.
-1. **Run the project** with a single command: `docker run -d -p --name=overview-word-cloud 3000:3000 overview/overview-word-cloud`.
+1. **Run the project** with a single command: `docker run -d -p --name=overview/overview-word-cloud 3000:3000 overview/overview-word-cloud`.
 1. **Figure out Docker's IP address**. On Linux, you can use `localhost`. On Mac and Windows, it's almost certainly `192.168.59.103`.
 1. **Figure out _your_ IP address** -- anything that _doesn't_ look like `localhost`, `127.x.x.x` or `::1`. Use `172.17.42.1` on Linux and `192.168.59.3` on Mac and Windows.
 1. **Browse to Overview using _your_ IP address** (not `localhost`). For instance, [http://172.17.42.1:9000](http://172.17.42.1:9000)` (Linux) or [http://192.168.59.3:9000](http://192.168.59.3:9000) (Mac and Windows). If that doesn't work, check our troubleshooting section.
@@ -62,3 +62,18 @@ Docker Hub automatically rebuilds each plugin we've registered, so you need only
 5. Register the plugin:  From https://registry.hub.docker.com/repos/ go to `Add Repository` -> `Automated Build`. Choose `GitHub` (you're sharing private repositories, right?) and then `Select` the repository you want. Change the `Namespace` to `overview`, and click `Create Repository`.
 6. Wait until the build completes.
 7. Rejoice.
+
+## Deploying on our AWS account
+
+### AWS setup: one-time setup for all containers
+
+1. **Create a VPC** named `plugins`, at `10.10.0.0/16`.
+2. **Create a subnet** named `plugins`, on VPC `plugins` at `10.10.10.0/24`. Ensure the subnet has a route table with an internet gateway.
+3. Go to AWS web console -> `EC2` -> `Load Balancers` -> `Create Load Balancer`
+4. Name it `plugins` and put it in the `plugins` VPC. (It should _not_ be an "internal load balancer".)
+5. Choose HTTPS (443) to port 80. (This won't point to anything, but we need it to continue.) Choose the `plugins` subnet.
+6. In `Step 2: Assign Security Groups`, create **a new security group** called `plugins` that opens ports `3000-3999` to `0.0.0.0/0`.
+7. Upload the `*.overviewdocs.com` **SSL certificate**: the private key, public certificate, and certificate chain. Name it `STAR.overviewdocs.com`. Use the `Predefined Security Policy` to select a cipher suite.
+8. Leave the `Health Check` defaults. Don't add any `EC2 Instances`. Add a tag, `Name`=`plugins`.
+9. **Create an ECS cluster**. `aws ecs create-cluster --cluster-name plugins`
+10. FIXME finish this
