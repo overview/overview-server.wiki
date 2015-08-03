@@ -72,10 +72,14 @@ Docker Hub automatically rebuilds each plugin we've registered, so you need only
 3. Go to AWS web console -> `EC2` -> `Load Balancers` -> `Create Load Balancer`
 4. Name it `plugins` and put it in the `plugins` VPC. (It should _not_ be an "internal load balancer".)
 5. Choose HTTPS (443) to port 80. (This won't point to anything, but we need it to continue.) Choose the `plugins` subnet.
-6. In `Step 2: Assign Security Groups`, create **a new security group** called `plugins` that opens ports `3000-3999` to `0.0.0.0/0`.
+6. In `Step 2: Assign Security Groups`, create **a new security group** called `plugins` that has _no inbound rules_. (Only the load balancer, which is in the same security group, will be able to access it.)
 7. Upload the `*.overviewdocs.com` **SSL certificate**: the private key, public certificate, and certificate chain. Name it `STAR.overviewdocs.com`. Use the `Predefined Security Policy` to select a cipher suite.
 8. Leave the `Health Check` defaults. Don't add any `EC2 Instances`. Add a tag, `Name`=`plugins`.
 9. **Create an ECS cluster**. `aws ecs create-cluster --cluster-name plugins`
 10. **Create ecsInstanceRole**: iAM -> `Roles` -> `Create New Role` -> `ecsInstanceRole` and attach the policy `AmazonEC2ContainerServiceforEC2Role`.
 11. **Create ecsServiceRole**: iAM -> `Roles` -> `Create New Role` -> `ecsServiceRole` and attach the policy `AmazonEC2ContainerServiceRole`.
 12. **Launch an instance** as specified at http://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_container_instance.html. Use instance type `t2.large`. Do *not* give the instance a public IP. Do chose `Advanced Details` to set `ECS_CLUSTER=plugins` as explained in the guide. Choose a `30GB` gp2 volume, tag `Name=plugins`, choose the `plugins` security group. Choose whatever keypair -- we should never need to connect to this instance via SSH.
+
+### AWS setup: launching a plugin
+
+1. 
