@@ -84,4 +84,9 @@ Docker Hub automatically rebuilds each plugin we've registered, so you need only
 
 ### AWS setup: launching a plugin
 
-1. 
+0. Ensure the plugin is registered on Docker Hub under the `overview` organization.
+1. Clone https://github.com/overview/overview-plugins
+2. Pick a port, by looking in `plugins.txt`
+3. Run `./register.sh [plugin name] [port] [memory]`
+4. Commit and push
+5. Run `./deploy.sh [plugin name]
