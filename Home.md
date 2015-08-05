@@ -40,7 +40,6 @@ Welcome to the overview-server wiki!
 * [[Deploying Logstash on Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
-* [[Deploying a plugin on Amazon]]
 * [[Viewing logs]]
 * [[Reindexing documents]]
 * Deployment Process
