@@ -12,7 +12,7 @@ Is Overview running on your machine now? Great. Here's what you do.
 1. **Open a command prompt**. The Docker instructions tell you how to do it on your operating system.
 1. **Run the project** with a single command: 
 
-         docker run -d -p --name=overview/overview-word-cloud 3000:3000 overview/overview-word-cloud
+         docker run -d -p --name=overview-word-cloud 3000:3000 overview/overview-word-cloud
 
 1. **Figure out Docker's IP address**. On Linux, you can use `localhost`. On Mac and Windows, it's almost certainly `192.168.59.103`.
 1. **Figure out _your_ IP address** -- anything that _doesn't_ look like `localhost`, `127.x.x.x` or `::1`. Use `172.17.42.1` on Linux and `192.168.59.3` on Mac and Windows.
@@ -23,9 +23,9 @@ Is Overview running on your machine now? Great. Here's what you do.
 
 Whew! Now, here are some commands that will prove useful:
 
-* **List running plugins**: run `docker ps`
-* **Read plugin logs**. run `docker logs overview-word-cloud`. To show new log messages as they appear, run `docker logs -f overview-word-cloud`.
-* **Shut down a plugin**. run `docker rm -f overview-word-cloud`
+* **List running plugins**: `docker ps`
+* **Read plugin logs**. `docker logs overview-word-cloud`. To show new log messages as they appear, run `docker logs -f overview-word-cloud`.
+* **Shut down a plugin**. `docker rm -f overview-word-cloud`
 
 ## Troubleshooting
 
