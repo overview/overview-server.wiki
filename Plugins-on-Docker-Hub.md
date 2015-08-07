@@ -10,7 +10,10 @@ Is Overview running on your machine now? Great. Here's what you do.
 1. **Install Docker**. The official Docker website has complete installation instructions: https://docs.docker.com/installation/.
 1. **Find a project**. The full list is at https://registry.hub.docker.com/repos/overview/. A project might be named, say, `overview/overview-word-cloud`.
 1. **Open a command prompt**. The Docker instructions tell you how to do it on your operating system.
-1. **Run the project** with a single command: `docker run -d -p --name=overview/overview-word-cloud 3000:3000 overview/overview-word-cloud`.
+1. **Run the project** with a single command: 
+
+         docker run -d -p --name=overview/overview-word-cloud 3000:3000 overview/overview-word-cloud
+
 1. **Figure out Docker's IP address**. On Linux, you can use `localhost`. On Mac and Windows, it's almost certainly `192.168.59.103`.
 1. **Figure out _your_ IP address** -- anything that _doesn't_ look like `localhost`, `127.x.x.x` or `::1`. Use `172.17.42.1` on Linux and `192.168.59.3` on Mac and Windows.
 1. **Browse to Overview using _your_ IP address** (not `localhost`). For instance, [http://172.17.42.1:9000](http://172.17.42.1:9000)` (Linux) or [http://192.168.59.3:9000](http://192.168.59.3:9000) (Mac and Windows). If that doesn't work, check our troubleshooting section.
