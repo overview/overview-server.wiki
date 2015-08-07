@@ -12,11 +12,11 @@ Is Overview running on your machine now? Great. Here's what you do.
 1. **Open a command prompt**. The Docker instructions tell you how to do it on your operating system.
 1. **Run the project** with a single command: 
 
-         docker run -d -p --name=overview-word-cloud 3000:3000 overview/overview-word-cloud
+         docker run -d -p 3000:3000 --name=overview-word-cloud overview/overview-word-cloud
 
 1. **Figure out Docker's IP address**. On Linux, you can use `localhost`. On Mac and Windows, it's almost certainly `192.168.59.103`.
 1. **Figure out _your_ IP address** -- anything that _doesn't_ look like `localhost`, `127.x.x.x` or `::1`. Use `172.17.42.1` on Linux and `192.168.59.3` on Mac and Windows.
-1. **Browse to Overview using _your_ IP address** (not `localhost`). For instance, [http://172.17.42.1:9000](http://172.17.42.1:9000)` (Linux) or [http://192.168.59.3:9000](http://192.168.59.3:9000) (Mac and Windows). If that doesn't work, check our troubleshooting section.
+1. **Browse to Overview using _your_ IP address** (not `localhost`). For instance, [http://172.17.42.1:9000](http://172.17.42.1:9000) (Linux) or [http://192.168.59.3:9000](http://192.168.59.3:9000) (Mac and Windows). If that doesn't work, check our troubleshooting section.
 1. **Use the plugin**. Open a document set in Overview. Click on `Add view` -> `Custom…`. Enter any name, and choose `http://[Docker IP]:3000`. (That's `http://localhost:3000` on Linux, `http://192.168.59.103:3000` on Mac and Windows.) Click through the SSL warning, then choose `Create Visualization`.
 1. (optional) **Register the plugin**. If you plan on using this visualization a lot, you can set up a shortcut for it. From Overview's main page, go to `Admin` -> `Plugins`. Enter a name and description, and use the Docker URL from the previous step. (That's `http://localhost:3000` on Linux, `http://192.168.59.103:3000` on Mac and Windows.)
 1. **Run more plugins!** You can run lots and lots of plugins at the same time. Just repeat the "Find a project" and "Run the project" commands as above. But instead of `-p 3000:3000`, use `-p 3001:3000`. When you use your plugin in Overview, use `:3001` instead of `:3000` in the plugin URL. (With plugin number three, use `3002:3000` and `:3002`. Et cetera.)
