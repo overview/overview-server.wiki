@@ -60,21 +60,23 @@ The `manage` instance is a critical Amazon EC2 instance ... but the entire syste
 
 ## Spin up the `manage` instance
 
-First, create the instance. Spin up a `t2.micro` with Ubuntu 14.10 -- choose the `us-east-1 + 64-bit + hvm` AMI from https://cloud-images.ubuntu.com/releases/14.10/release/
+First, create the instance. Spin up a `t2.micro` on the `overview` VPC with Ubuntu 15.04 -- choose the `us-east-1 + 64-bit + hvm` AMI from https://cloud-images.ubuntu.com/releases/15.04/release/ (ami-7b6cb610 at time of writing)
 
-Set security group to `manage` (it has just SSH access), and give a `manage` IAM role (which can read/write the `overview-builds` S3 bucket, launch/terminate instances, and create snapshots). There must also be a `build` security group which allows SSH from `manage`.
+Set security group to `manage` (it has just SSH access), and give a `manage` IAM role (which can read/write the `overview-builds` S3 bucket, launch/terminate instances, and create snapshots). Ensure it has a public IP.
+
+There must also be a `build` security group which allows SSH from `manage`.
 
 Run the following:
 
 1. `sudo apt-get update`
 1. `sudo apt-get dist-upgrade`
 1. `sudo apt-get update`
-1. `sudo apt-get install git ruby2.1 awscli`
+1. `sudo apt-get install build-essential git ruby2.1 ruby2.1-dev awscli`
 1. `sudo gem install bundler`
-1. `sudo mkdir -p /opt/overview/config`
-1. `sudo chown ubuntu:ubuntu /opt/overview -R`
+1. `sudo mkdir -p /opt/overview`
+1. `sudo chown ubuntu:ubuntu /opt/overview`
 1. `cd /opt/overview && git clone https://github.com/overview/aws-overview-tools.git`
-1. `cd aws-overview-tools && bundle install --deployment`
+1. `cd aws-overview-tools/manage && bundle install --deployment`
 1. `sudo ln -s /opt/overview/aws-overview-tools/manage/run.sh /usr/local/bin/overview-manage`
 1. `ssh-keygen` and press Enter when prompted for a password
 1. `cat ~/.ssh/id_rsa.pub` and add that as a `manage` keypair in EC2
