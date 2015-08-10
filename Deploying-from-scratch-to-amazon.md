@@ -34,7 +34,7 @@ You need to run `source ~/.aws/aws-overview-credentials.sh` every time you want 
 Treat the `overview` VPC as living documentation. A redux:
 
 1. Create a VPC `overview`, CIDR `10.0.0.0/16`.
-2. Create a subnet `overview`, VPC `overview`, in our availability zone, with CIDR block `10.0.0.0/24`
+2. Create a subnet `overview`, VPC `overview`, in our availability zone, with CIDR block `10.0.0.0/24`, auto-assign public IP.
 3. Create an internet gateway `overview`, attach it to VPC `overview`, and add a route to it for `0.0.0.0/24` on the `overview` default route table.
 4. Add all the appropriate IDs to `aws-overview-tools/script/launch-overview-environment.sh`
 
