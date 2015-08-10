@@ -43,7 +43,7 @@ You need to install a JDK to compile Overview's source code. It needs to be Java
            sudo apt-get update
            sudo apt-get install openjdk-8-jdk
 
-* On Fedora, `su -c "dnf install java-1.8.0-openjdk-devel"`
+* On Fedora, `sudo dnf install java-1.8.0-openjdk-devel`
 
 #### Installing Git
 
