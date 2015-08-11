@@ -159,12 +159,4 @@ Now, you don't need to run `ssh` directly any more:
 
 ### TODO: Setting up Logstash on the `logstash` instance
 
-(Don't do this quite yet: we haven't gotten Logstash installed....)
-
-Logstash will store all logs from all computers: both from staging and production.
-
-1. `wget -O - http://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -`
-1. `sudo apt-add-repository 'deb http://packages.elasticsearch.org/logstash/1.4/debian stable main'`
-1. `sudo apt-add-repository 'deb http://packages.elasticsearch.org/elasticsearch/1.0/debian stable main'`
-1. `sudo apt-get update` (If you run into https://logstash.jira.com/browse/LOGSTASH-2150, delete the `deb-src` lines from `/etc/apt/sources.list`) 
-1. `sudo apt-get install logstash elasticsearch`
+In `aws-overview-tools`, run `script/launch-overview-environment.sh logstash`. This will create a logstash instance.
