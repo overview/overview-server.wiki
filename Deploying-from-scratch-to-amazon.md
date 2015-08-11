@@ -85,6 +85,16 @@ Run the following:
 
 1. `overview-manage build overview-server`. It should complete in 10-15 minutes.
 
+# Creating the `logstash` instance
+
+In `aws-overview-tools`, run `script/launch-overview-environment.sh logstash`. This will create a logstash instance.
+
+Now, back on the `manage` instance, send messages to logstash:
+
+1. `sudo apt-get install rsyslog-relp`
+1. `echo '$ModLoad omrelp' | sudo tee /etc/rsyslog.d/39-logstash.conf` && echo '*.* :omrelp:LOGSTASH_IP:2514' | sudo tee -a /etc/rsyslog.d/39-logstash.conf`, where `LOGSTASH_IP` is the IP address.
+1. `sudo systemctl restart rsyslog`
+
 # Prepare other machines
 
 Now that the `manage` instance is up and running, we can use it to set up other machines. Do this from your local computer, with your local `overview-manage` script that SSHs in to `OVERVIEW_MANAGE_HOST`.
@@ -116,7 +126,8 @@ Our implementation and rationale:
 
 (If these decisions change, update the wiki.)
 
-1. On the `manage` instance, `crontab -e` and add the following line: `0 2 * * * aws ec2 create-snapshot --volume-id VOLUME_ID --description '[database] Daily backup' > /dev/null`, where `VOLUME_ID` looks like `vol-abcd1234`. Add a similar line, also `0 2 * * *`, for `searchindex`.
+1. On the `manage` instance, `crontab -e` and add the following line: `
+`, where `VOLUME_ID` looks like `vol-abcd1234`. Add a similar line, also `0 2 * * *`, for `searchindex`.
 1. Test by running the scripts once, minus the `>/dev/null`, and then looking at the snapshots in EC2. This first snapshot will be very slow; future snapshots tasks will speedy because they use clever diff algorithms.
 
 You can restore from the snapshot in the EC2 Management Console: just highlight the snapshot and click "Create Volume".
@@ -156,7 +167,3 @@ Now, you don't need to run `ssh` directly any more:
 * `overview-manage ssh` will SSH to the `manage` instance. (This is useful if there are build problems.)
 * `overview-manage ssh production web` will SSH through the `manage` instance to the first `production/web` instance. (Use `overview-manage status` to see all instances.)
 * `overview-manage show-logs` will let you browse to http://localhost:9292 to see recent logs.
-
-### TODO: Setting up Logstash on the `logstash` instance
-
-In `aws-overview-tools`, run `script/launch-overview-environment.sh logstash`. This will create a logstash instance.
