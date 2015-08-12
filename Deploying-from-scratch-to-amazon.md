@@ -80,6 +80,14 @@ Run the following:
 1. `sudo ln -s /opt/overview/aws-overview-tools/manage/run.sh /usr/local/bin/overview-manage`
 1. `ssh-keygen` and press Enter when prompted for a password
 1. `cat ~/.ssh/id_rsa.pub` and add that as a `manage` keypair in EC2
+1. Add the following to the `manage` instance:
+
+```
+# https://www.pivotaltracker.com/story/show/101122362
+Host 10.0.0.*
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+```
 
 ## Test that the `manage` instance can build
 
