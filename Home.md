@@ -37,7 +37,6 @@ Welcome to the overview-server wiki!
 ## Deploying Overview
 
 * [[Deploying from scratch to Amazon]]
-* [[Deploying Logstash on Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
 * [[Viewing logs]]
