@@ -95,12 +95,25 @@ Host 10.0.0.*
 
 # Creating the `logstash` instance
 
+## Setting up error emails
+
+Logstash will email us when messages bode badly. It'll send errors to [Amazon SNS](https://aws.amazon.com/sns/) and we developers can subscribe from there.
+
+1. On a dev machine, `aws sns create-topic --name LogstashAlarms` and jot down the `TopicArn` that comes back.
+2. On a dev machine, `aws sns subscribe --topic-arn [ARN] --protocol email --notification-endpoint [your email]`
+3. Click the confirmation link in the email Amazon just sent you
+4. In the AWS iAM web interface, create a policy called `PublishLogstashAlarms` with a statement that allows "publish" to `TopicArn`.
+5. Attach the `PublishLogstashAlarms` policy to the `Logstash` iAM role.
+6. Copy/paste the ARN into `cloud-init/logstash.txt`, in `aws-overview-tools`, where it belongs in the Logstash config file.
+
+## Starting the instance
+
 In `aws-overview-tools`, run `script/launch-overview-environment.sh logstash`. This will create a logstash instance.
 
 Now, back on the `manage` instance, send messages to logstash:
 
 1. `sudo apt-get install rsyslog-relp`
-1. `echo '$ModLoad omrelp' | sudo tee /etc/rsyslog.d/39-logstash.conf` && echo '*.* :omrelp:LOGSTASH_IP:2514' | sudo tee -a /etc/rsyslog.d/39-logstash.conf`, where `LOGSTASH_IP` is the IP address.
+1. `echo '$ModLoad omrelp' | sudo tee /etc/rsyslog.d/39-logstash.conf && echo '*.* :omrelp:LOGSTASH_IP:2514' | sudo tee -a /etc/rsyslog.d/39-logstash.conf`, where `LOGSTASH_IP` is the IP address.
 1. `sudo systemctl restart rsyslog`
 
 # Prepare other machines
