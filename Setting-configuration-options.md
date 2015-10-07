@@ -64,7 +64,6 @@ Here's what the programs are called:
 | `worker` | Downloads documents from DocumentCloud; parses CSV files; clusters document sets. |
 | `documentset-worker` | Processes PDFs; handles searching. |
 | `search-index` | Indexes documents so searching is fast. |
-| `message-broker` | Helps these separate programs send messages to one another. |
 | *`database` | (This one is special, and you can't configure it.) Stores all your data. |
 
 Each of these components (except `database`) is a Java program. So you can set options that Java itself will care about (like `-Xmx`, which says how much memory the program can use), and you can pass properties that Overview will use (`-Doption=value`).
