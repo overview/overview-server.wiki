@@ -22,12 +22,10 @@ Welcome to the overview-server wiki!
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
 * [[Incantations]] -- command line recipes for solving specific problems
-* [[Unit Testing]]
 * Integration Testing
   * [[Integration Testing Brief Overview]]
   * [[Integration Testing Details|Integration Testing]]
   * [[Manual Integration Tests]]
-* [[Creating releases]]
 * [[Git Workflow]]
 
 ## Configuring Overview
@@ -59,6 +57,8 @@ Welcome to the overview-server wiki!
 
 These pages or may not be relevant now. Many of them concern early designs for features.
 
+* [[Creating releases]]
+* [[Unit Testing]]
 * [[Client server protocol]]
 * [[Actor Error handling]]
 * [[Developing with the database]]
