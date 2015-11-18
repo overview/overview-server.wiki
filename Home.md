@@ -52,7 +52,6 @@ Welcome to the overview-server wiki!
 * [[SQL]]
 * [[Security]]
 * [[Internationalization]] (also known as "i18n")
-* [[Developing with the database]]
 * Plugins
   * [[Plugin FAQ]]
 
@@ -62,6 +61,7 @@ These pages or may not be relevant now. Many of them concern early designs for f
 
 * [[Client server protocol]]
 * [[Actor Error handling]]
+* [[Developing with the database]]
 * Features
   * [[Distributed Job Handling]]
   * [[CSV Parsing]]
