@@ -39,6 +39,7 @@ Welcome to the overview-server wiki!
 * [[Creating staging instances on Amazon]]
 * [[Viewing logs]]
 * [[Reindexing documents]]
+* [[Configuring a reverse proxy server]]
 * Deployment Process
   * [[Tagging Policy]]
 
