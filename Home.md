@@ -47,14 +47,12 @@ Welcome to the overview-server wiki!
 ## Design documents
 
 * [[Glossary]]
-* [[Client server protocol]]
 * [[Coding Style]]
 * [[Server Ports]]
 * [[SQL]]
 * [[Security]]
 * [[Internationalization]] (also known as "i18n")
 * [[Developing with the database]]
-* [[Actor Error handling]]
 * Plugins
   * [[Plugin FAQ]]
 
@@ -62,6 +60,8 @@ Welcome to the overview-server wiki!
 
 These pages or may not be relevant now. Many of them concern early designs for features.
 
+* [[Client server protocol]]
+* [[Actor Error handling]]
 * Features
   * [[Distributed Job Handling]]
   * [[CSV Parsing]]
