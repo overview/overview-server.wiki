@@ -21,6 +21,7 @@ Welcome to the overview-server wiki!
   * [[Accessing the main page from a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
+  * [[List of Overview Plugin projects]]
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Manual Integration Tests]]
 * [[Git Workflow]]
