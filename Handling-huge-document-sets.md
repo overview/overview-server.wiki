@@ -1,40 +1,32 @@
-Overview is designed to support document sets that contain hundreds of thousands of documents or more. (Our eventual goal is 10 million.) If you want to handle a large document set, here are some hints.
+Overview is designed to support document sets that contain millions of documents. Here are some tips to make sure it's fast enough.
 
 Before reading these tips, try simply uploading your huge document set. Maybe it will work! If it doesn't, read on....
 
-# How to tweak things
+### Set the maximum number of documents
 
-When we say "set `-Dworker.props.max_documents=200000`" what do we mean? We have a page about that: [[Setting configuration options]]
+Overview limits document-set sizes so it doesn't get overloaded on production. Set `MAX_DOCUMENTS` in your [[Configuration]] if you want more than two million.
 
-# What you can tweak
+### Give Docker more resources
 
-### Setting the maximum number of documents 
+If you're on Windows or Mac, some or all of Overview is running in a virtual machine. A virtual machine restricts the resources Overview can use. See the [overview-local](https://github.com/overview/overview-local) instructions to increase the amount of memory.
 
-Overview runs with a maximum document set size. It will read a CSV file or uploaded PDFs past this size, but all of the documents over this limit will be discarded. Set it with `-Dworker.props.max_documents=200000`, for instance.
+### Increase clustering memory
 
-But that doesn't guarantee that the worker process has enough memory to actually succeed. If you see an `OutOfMemoryError` the console, or a similar message on your failed job within the Overview UI, your document set is too large for the worker process. 
+Overview's Tree view eats up a lot of memory -- the more words in your document set, the more memory. Increase `CLUSTERING_MEMORY` in your [[Configuration]] if the worker outputs `OutOfMemoryError`.
 
-Try increasing the amount of memory the worker can use. For instance, to use a limit of 3GB, set `-Dworker.jvm.Xmx3G=`.
+If you set `CLUSTERING_MEMORY` too high, Overview may munch away at all your system's memory until the kernel kills it. When that happens, you'll see nothing but a graceless `Process killed` message on your console.
 
-In normal operation you would set `max_documents` so that all user document sets are going to be truncated  rather than running out of memory on the worker. This seems to be about 2GB per hundred thousand documents. It does depend on the length of each document, though, so really you can only aim for "most document sets will succeed."
+### Use 64-bit Java
 
-If you want to try your luck getting that huge document set in, set max_documents some huge number and give the worker as much physical memory as you have, minus a half gig or so for the operating system.
-
-If you set `Xmx` too high, Overview may munch away at all your system's memory until the kernel kills it. When that happens, you'll see nothing but a graceless `Process killed` message on your console. Overview should behave equivalently after either `Process killed` or `OutOfMemoryError`, so pick your poison.
-
-### Use 64-bit Java 
-
-Windows users, beware: avoid 32-bit Java if you want to upload tens of thousands of documents. Unfortunately, 32-bit versions of Java don't allow you to increase `Xmx` beyond around 1.5 gigabytes. Make sure you're running a 64-bit version of Java: type `java -version` on the command-line and scan for the key words, "64-bit". If it _doesn't_ say "64-bit" it _isn't_ 64-bit; uninstall Java and install a 64-bit version from [the JDK download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html).
-
-(Note: 64-bit Java won't run on 32-bit machines. Also, avoid Java's automatic installers: they tend to default to a 32-bit version on many 64-bit machines, for [reasons that hopefully don't apply to you](http://java.com/en/download/faq/java_win64bit.xml). That's why we linked to the JDK download page directly.)
+Windows users, beware! Make sure you're running a 64-bit version of Java: type `java -version` on the command-line and scan for the key words, "64-bit". If it _doesn't_ say "64-bit" it _isn't_ 64-bit; uninstall Java and install a 64-bit version from [the JDK download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 
 ### Use CSV upload
 
-CSV upload is the quickest to upload and parse, so try it if you're frustrated by other methods.
+Overview processes CSV data far more quickly than files or DocumentCloud.
 
 ### Avoid swap usage (advanced)
 
-Overview expects memory accesses to be fast. If you set `Xmx` too high and your machine has lots of swap space, those memory accesses may become very slow indeed. Try disabling swap on your machine before uploading: if that causes you to run out of memory, then you're using swap space.
+Overview expects memory accesses to be fast. If you set `CLUSTERING_MEMORY` too high and your machine has lots of swap space, Overview will become thousands of times slower than it should be. Try disabling swap on your machine before uploading.
 
 If you suspect Overview is flowing into your swap space, stop. You're better off walking to a computer store, buying more memory, installing it in your computer and then restarting the clustering job. You'll finish clustering sooner; and you'll get some fresh air, too.
 
