@@ -155,7 +155,7 @@ Our implementation and rationale:
     0 3 * * * for id in $(aws ec2 describe-snapshots --region us-east-1 --output text | grep 'Daily backup' | cut -f7,8 | sort -k 2 | head -n-14 | cut -f1); do aws ec2 delete-snapshot --region us-east-1 --snapshot-id $id; done
     ```
 
-1. Test by running the scripts once, minus the `>/dev/null`, and then looking at the snapshots in EC2. This first snapshot will be very slow; future snapshots tasks will speedy because they use clever diff algorithms.
+1. Test by running the scripts once, minus the `>/dev/null`, and then looking at the snapshots in EC2. (Use `sudo su -` before running them, to wipe out any environment variables that might authenticate you.) This first snapshot will be very slow; future snapshots tasks will speedy because they use clever diff algorithms.
 
 You can restore from the snapshot in the EC2 Management Console: just highlight the snapshot and click "Create Volume".
 
