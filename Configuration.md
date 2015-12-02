@@ -45,5 +45,6 @@ Variable | Default | Meaning
 
 ## Notes
 
-* Our `sbt` test and development environments override some environment variables. You'll have to fiddle with `project/Build.scala`. (Are you sure you know what you're doing? You shouldn't need to change these variables.)
+* `overview-local` overrides some of these defaults -- in particular, `OVERVIEW_MULTI_USER=false` by default.
+* Our `sbt` test and development environments ignore some of these environment variables. If you're having trouble setting them, fiddle with `project/Build.scala`. (Are you sure you know what you're doing? You shouldn't need to change these variables. Tread carefully.)
 * To understand where these variables are read, look at `common/src/main/resources/reference.conf` (shared settings), `worker/src/main/conf/application.conf` (worker settings) and `conf/application.conf` (server settings).
