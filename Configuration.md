@@ -14,7 +14,7 @@ Variable | Default | Meaning
 -------- | ------- | -------
 `APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or any hacker will be able to log in as any user
 `OVERVIEW_MULTI_USER` | `true` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
-`SMTP_HOST`, `SMTP_PORT, `SMTP_SSL`, `SMTP_TLS`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | (unset) | SMTP server settings. If unset, emails will be printed to standard output. Overview uses SMTP for user registration and password reset.
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_SSL`, `SMTP_TLS`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | (unset) | SMTP server settings. If unset, emails will be printed to standard output. Overview uses SMTP for user registration and password reset.
 `GOOGLE_ANALYTICS_ID` | (unset) | If set, use Google Analytics
 `INTERCOM_APP_ID`, `INTERCOM_SECRET_KEY` | (unset) | If set, replace "Contact us" link with a "Talk to us" link that uses [Intercom](https://www.intercom.io/)
 `DOCUMENTCLOUD_URL` | `https://www.documentcloud.org` | If you're running against a custom DocumentCloud server, set this
