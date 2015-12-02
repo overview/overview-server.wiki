@@ -1,4 +1,4 @@
-You need to be comfortable with command-line tools.
+We support Mac OS X, Windows and Linux. You need to be comfortable with command-line tools.
 
 # Starting
 
