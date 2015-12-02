@@ -148,11 +148,11 @@ Our implementation and rationale:
 (If these decisions change, update the wiki.)
 
 1. On the `manage` instance, `crontab -e` and add the following lines, replacing `DATABASE_VOLUME_ID` and `SEARCHINDEX_VOLUME_ID` with the appropriate volume IDs (e.g., `vol-abcd1234`):
-
+    ```
     0 2 * * * aws ec2 create-snapshot --region us-east-1 --volume-id DATABASE_VOLUME_ID --description '[database] Daily backup' > /dev/null
     0 2 * * * aws ec2 create-snapshot --region us-east-1 --volume-id SEARCHINDEX_VOLUME_ID --description '[searchindex] Daily backup' > /dev/null
     0 3 * * * for id in $(aws ec2 describe-snapshots --region us-east-1 --output text | grep 'Daily backup' | cut -f7,8 | sort -k 2 | head -n-14 | cut -f1); do aws ec2 delete-snapshot --region us-east-1 --snapshot-id $id; done
-
+    ````
 1. Test by running the scripts once, minus the `>/dev/null`, and then looking at the snapshots in EC2. This first snapshot will be very slow; future snapshots tasks will speedy because they use clever diff algorithms.
 
 You can restore from the snapshot in the EC2 Management Console: just highlight the snapshot and click "Create Volume".
