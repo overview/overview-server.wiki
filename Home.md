@@ -51,9 +51,9 @@ Welcome to the overview-server wiki!
 * Plugins
   * [[Plugin FAQ]]
 
-## Page Archive
+## Page Graveyard
 
-These pages or may not be relevant now. Many of them concern early designs for features.
+All these documents are obsolete.
 
 * [[Integration Testing Brief Overview]]
 * [[Integration Testing Details|Integration Testing]]
