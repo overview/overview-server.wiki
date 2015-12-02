@@ -28,6 +28,7 @@ Welcome to the overview-server wiki!
 
 ## Configuring Overview
 
+* [[Configuration]]
 * [[Using your own DocumentCloud server]]
 
 ## Deploying Overview
