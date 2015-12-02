@@ -13,7 +13,6 @@ Welcome to the overview-server wiki!
 
 * [[Configuration]]
 * [[Handling huge document sets]]
-* [[Using your own DocumentCloud server]]
 
 ## Developing
 * [[Setting up a development environment]]
