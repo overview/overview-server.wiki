@@ -7,8 +7,7 @@ Welcome to the overview-server wiki!
 
 ## Running Overview on your own computer
 
-* [[Installing and Running Overview]]
-  * Another way is to [[Set up a development environment|Setting up a development environment]]
+* [Installing and Running Overview](https://github.com/overview/overview-local)
 * [[Setting configuration options]]
 
 ## Configuring Overview
