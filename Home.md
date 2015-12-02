@@ -8,9 +8,6 @@ Welcome to the overview-server wiki!
 ## Running Overview on your own computer
 
 * [Installing and Running Overview](https://github.com/overview/overview-local)
-
-## Configuring Overview
-
 * [[Configuration]]
 * [[Handling huge document sets]]
 
