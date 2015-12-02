@@ -1,16 +1,21 @@
 Welcome to the overview-server wiki!
 
+## What are we working on?
+* [[News stories]] written with Overview.
+* Our main [Issue tracker](https://www.pivotaltracker.com/n/projects/928628)
+* If *you* have an issue, add it to our [Github issues](https://github.com/overview/overview-server/issues?state=open)
+
 ## Running Overview on your own computer
 
 * [[Installing and Running Overview]]
-* Another way is to [[Set up a development environment|Setting up a development environment]]
-* [[Handling huge document sets]]
+  * Another way is to [[Set up a development environment|Setting up a development environment]]
 * [[Setting configuration options]]
 
-## What are we working on?
-* [[News stories]] written with Overview.
-* [Github issues](https://github.com/overview/overview-server/issues?state=open). This is not the primary issue tracker for the project, but used for third parties to submit and track issues.
-* Weekly Release [[Change Logs]]
+## Configuring Overview
+
+* [[Configuration]]
+* [[Handling huge document sets]]
+* [[Using your own DocumentCloud server]]
 
 ## Developing
 * [[Setting up a development environment]]
@@ -25,11 +30,6 @@ Welcome to the overview-server wiki!
 * [[Incantations]] -- command line recipes for solving specific problems
 * [[Manual Integration Tests]]
 * [[Git Workflow]]
-
-## Configuring Overview
-
-* [[Configuration]]
-* [[Using your own DocumentCloud server]]
 
 ## Deploying Overview
 
