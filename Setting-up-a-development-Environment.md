@@ -38,7 +38,7 @@ Overview is a hive of servers. Here they are:
 
 `./dev` really runs `docker-compose start; ./sbt worker/run; ./sbt run`. If you're going to fiddle, you should probably run each command in its own console.
 
-## Fiddling with Docker services
+## Hacking Docker services
 
 Run `docker-compose stop` to stop services and `docker-compose pull` to grab new versions from Docker Hub. To see logs, run `docker-compose logs overview-dev-database` (other servers: `overview-dev-searchindex`, `overview-test-searchindex`, `overview-dev-redis`).
 
@@ -52,7 +52,7 @@ To fiddle with the search index, install [elasticsearch-py](https://www.elastic.
 
 To fiddle with Redis, install [redis-cli](http://redis.io) and run `redis -h [IP] -p 9020`. [Redis command reference](http://redis.io/commands)
 
-## Fiddling with the web server
+## Hacking the web server
 
 To run just the web server, run `./sbt run`. It will restart every time you change a file in `app/`, `test/`, or `common/src/main` and then reload.
 
@@ -60,7 +60,7 @@ To run unit tests every time you change a file in `app/` or `test`/, run `./sbt 
 
 Beware: if you run both commands simultaneously, `sbt` will destroy its own files, leading to errors. Train yourself to wait for `./sbt ~test-quick` to finish its work before you refresh the page.
 
-## Fiddling with the worker
+## Hacking the worker
 
 To run just the worker, run `./sbt worker/re-start`. It will restart every time you change a file in `worker/src/main` or `common/src/main`.
 
@@ -68,7 +68,7 @@ To run unit tests every time you change a file in `worker/src` or `common/src/ma
 
 Beware: if you run `worker/re-start` and `; project worker; ~test-quick` simultaneously, `sbt` will destroy its own files, leading to errors. Run one and then the other. Or don't auto-restart the worker; just run `./sbt worker/run` instead.
 
-## Fiddling with common code
+## Hacking common code
 
 To run unit tests every time you change a file in `common/src`, run `./sbt '; project common; ~test-quick'`.
 
@@ -78,13 +78,13 @@ Database migrations are stored in `conf/db/migration`, in alphabetical order. Do
 
 Run pending migrations on your dev database using `./sbt db-evolution-applier/run`. Run them on your test database using `./sbt test-db-evolution-applier/run`.
 
-## Fiddling with CoffeeScript/JavaScript
+## Hacking CoffeeScript/JavaScript
 
 Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-coffee-tests.sh`.
 
 Run `auto/test-coffee.sh` to auto-test all CoffeeScript/JavaScript code any time it changes. The code is in `app/assets/javascripts` and the tests are in `test/assets/javascripts`.
 
-## Writing integration tests
+## Running/writing integration tests
 
 Adding a new feature? Fixing a regression? You should write an integration test. An integration test starts with a fresh install and ends with something the user sees.
 
