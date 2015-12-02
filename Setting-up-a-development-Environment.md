@@ -1,81 +1,18 @@
-You need to be comfortable with command-line tools and setting up environment variables.
+You need to be comfortable with command-line tools.
 
-## For the hasty
+# Starting
 
-1. Install PostgreSQL, a Java 8 Development Kit and Git. Optionally, install LibreOffice.
+1. Install dependencies:
+  * [Docker](https://www.docker.com/) (on Ubuntu, you'll need to `pip install docker-compose` as well)
+  * [Java 8 Development Kit, 64-bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+  * [Git](https://git-scm.com/downloads)
+  * [LibreOffice](https://www.libreoffice.org/download/libreoffice-fresh/)
+  * [Tesseract](https://github.com/tesseract-ocr/tesseract)
 2. `git clone https://github.com/overview/overview-server.git`
 3. `cd overview-server`
 4. `./dev`
 
-That last command will take a long time -- maybe an hour as it downloads and compiles all required components. When the text stops, it's ready.
-
-## Too quick? Let's break it down
-
-### Prerequisites
-
-1. Install [PostgreSQL](http://www.postgresql.org/). For Mac users we recommend [Postgres.app](http://postgresapp.com/)
-2. Install a [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
-3. [Install Git](https://help.github.com/articles/set-up-git).
-4. (optionally) [Install LibreOffice](https://www.libreoffice.org/download/libreoffice-fresh/).
-5. (On Linux) Install build tools: `build-essential` on Ubuntu, `make` and `gcc` on Fedora, etc.
-6. `git clone https://github.com/overview/overview-server.git`
-
-Lost? Here's some guidance for the tricky bits:
-
-#### Installing Postgresql
-
-Install [PostgreSQL](http://www.postgresql.org/). Don't worry about starting, stopping, files or permissions: Overview handles that by running its own instance (on port 9010) in its own directory (`overview-server/database/`).
-
-* On Windows, we support [EnterpriseDB](http://www.enterprisedb.com/products-services-training/pgdownload#windows) if you install it in the default location.
-* On Mac OS X, we recommend [Postgres.app](http://postgresapp.com/): install it, run it once, shut it down and you'll be done. We also support [HomeBrew installation](https://github.com/mxcl/homebrew/wiki/installation): `brew install postgres`. 
-* On Debian/Ubuntu, `sudo apt-get install postgresql`.
-* On Fedora, `su -c "dnf install postgresql-server"`
-* On anything else, try the [generic instructions](http://www.postgresql.org/download/). Overview will run if `initdb` and `postgres` are in your `PATH`.
-
-#### Installing Java
-
-You need to install a JDK to compile Overview's source code. It needs to be Java 8 or higher.
-
-* On Mac OS X and Windows, install from the [Java SE download page](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). The "x64" versions are better for Overview; only install "x32" if you know "x64" won't work.
-* On Ubuntu:
-
-           sudo add-apt-repository ppa:openjdk-r/ppa
-           sudo apt-get update
-           sudo apt-get install openjdk-8-jdk
-
-* On Fedora, `sudo dnf install java-1.8.0-openjdk-devel`
-
-#### Installing Git
-
-You can follow the directions at https://help.github.com/articles/set-up-git, which provide native apps for Mac OS X and Windows.
-
-* On Ubuntu, `sudo apt-get install git`
-* On Fedora, `su -c "dnf install git-core"`
-* On Mac OS X or Windows, try the [official install instructions](http://git-scm.com/book/en/Getting-Started-Installing-Git) or the [GitHub install instructions](https://help.github.com/articles/set-up-git) -- whichever is easiest.
-
-#### Installing LibreOffice
-
-LibreOffice will help Overview parse several document formats, such as Microsoft Word `.doc` and `.docx` files.
-
-* On Ubuntu, `sudo apt-get install libreoffice`
-* On Fedora, `sudo dnf install libreoffice`
-* On Mac OS X or Windows, download and install the [official version](https://www.libreoffice.org/download/libreoffice-fresh/).  
-  * Find the location of the installed program called `soffice`
-  * Set an environment variable `LIBRE_OFFICE_PATH` to the location of `soffice`. For example: 
-
-``export LIBRE_OFFICE_PATH=/Applications/LibreOffice.app/Contents/MacOS/soffice``
-
-### <a id="launching" />Launching Overview on your development machine
-
-Run this in a terminal from the `overview-server` directory:
-
-    ./dev
-
-The first time you launch it, it will take a very long time: it will download all dependencies and compile all source code. Expect to wait 30 minutes on a reasonably fast computer with a decent Internet connection.
-
-On Mac, you may be prompted to install XCode at some point. If you are, click "Install", wait for the install to finish, then run `./dev` again.
-
-You'll be able to tell when it's done because you'll see text like this:
+That last command will take a long time -- maybe an hour as it downloads and compiles components. When the text stops, it's ready. You should see this:
 
 ```
 [overview-server] --- (Running the application from SBT, auto-reloading is enabled) ---
@@ -85,61 +22,75 @@ You'll be able to tell when it's done because you'll see text like this:
 [overview-server] (Server started, use Ctrl+D to stop and go back to the console...)
 ```
 
-Kill everything with Ctrl+C (or, as the message suggests, Ctrl+D).
+Kill everything with Ctrl+C. (Ignore the Ctrl+D suggestion.)
 
-### Creating an Overview user
+# Logging in
 
-You have three options:
+You can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
 
-* Use the default admin login. Email and password are `admin@overviewproject.org`.
-* Register a new user from the main page. When you register, a confirmation "email" will be output on the console where you ran `./dev`. Follow the link in the "email" to complete your registration.
-* Or just run in single-user mode run `./dev -Doverview-server.props.overview.multi_user=false`. (This is the default when running downloadable binaries' `./run`.)
+# Running individual servers
 
-**Deprecation warning** Prior to 2014-01-17, the email and password of the default admin login were `admin@overview-project.org` (with a hyphen). If you never changed the default credentials, the upgrade will change them for you. If you _did_ change the default credentials, the upgrade will have no effect.
+Overview is a hive of servers. Here they are:
 
-## Developing
+* [PostgreSQL](http://www.postgresql.org/), [ElasticSearch](https://www.elastic.co/products/elasticsearch) and [Redis](http://redis.io/): started by `docker-compose`. Read `docker-compose.yml` for details. To configure these, learn about Docker and go nuts.
+* *overview-server*: a [Play](https://playframework.com/) web server that listens on port 9000, with source code in `app/` and unit tests in `test/`. If Play is running while you edit the source code (in `app/`), Play will automatically recompile the next time you load a page.
+* *worker*: a plain Java program, with source code and tests in `worker/`. It won't restart when you edit code.
 
-### Running individual servers
+`./dev` really runs `docker-compose start; ./sbt worker/run; ./sbt run`. If you're going to fiddle, you should probably run each command in its own console.
 
-When you're developing the workers, you probably won't want to keep them running all the time. So open one terminal and run this:
+## Fiddling with Docker services
 
-    ./dev --except-servers worker,documentset-worker
+Run `docker-compose stop` to stop services and `docker-compose pull` to grab new versions from Docker Hub. To see logs, run `docker-compose logs overview-dev-database` (other servers: `overview-dev-searchindex`, `overview-test-searchindex`, `overview-dev-redis`).
 
-Then open a second terminal and run this:
+To "log in" to one of those servers' containers to investigate files, run `docker-compose run overview-dev-searchindex bash`. The container you're looking in will be totally unaware of the running process, but the filesystem may be interesting to you.
 
-    ./dev --only-servers worker,documentset-worker --no-database
+To actually connect to the servers, you'll first need their IP. On Windows/Mac OS X, run `docker-machine ip`. On Linux, use `localhost`.
 
-Now you can run a compile-run-debug-edit cycle, by using Ctrl+C in the second terminal and leaving the first alone.
+To fiddle with the database, run `psql -U overview -h [IP] -p 9010 overview-dev`. [PostgreSQL SQL Documentation](http://www.postgresql.org/docs/9.4/interactive/sql.html)
 
-(The `--no-database` flag is separate because the runner treats it separately: the database starts first and finishes last.)
+To fiddle with the search index, install [elasticsearch-py](https://www.elastic.co/guide/en/elasticsearch/client/python-api/current/index.html) and connect to `IP:9200`. [elasticsearch-dsl manual](http://elasticsearch-dsl.readthedocs.org/en/latest/) [ElasticSearch reference](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)
 
-To run just the database:
+To fiddle with Redis, install [redis-cli](http://redis.io) and run `redis -h [IP] -p 9020`. [Redis command reference](http://redis.io/commands)
 
-    # start the server
-    postgres -D /full/path/to/overview-server/database -k /full/path/to/overview-server/database
+## Fiddling with the web server
 
-    # connect with the client
-    psql -U overview -p 9010 -h localhost overview-dev
+To run just the web server, run `./sbt run`. It will restart every time you change a file in `app/`, `test/`, or `common/src/main` and then reload.
 
-### Developing the web server
+To run unit tests every time you change a file in `app/` or `test`/, run `./sbt ~test-quick`.
 
-The `overview-server` component is special: if you edit files in `app/`, they will be recompiled on the fly the next time you request a page. Read the Play documentation for more details.
+Beware: if you run both commands simultaneously, `sbt` will destroy its own files, leading to errors. Train yourself to wait for `./sbt ~test-quick` to finish its work before you refresh the page.
 
+## Fiddling with the worker
 
-### Testing
+To run just the worker, run `./sbt worker/re-start`. It will restart every time you change a file in `worker/src/main` or `common/src/main`.
 
-Postgres must be running before tests can be run. Run `./dev` first or `./dev --database --except-servers search-index,overview-server,documentset-worker,worker` if you only want the database and Redis up.
+To run unit tests every time you change a file in `worker/src` or `common/src/main`, run `./sbt '; project worker; ~test-quick'`.
 
-* `./sbt test` runs the server tests _and_ sets up the test database (run this first, or try it if you get weird db errors running the other tests)
-* `./sbt all/test` runs all the tests (server, workers)
-* `./sbt {project}/test` runs the tests for subproject `{project}` only.
+Beware: if you run `worker/re-start` and `; project worker; ~test-quick` simultaneously, `sbt` will destroy its own files, leading to errors. Run one and then the other. Or don't auto-restart the worker; just run `./sbt worker/run` instead.
 
-You may test projects while they are running in other terminals. You may run into problems if you run unit tests at the same time as integration tests, as they use the same database.
+## Fiddling with common code
 
-### JavaScript unit-testing
+To run unit tests every time you change a file in `common/src`, run `./sbt '; project common; ~test-quick'`.
 
-If you plan on hacking JavaScript, follow the instructions in `test/assets/javascripts/autotest/README.md`
-### Setup Eclipse
+## Running database migrations
+
+Database migrations are stored in `conf/db/migration`, in alphabetical order. Do not edit them. Instead, add a new file when you want to change the schema.
+
+Run pending migrations on your dev database using `./sbt db-evolution-applier/run`. Run them on your test database using `./sbt test-db-evolution-applier/run`.
+
+## Fiddling with CoffeeScript/JavaScript
+
+Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-coffee-tests.sh`.
+
+Run `auto/test-coffee.sh` to auto-test all CoffeeScript/JavaScript code any time it changes. The code is in `app/assets/javascripts` and the tests are in `test/assets/javascripts`.
+
+## Writing integration tests
+
+Adding a new feature? Fixing a regression? You should write an integration test. An integration test starts with a fresh install and ends with something the user sees.
+
+Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-integration-tests.sh`. Then run `auto/test-integration.sh`.
+
+# Eclipse
 
 * Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
 * The Scala IDE Set Diagnostic tool may recommend increasing memory. See http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse for details. To edit eclipse.ini, right click on the Eclipse icon and select "Show Package Contents". Eclipse.ini is in the Contents/MacOS folder.
@@ -149,6 +100,4 @@ If you plan on hacking JavaScript, follow the instructions in `test/assets/javas
 * Start Eclipse
 * Import `overview-server` as a project, along with the following sub-directories:
   * common
-  * worker-common
-  * documentset-worker
   * worker
