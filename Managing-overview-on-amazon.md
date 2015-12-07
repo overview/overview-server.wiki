@@ -1,6 +1,6 @@
 ## Getting a database shell
 
-1. `overview-manage ssh production database` to log in to the `database` instance
+1. `overview-manage ssh production conglomerate` to log in to the `conglomerate` instance
 1. `sudo -u postgres psql overview`
 
 ## Editing Overview configuration files
@@ -9,12 +9,12 @@
 1. `aws s3 cp s3://overview-$ENV-secrets/$SERVER-env.sh .`
 1. `edit $SERVER-env.sh`
 1. `aws s3 cp $SERVER-env.sh s3://overview-$ENV-secrets/$SERVER-env.sh`
-1. `overview-manage restart staging` (or `staging/web`, for instance)
-1. ***Important*** `rm $SERVER-env.sh`. ***Do not let our SSL key, API keys or Play application secret get public***
+1. `overview-manage restart $ENV`
+1. ***Important*** `rm $SERVER-env.sh`. ***Do not let our SSL key, API keys or Play application secret get public*** 
 
 ## Editing non-Overview configuration files
 
-1. SSH to an instance (e.g., `overview-manage ssh production database`) and edit the configuration file.
+1. SSH to an instance (e.g., `overview-manage ssh production conglomerate`) and edit the configuration file.
 2. Test that your edits work.
 3. Copy your edits into `aws-overview-tools/script/user-data/$SERVER.txt`, which follows [Yaml](http://yaml.org/) format.
 
@@ -24,8 +24,8 @@
 
 Alternatively:
 
-`overview-manage publish overview-server@[TAG] staging`
-`overview-manage restart staging`
+`overview-manage publish overview-server@[TAG] staging` (slow, undetectable to users)
+`overview-manage restart staging` (fast)
 
 ## Updating `overview-manage` on the `manage` instance
 
