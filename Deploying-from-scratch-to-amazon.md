@@ -44,11 +44,11 @@ Treat the `production-web`, `production-worker`, `production-searchindex` and `p
 
 # Machine roles
 
-Treat the `production-web`, `production-worker`, `production-searchindex` and `production-database` IAM roles as living documentation.
+Treat the `production-conglomerate`, `production-worker`, `production-searchindex`, `production-database` IAM roles as living documentation.
 
 # Elastic IP address
 
-Create an Elastic IP address, unassociated, and point the authoritative DNS A record `www.overviewproject.org` to it.
+Create an Elastic IP address, unassociated, and point the authoritative DNS A record `www.overviewdocs.com` to it.
 
 # Secrets on S3
 
@@ -116,20 +116,20 @@ Now, back on the `manage` instance, send messages to logstash:
 1. `echo '$ModLoad omrelp' | sudo tee /etc/rsyslog.d/39-logstash.conf && echo '*.* :omrelp:LOGSTASH_IP:2514' | sudo tee -a /etc/rsyslog.d/39-logstash.conf`, where `LOGSTASH_IP` is the IP address.
 1. `sudo systemctl restart rsyslog`
 
-# Prepare other machines
+# Prepare conglomerate
+
+Overview used to have four machines: `worker`, `web`, `database` and `searchindex`; we squished them all together into a single `conglomerate` instance to save money.
 
 Now that the `manage` instance is up and running, we can use it to set up other machines. Do this from your local computer, with your local `overview-manage` script that SSHs in to `OVERVIEW_MANAGE_HOST`.
 
 1. Verify these are set: the `production-*` security groups; the `production-*` IAM roles; the `overview-production-secrets` S3 bucket (with secrets inside it); the `overview-builds` S3 bucket (with `production.zip` inside it).
 1. Create two volumes on EC2 and tag them `production-database` and `production-searchindex`. At the time of writing, the database was `500gb gp2` and the searchindex one was `300gb gp2`.
 1. Attach each in turn to the `manage` instance, run `mkfs.ext4 /dev/xvdf`, and detach.
-1. On your local computer, check out `aws-overview-config`, ensure your AWS environment variables are set, and run `script/launch-overview-environment production`.
-1. As the script runs, log in to the EC2 console and attach the `production-database` volume to the `production-database` instance as soon as possible.
-1. Ditto for the `production-searchindex` volume and instance.
+1. On your local computer, check out `aws-overview-config`, ensure your AWS environment variables are set, and run `script/launch-conglomerate production`.
 
-### Create the Overview database on the `database` instance
+### Create the Overview database
 
-Within a few minutes you should be able to `overview-manage ssh production database` from your dev machine. Do so.
+Within a few minutes you should be able to `overview-manage ssh production conglomerate` from your dev machine. Do so.
 
 The database directory is empty. We'll create it like this:
 
@@ -192,5 +192,5 @@ Now, you don't need to run `ssh` directly any more:
 
 * `overview-manage [COMMAND...]` will SSH in, run `overview-manage` and disconnect. (Try it with, say, `overview-manage status` and `overview-manage deploy production/master`)
 * `overview-manage ssh` will SSH to the `manage` instance. (This is useful if there are build problems.)
-* `overview-manage ssh production web` will SSH through the `manage` instance to the first `production/web` instance. (Use `overview-manage status` to see all instances.)
+* `overview-manage ssh production conglomerate` will SSH through the `manage` instance to the first `production/conglomerate` instance. (Use `overview-manage status` to see all instances.)
 * `overview-manage show-logs` will let you browse to http://localhost:9292 to see recent logs.
