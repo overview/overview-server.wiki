@@ -25,7 +25,7 @@ Variable | Default | Meaning
 `DATABASE_PASSWORD` | `overview` | PostgreSQL password; set anything if auth method is `trust`
 `DATABASE_SSL` | | If `true`, use SSL
 `DATABASE_SSL_FACTORY` | | If `org.postgresql.ssl.NonValidatingFactory`, don't validate server certificate even if `DATABASE_SSL` is true
-`ES_HOSTS` | `127.0.0.1:9300` | ElasticSearch HTTP servers, as comma-separated `addr:port` pairs. Choose the `9200-9299` range of ports, *not* the `9300-9399` range.
+`ES_HOSTS` | `127.0.0.1:9200` | ElasticSearch HTTP servers, as comma-separated `addr:port` pairs. Choose the `9200-9299` range of ports, *not* the `9300-9399` range.
 `BLOB_STORAGE_FILE_BASE_DIRECTORY` | `./blob-storage` | Where to store files (uploaded files will be written in this folder after they're processed)
 `BLOB_STORAGE_PAGE_DATA_LOCATION` | `file:page-data` | Where to store page images. Use `s3:my-overview-page-data-bucket` for S3
 `BLOB_STORAGE_FILE_CONTENTS_LOCATION` | `file:file-contents` | Where to store original uploaded files after they're processed
