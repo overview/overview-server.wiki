@@ -1,0 +1,51 @@
+All these recipes assume you've set these environment variables:
+
+```
+AWS_ACCESS_KEY=...
+AWS_SECRET_ACCESS_KEY=...
+AWS_KEYPAIR_NAME=...
+AWS_DEFAULT_REGION=us-east-1
+OVERVIEW_MANAGE_HOST=ubuntu@...
+```
+
+We also assume you've set up [overview-manage](https://github.com/overview/overview-server/wiki/Deploying-from-scratch-to-amazon#set-up-shortcuts-on-your-development-machine)
+
+# Deploy on production (on AWS)
+
+```
+git tag deploy-2015-12-10.01
+git push origin deploy-2015-12-10.01
+overview-manage deploy overview-server@deploy-2015-12-10.01 production
+```
+
+# Test on staging first (on AWS)
+
+```
+aws-overview-tools/script/launch-conglomerate.sh staging
+# Grab a coffee. When the script ends, https://staging.overviewdocs.com will respond
+overview-manage deploy overview-server@master staging
+# Grab another coffee.
+# Test. You'll be really fast at this because of all that coffee.
+git tag deploy-2015-12-10.01
+git push origin deploy-2015-12-10.01
+# deploy will be really fast -- it's already built
+overview-manage deploy overview-server@deploy-2015-12-10.01 production
+```
+
+# Release new Docker images
+
+Docker Hub can only release images we've built with `overview-manage`. So you'll probably end up doing one of these two things:
+
+## 1. Release what's on production
+
+```
+overview-manage deploy overview-server@deploy-2015-12-10.01 production
+overview-docker/release deploy-2015-12-10.01
+```
+
+## 2. Release something else
+
+```
+overview-manage build overview-server@a1b2c3f4
+overview-docker/release a1b2c3f4
+```
