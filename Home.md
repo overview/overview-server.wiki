@@ -13,6 +13,7 @@ Welcome to the overview-server wiki!
 
 ## Developing
 * [[Setting up a development environment]]
+* [[Deploying and releasing]]
 * Writing Plugins
   * [[Overview API Overview]]
   * [[Developing your first program]]
