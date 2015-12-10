@@ -13,7 +13,6 @@ Welcome to the overview-server wiki!
 
 ## Developing
 * [[Setting up a development environment]]
-* [[Deploying and releasing]]
 * Writing Plugins
   * [[Overview API Overview]]
   * [[Developing your first program]]
@@ -28,6 +27,7 @@ Welcome to the overview-server wiki!
 
 ## Deploying Overview
 
+* [[Deploying and releasing]] -- everyday commands
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
