@@ -118,7 +118,7 @@ Now, back on the `manage` instance, send messages to logstash:
 
 # Prepare conglomerate
 
-Overview used to have four machines: `worker`, `web`, `database` and `searchindex`; we squished them all together into a single `conglomerate` instance to save money.
+Overview used to have four machines: `worker`, `web`, `database` and `searchindex`; we squished them all together into a single `conglomerate` instance.
 
 Now that the `manage` instance is up and running, we can use it to set up other machines. Do this from your local computer, with your local `overview-manage` script that SSHs in to `OVERVIEW_MANAGE_HOST`.
 
