@@ -24,6 +24,17 @@ That last command will take a long time -- maybe an hour as it downloads and com
 
 Kill everything with Ctrl+C. (Ignore the Ctrl+D suggestion.)
 
+On Windows and Mac, if you see this error
+
+    ERROR: Couldn't connect to Docker daemon - you might need to run `docker-machine start default`.
+
+it means the Docker Virtual Machine -- which we use to run Postgres and Redis -- isn't running, so you need to start it again by running these commands
+
+    docker-machine start default
+    eval "$(docker-machine env default)"
+
+then run `./dev` again.
+
 # Logging in
 
 You can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
