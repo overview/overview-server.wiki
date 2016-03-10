@@ -118,5 +118,5 @@ We encourage you to get started. Browse our [API documentation](http://docs.over
 
 ## Next steps
 
-* [[Developing your first program]]
+* [[Developing your first Overview plugin]]
 * [[Writing a plugin]]
