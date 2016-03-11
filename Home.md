@@ -15,7 +15,7 @@ Welcome to the overview-server wiki!
 * [[Setting up a development environment]]
 * Writing Plugins
   * [[Overview API Overview]]
-  * [[Developing your first program]]
+  * [[Developing your first Overview Plugin]]
   * [[Writing a Plugin]]
   * [[Accessing the main page from a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
