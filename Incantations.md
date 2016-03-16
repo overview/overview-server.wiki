@@ -9,6 +9,12 @@ Afrer running `./dev` to start the development server, run `auto/psql.sh overvie
 ### Really, really clean
 Run the `auto/clean-fully.sh` script. Cleans up "everything SBT ever did."
 
+### Dump a document set, like we do for clustering
+
+First, run `./sbt worker/stage` once.
+
+Then something like: `DATABASE_PORT=9010 DATABASE_NAME=overview-dev worker/target/universal/stage/bin/worker -main com.overviewdocs.clustering.DumpDocuments 1 > dump`
+
 ### Run an integration test
 
 `cd test/integration && mocha --grep PdfUpload`
