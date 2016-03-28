@@ -10,7 +10,12 @@ We support Mac OS X, Windows and Linux. You need to be comfortable with command-
   * [Tesseract](https://github.com/tesseract-ocr/tesseract)
 2. `git clone https://github.com/overview/overview-server.git`
 3. `cd overview-server`
-4. `./dev`
+4. Add the following to your .bashrc file and re-start your shell, or just run these commands
+```
+export DATABASE_PORT=9010
+export DATABASE_NAME=overview-dev
+```
+5. `./dev`
 
 That last command will take a long time -- maybe an hour as it downloads and compiles components. When the text stops, it's ready. You should see this:
 
