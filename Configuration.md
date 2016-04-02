@@ -35,6 +35,7 @@ Variable | Default | Meaning
 `MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
 `LIBRE_OFFICE_PATH` | `soffice` | Location of `soffice` executable (worker only)
 `TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
+`N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
 `MESSAGE_BROKER_HOSTNAME` | `localhost` | Address of worker, accessible to frontend
 `MESSAGE_BROKER_PORT` | `9030` | Port of worker, accessible to frontend
 `MESSAGE_BROKER_CLIENT_HOSTNAME` | `localhost` | Address of frontend, accessible to worker
