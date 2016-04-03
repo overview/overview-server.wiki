@@ -33,7 +33,7 @@ Variable | Default | Meaning
 `CLUSTERING_MEMORY` | `2500m` | Maximum amount of memory to use when building a `Tree`
 `PDF_MEMORY` | `1400m` | Maximum amount of memory to use when processing an uploaded PDF
 `MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
-`LIBRE_OFFICE_PATH` | `soffice` | Location of `soffice` executable (worker only)
+`LIBRE_OFFICE_PATH` | `soffice` | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
 `TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
 `N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
 `MESSAGE_BROKER_HOSTNAME` | `localhost` | Address of worker, accessible to frontend
