@@ -15,7 +15,9 @@ We support Mac OS X, Windows and Linux. You need to be comfortable with command-
 export DATABASE_PORT=9010
 export DATABASE_NAME=overview-dev
 ```
-5. `./dev`
+5. Download the relevant containers
+`docker-compose up`
+6. `./dev`
 
 That last command will take a long time -- maybe an hour as it downloads and compiles components. When the text stops, it's ready. You should see this:
 
