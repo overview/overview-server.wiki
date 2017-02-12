@@ -46,6 +46,12 @@ then run `./dev` again.
 
 You can set the OVERVIEW_MULTI_USER flag to false (see [configuration](https://github.com/overview/overview-server/wiki/Configuration)) to bypass all login and user management. Or you can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
 
+# Getting plugins running
+The development install does not have plugins configured (Word cloud, Entities, etc.) To get these to appear in the Add View menu, you need to do two things:
+
+* Add the plugins in the Admin menu, giving a URL and description for each. For a normal development environment, the url will be `http://localhost:[port]` where port matches the numbers in `plugins.yml` 
+* Then start the plugins running with `docker-compose -f plugins.yml up` 
+
 # Running individual servers
 
 Overview is a hive of servers. Here they are:
@@ -53,6 +59,7 @@ Overview is a hive of servers. Here they are:
 * [PostgreSQL](http://www.postgresql.org/), [ElasticSearch](https://www.elastic.co/products/elasticsearch) and [Redis](http://redis.io/): started by `docker-compose`. Read `docker-compose.yml` for details. To configure these, learn about Docker and go nuts.
 * *overview-server*: a [Play](https://playframework.com/) web server that listens on port 9000, with source code in `app/` and unit tests in `test/`. If Play is running while you edit the source code (in `app/`), Play will automatically recompile the next time you load a page.
 * *worker*: a plain Java program, with source code and tests in `worker/`. It won't restart when you edit code.
+* *plugins*: Each plugin is in fact a [tiny web server](https://github.com/overview/overview-server/wiki/Overview-API-Overview). To start them all, `docker-compose -f plugins.yml up`
 
 `./dev` really runs `docker-compose start; ./sbt worker/run; ./sbt run`. If you're going to fiddle, you should probably run each command in its own console.
 
