@@ -47,9 +47,9 @@ then run `./dev` again.
 You can set the OVERVIEW_MULTI_USER flag to false (see [configuration](https://github.com/overview/overview-server/wiki/Configuration)) to bypass all login and user management. Or you can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
 
 # Getting plugins running
-The development install does not have plugins configured (Word cloud, Entities, etc.) To get these to appear in the Add View menu, you need to do two things:
+A fressh development install does not have plugins configured (Word cloud, Entities, etc.) To get these to appear in the Add View menu, you need to do two things:
 
-* Add the plugins in the Admin menu, giving a URL and description for each. For a normal development environment, the url will be `http://localhost:[port]` where port matches the numbers in `plugins.yml` 
+* Add the plugins from the Admin menu, giving a URL and description for each. For a normal development environment, the url will be `http://localhost:[port]` where port matches the numbers in `plugins.yml` 
 * Then start the plugins running with `docker-compose -f plugins.yml up` 
 
 # Running individual servers
