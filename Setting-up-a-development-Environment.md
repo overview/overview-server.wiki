@@ -44,7 +44,7 @@ then run `./dev` again.
 
 # Logging in
 
-You can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
+You can set the OVERVIEW_MULTI_USER flag to false (see [configuration]) to bypass all login and user management. Or you can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
 
 # Running individual servers
 
