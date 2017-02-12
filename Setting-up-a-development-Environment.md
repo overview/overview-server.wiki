@@ -49,7 +49,7 @@ You can set the OVERVIEW_MULTI_USER flag to false (see [configuration](https://g
 # Getting plugins running
 A fressh development install does not have plugins configured (Word cloud, Entities, etc.) To get these to appear in the Add View menu, you need to do two things:
 
-* Add the plugins from the Admin menu, giving a URL and description for each. For a normal development environment, the url will be `http://localhost:[port]` where port matches the numbers in `plugins.yml` 
+* Add the plugins from the Admin menu, giving a URL and description for each. For a normal development environment, the url will be `http://localhost:[port]` where port matches the numbers in [plugins.yml](https://github.com/overview/overview-server/blob/master/plugins.yml)
 * Then start the plugins running with `docker-compose -f plugins.yml up` 
 
 # Running individual servers
