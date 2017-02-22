@@ -161,6 +161,8 @@ You can restore from the snapshot in the EC2 Management Console: just highlight 
 
 # Set up shortcuts on your development machine
 
+For details on how to use the `overview-manage` command, see [here](https://github.com/overview/aws-overview-tools/tree/master/manage).
+
 You can't SSH directly to the web servers from your development machine, but you can avoid the hassle of remembering IPs.
 
 Create a script on your development machine, `overview-manage` (in your `PATH`--for instance, in `~/bin`), with the following contents:
