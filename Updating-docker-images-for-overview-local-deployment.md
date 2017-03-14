@@ -2,7 +2,7 @@
 
 Getting changes made to [overview-server](https://github.com/overview/overview-server), onto your newly deployed [overview-local](https://github.com/overview/overview-local) instance, means that you have to; update overview-server code, update the Docker images on [Docker Hub](https://hub.docker.com/r/overview), and update your overview-local instance. 
 
-### Updating Overview Server
+### Updating overview-server
 Get new code committed to overview-server, tagged, and rolled into a zip file on AWS using Overview Manage scripts.
 
 ### Updating Docker images
@@ -17,7 +17,7 @@ If you have a never ending cycle of permissions issues (a bit like [this](http:/
 
 If you want to develop plugins for overview there is a more [detailed resource](https://github.com/overview/overview-server/wiki/Plugins-on-Docker-Hub)
 
-### Updating Overview Local instance 
+### Updating overview-local instance 
 
 [Stop, Update and Start](https://github.com/overview/overview-local/blob/master/README.md#upgrading-overview
 ) your overview-local instance, which should pull any changes to the docker images or the overview-local codebase. 
