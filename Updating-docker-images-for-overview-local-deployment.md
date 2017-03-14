@@ -11,7 +11,7 @@ Get new code committed to overview-server, tagged, and rolled into a zip file on
 ### Updating Docker images
 Overview-local relies on a number of [docker images](https://github.com/overview/overview-local/blob/master/update), which are updated from overview-local via [overview-docker](https://github.com/overview/overview-docker). 
 
-`./release master` updates (overview-docker](https://github.com/overview/overview-docker) on GitHub, this will automatically trigger a build of [Overview Base on Docker Hub](https://hub.docker.com/r/overview/overview-base/), which should then trigger an update to all of the dependent [docker images](https://github.com/overview/overview-local/blob/master/update) required by overview-local. 
+`./release master` updates [overview-docker](https://github.com/overview/overview-docker) on GitHub, this will automatically trigger a build of [Overview Base on Docker Hub](https://hub.docker.com/r/overview/overview-base/), which should then trigger an update to all of the dependent [docker images](https://github.com/overview/overview-local/blob/master/update) required by overview-local. 
 
 This should just work. If it doesn't, you can create an account on Docker Hub and make sure your [Docker Hub account has full access](https://docs.docker.com/docker-hub/github/) to overview-docker (through the Overview Project), and your Github has project permissions. Rerunning the release with changes should start a build in Docker Hub.  You can also manually start the Docker Hub builds of the required images, start with Overview Base as all the [other images](https://hub.docker.com/r/overview
 ) should kick off automatically from it.
