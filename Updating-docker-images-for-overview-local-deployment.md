@@ -1,6 +1,9 @@
 ## Dealing with Docker
 
-Getting changes made to [overview-server](https://github.com/overview/overview-server), onto your newly deployed [overview-local](https://github.com/overview/overview-local) instance, means that you have to; update overview-server code, update the Docker images on [Docker Hub](https://hub.docker.com/r/overview), and update your overview-local instance. 
+Getting changes made to [overview-server](https://github.com/overview/overview-server), onto your newly deployed [overview-local](https://github.com/overview/overview-local) instance, means that you have to; 
+1. update overview-server code, 
+2. update the Docker images on [Docker Hub](https://hub.docker.com/r/overview), 
+3. update your overview-local instance. 
 
 ### Updating overview-server
 Get new code committed to overview-server, tagged, and rolled into a zip file on AWS using Overview Manage scripts.
