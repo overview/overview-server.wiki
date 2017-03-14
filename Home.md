@@ -27,15 +27,21 @@ Welcome to the overview-server wiki!
 
 ## Deploying Overview
 
+Most deployments are though the Dockerized overview-local. 
+* [Installing and Running Overview](https://github.com/overview/overview-local)
+* How to [update overview-local container images](https://github.com/overview/overview-server/wiki/Updating-docker-images-for-overview-local-deployment) after making changes to the source in overview-server.
+* Deployment [[Tagging Policy]]
+
+Some other useful things you may want to do
+* [[Reindexing documents]]
+* [[Configuring a reverse proxy server]]
+
+We also have a legacy AWS deployment system based on a series of scripts. You almost certainly will not use this.
 * [[Deploying and releasing]] -- everyday commands
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
 * [[Creating staging instances on Amazon]]
 * [[Viewing logs]]
-* [[Reindexing documents]]
-* [[Configuring a reverse proxy server]]
-* Deployment Process
-  * [[Tagging Policy]]
 
 ## Design documents
 
