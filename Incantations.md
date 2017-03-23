@@ -5,7 +5,9 @@ Afrer running `./dev` to start the development server, run `auto/psql.sh overvie
 
 ### Run only specific tests
 `./sbt "test-only *DocumentSetFileControllerSpec"`
+
 This will work for the main server (aka overview-web). To do this for another project, e.g. worker, common, do
+
 `./sbt "; project common; test-only *ContentDispositionSpec"`
 
 [More](https://github.com/overview/overview-server/wiki/Setting-up-a-development-Environment#hacking-the-worker).
