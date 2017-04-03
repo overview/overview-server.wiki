@@ -40,6 +40,5 @@ You should see how many conversions we've had recently, and whether they've been
 ### Turn tooltips back on for a particular use
 `UPDATE "user" SET tree_tooltips_enabled = TRUE WHERE email = 'user@useremail.com';`
 
-### How many release build downloads from github?
-https://api.github.com/repos/overview/overview-server/releases
+
  
