@@ -19,6 +19,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [[Plugins on Docker Hub]]
   * [[List of Overview Plugin projects]]
 * [[Incantations]] -- command line recipes for solving specific problems
+* [[Useful SQL queries]]
 * [[Manual Integration Tests]]
 * [[Git Workflow]]
 
@@ -28,6 +29,7 @@ Most deployments are though the Dockerized overview-local.
 * [Installing and Running Overview](https://github.com/overview/overview-local)
 * How to [update overview-local container images](https://github.com/overview/overview-server/wiki/Updating-docker-images-for-overview-local-deployment) after making changes to the source in overview-server.
 * Deployment [[Tagging Policy]]
+
 
 Some other useful things you may want to do
 * [[Reindexing documents]]
@@ -45,8 +47,6 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 * [[Glossary]]
 * [[Coding Style]]
 * [[Server Ports]]
-* [[SQL]]
-* [[Security]]
 * [[Internationalization]] (also known as "i18n")
 * Plugins
   * [[Plugin FAQ]]
