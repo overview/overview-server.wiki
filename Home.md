@@ -2,11 +2,6 @@ Welcome to the overview-server wiki!
 
 For user documentation, please see the [Overview blog](https://blog.overviewdocs.com/)
 
-## What are we working on?
-
-* Our main [Issue tracker](https://www.pivotaltracker.com/n/projects/928628)
-* If *you* have an issue, add it to our [Github issues](https://github.com/overview/overview-server/issues?state=open)
-
 ## Running Overview on your own computer
 
 * [Installing and Running Overview](https://github.com/overview/overview-local)
