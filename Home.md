@@ -1,7 +1,9 @@
 Welcome to the overview-server wiki!
 
+For user documentation, please see the [Overview blog](https://blog.overviewdocs.com/)
+
 ## What are we working on?
-* [[News stories]] written with Overview.
+
 * Our main [Issue tracker](https://www.pivotaltracker.com/n/projects/928628)
 * If *you* have an issue, add it to our [Github issues](https://github.com/overview/overview-server/issues?state=open)
 
@@ -54,24 +56,3 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 * Plugins
   * [[Plugin FAQ]]
 
-## Page Graveyard
-
-All these documents are obsolete.
-
-* [[Integration Testing Brief Overview]]
-* [[Integration Testing Details|Integration Testing]]
-* [[Creating releases]]
-* [[Unit Testing]]
-* [[Client server protocol]]
-* [[Actor Error handling]]
-* [[Developing with the database]]
-* Features
-  * [[Distributed Job Handling]]
-  * [[CSV Parsing]]
-  * [[PDF Upload]]
-* [[Transaction model]]
-  * [[Deltas]]
-* [[Cross-cutting concerns]]
-* [[June 2012 Design Meeting]]
-* [[User Stories]]
-* [[Asset management]]
