@@ -19,7 +19,7 @@ export DATABASE_NAME=overview-dev
 `docker-compose up`
 6. `./dev`
 
-That last command will take a long time -- maybe an hour as it downloads and compiles components. When the text stops, it's ready. You should see this:
+That last command will take a long time the first time you run it -- maybe an hour -- as it downloads and compiles components. When the text stops, it's ready. You should see this:
 
 ```
 [overview-server] --- (Running the application from SBT, auto-reloading is enabled) ---
