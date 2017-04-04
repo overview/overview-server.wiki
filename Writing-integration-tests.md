@@ -162,6 +162,46 @@ You can "chain" promises together to ensure things happen in a certain order. Fo
 
 Don't you like how CoffeeScript indentation helps out with the dots? It's exactly as if the whitespace weren't there.
 
+## MYO helper functions
+
+We like our tests to be readable, which sometimes requires the definition of nicely named helper functions. In order for the helper functions to work in the promise chains, they need to be added with `testMethods.usingPromiseChainMethods` (support/testMethods)
+  
+    testMethods = require('../support/testMethods')
+
+    describe 'Test a feature', ->
+      testMethods.usingPromiseChainMethods
+        doSomeComplexAction: ->
+          @    # refers to the browser that calls the method
+            .get(SomeUrl)
+            # do the steps needed for the complex action
+
+      it 'should test a feature', ->
+        @userBrowser
+          .doSomeComplexAction()
+          # rest of the test
+
+## Promise tricks
+
+If your test needs actions to be executed in two browsers, you need to combine the promises:
+
+Sequentially:
+
+    @userBrowser
+        .doSomething()
+        .then(=> @adminBrowser.doSomethingAsAdmin())
+      
+Note that the return value of the `then` is an `@adminBrowser` promise, so any subsequent actions added in the chain will be run as `@adminBrowser`, not `@userBrowser`. To avoid confusion, it is best to not switch browsers except at the end of a promise chain.
+
+In parallel: The [Q library](https://github.com/kriskowal/q) has many ways to create promises, including `Q.all`
+
+    Q = require('q')
+
+    Q.all([
+      @userBrowser.doSomething()
+      @adminBrowser.doSomethingAsAdmin()
+    ])
+
+
 ## WebDriver
 
 The main help class is `browser` (`lib/browser.coffee`). A browser provides an interface to promise-generating methods that are standard to [WD.js](https://github.com/admc/wd) (and Selenium).
