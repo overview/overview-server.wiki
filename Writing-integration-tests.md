@@ -164,7 +164,34 @@ Don't you like how CoffeeScript indentation helps out with the dots? It's exactl
 
 ## WebDriver
 
-Let's add a web browser. We use [WD.js](https://github.com/admc/wd).
+The main help class is `browser` (`lib/browser.coffee`). A browser provides an interface to promise-generating methods that are standard to [WD.js](https://github.com/admc/wd) (and Selenium).
+
+    require('../lib/browser')
+
+    # Other test setup here
+    before -> @myBrowser = browser.create()  # We start a Firefox browser
+    after -> @myBrowser.quit() # Kill the browser after tests
+
+    it 'should do browser stuff', ->
+      @myBrowser
+        .get(SomeUrl)
+        .waitForElementByCss('.some-button') # Use wait for non-instantaneous effects
+        .click()
+        .waitForElementByCss('.something-appearing-after-click').should.eventually.exist # Chai asserters
+
+Rather than using `waitForElementByCss` and its relatives, try our helper functions `elementBy` and `waitForElementBy`.
+
+    @myBrowser
+      .get(SomeUrl)
+      .waitForElementBy(tag: 'a', contains: 'click me', visible: true)
+      .click()
+
+Both methods take the same arguments, and `waitForElement` can be given an additional timeout parameter.
+There arguments you can use are: name, value, class, className, contains, tag, visible (true by default). To specify a timeout use the form:
+
+     @myBrowser.waitForElementBy({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
+
+Look in the source for other functions that may be useful (like, `listenForJqueryAjaxComplete`/`waitForJqueryAjaxComplete`).
 
 Here's a complete test file:
 
@@ -193,13 +220,14 @@ describe 'google.com', ->
       .should.eventually.be.fulfilled
 ```
 
-There are _lots_ of subtleties:
+There's lots to see here:
 
 * `before()`, `after()` and `beforeEach()` all operate on promises.
 * There are lots of new methods on the `@browser` promise: `elementByCss()`, `waitForElementByXPath()`, `get()`, and so forth. Here's the [wd.js API](https://github.com/admc/wd/blob/master/doc/api.md).
 * The `it` (test) code operates on the `@browser` promise. That should raise warning bells: don't we need the promise returned from `.get()` in `beforeEach()`? No. We don't need it, because the _value_ of all the promises in the promise chain is identical: each value is a handle on the web browser. We only care about the _timing_; and we know that the promise in `beforeEach()` is resolved before the `it` code begins, so the timing is fine. We could have stored a separate `@browser1` promise in `beforeEach()`, but that would be excessive, since we know that `@browser` and `@browser1` would hold the exact same value when we reach the `it` code.
 * `@browser.quit()` is important: it lets future tests re-use the browser.
 * We use [PhantomJS](http://phantomjs.org/) as our default browser.
+
 
 ## Custom methods
 
@@ -240,43 +268,28 @@ describe 'Login', ->
 
 If your method is going to be useful in the entire unit test suite, consider adding it to `lib/browser.coffee`.
 
-
-## browser
-
-The main help class is `browser` (`lib/browser.coffee`). A browser provides an interface to promise-generating methods that are standard to wd.js (and Selenium).
-
-    require('../lib/browser')
-
-
-    # Other test setup here
-    before -> @myBrowser = browser.create()  # We start a Firefox browser
-    after -> @myBrowser.quit() # Kill the browser after tests
-
-    it 'should do browser stuff', ->
-      @myBrowser
-        .get(SomeUrl)
-        .waitForElementByCss('.some-button') # Use wait for non-instantaneous effects
-        .click()
-        .waitForElementByCss('.something-appearing-after-click').should.eventually.exist # Chai asserters
-
-Rather than using `waitForElementByCss` and its relatives, try our helper functions `elementBy` and `waitForElementBy`.
-
-    @myBrowser
-      .get(SomeUrl)
-      .waitForElementBy(tag: 'a', contains: 'click me', visible: true)
-      .click()
-
-Both methods take the same arguments, and `waitForElement` can be given an additional timeout parameter.
-There arguments you can use are: name, value, class, className, contains, tag, visible (true by default). To specify a timeout use the form:
-
-     @myBrowser.waitForElementBy({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
-
-Look in the source for other functions that may be useful (like, `listenForJqueryAjaxComplete`/`waitForJqueryAjaxComplete`).
-
-
 ## asUser
 
-Most test pages will start with a browser and a logged-in user. Use [support/asUser.coffee](https://github.com/overview/overview-server/blob/master/test/integration/support/asUser.coffee) to reuse the pattern.
+Since most tests involve starting browsers and logging in as a user, `asUser` (support/asUser.coffee) defines before and afters that take care of the common setup and tearDown. asUser provides 
+
+* `@userBrowser` - A browser logged in as a random user that is created (and deleted) for the test
+* `@adminBrowser` - A browser logged in as the default admin user.
+
+By using asUser, you don't have to worry about creating or quitting the browser.
+
+    asUser = require('../support/asUser')
+  
+    describe 'Test a feature', ->
+    
+      asUser.usingTemporaryUser()
+
+      # no before/after needed to setup/teardown browser or temporary user
+
+      it 'should do something while logged in', ->
+        @userBrowser
+          .get(someUrl)
+          # rest of test
+
 
 ## Tips for editing tests
 
