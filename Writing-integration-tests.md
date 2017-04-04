@@ -4,7 +4,7 @@ Integration tests are run from an outsider's perspective. Outsiders see changes 
 
 Each test is one story, dealing with one feature. Each test is told from the user's perspective. It should be clear why the feature under test provides value to us -- money, fame, and so forth. If it's not clear how the feature gives us value, please comment the integration test to explain it.
 
-Let's run them.
+First let's run them.
 
 ## Running Integration tests
 
@@ -17,6 +17,16 @@ And now run the integration test suite:
 
     ./run # and keep it running in the background
     auto/test-integration.sh
+
+## The integration test stack
+
+* The tests are written in [CoffeeScript](http://coffeescript.org/)
+* Test Framework: [Mocha](http://visionmedia.github.io/mocha)  In under 50 words: Mocha defines `describe`, `before`, `after`, `beforeEach`, `afterEach`, and `it`. They all share the same context: writing `@variable` in a `before` block will let you read it in an `it` block.
+* Asserters: [Chai](http://chaijs.com/api/bdd/) and [Chai as Promised](https://github.com/domenic/chai-as-promised/). This makes `.should` automatically defined on all objects.
+* Browser/Selenium Client: [wd.js](https://github.com/admc/wd) (see also: [Selenium](http://docs.seleniumhq.org/projects/webdriver/))
+* Creating Promises: [Q](https://github.com/kriskowal/q)
+* Helper functions: [test/integration/lib](https://github.com/overview/overview-server/tree/master/test/integration/lib) and [test/integration/support](https://github.com/overview/overview-server/tree/master/test/integration/support)
+* Integration Tests: [test/integration/test](https://github.com/overview/overview-server/tree/master/test/integration/test)
 
 ## What a test looks like
 
@@ -33,14 +43,53 @@ describe 'Login', ->
       .logOut()
 ```
 
-Follow along in [test/integration/test/LoginSpec.coffee](https://github.com/overview/overview-server/blob/21cf8543e618077360f62c1ce216eaecd93d5208/test/integration/test/LoginSpec.coffee#L33). A run-down explaining how stuff works:
+Follow along in [test/integration/test/LoginSpec.coffee](https://github.com/overview/overview-server/blob/21cf8543e618077360f62c1ce216eaecd93d5208/test/integration/test/LoginSpec.coffee#L33).
 
-* The tests are written in [CoffeeScript](http://coffeescript.org/)
-* The test framework is [Mocha](http://visionmedia.github.io/mocha/). In under 50 words: Mocha defines `describe`, `before`, `after`, `beforeEach`, `afterEach`, and `it`. They all share the same context: writing `@variable` in a `before` block will let you read it in an `it` block.
-* Matchers are [Chai's BDD matchers](http://chaijs.com/api/bdd/). `.should` is automatically defined on all objects.
-* Tests are _asynchronous_.
 
-Hold on. Asynchronous? What?
+# Mocha
+
+[Mocha](http://visionmedia.github.io/mocha) is our integration test framework, which makes our tests look something like:
+
+    describe 'TestSuite name', ->
+      before -> 
+        # Setup code that runs once before all tests
+
+      after -> 
+        # Tear down code that runs once after all tests
+
+      beforeEach -> 
+         # Setup code that runs before each test
+         # Since most of our setup loads web pages, which takes a long time, 
+         # we tend to put our setup code in before
+
+      afterEach ->
+         # Teardown code. If you don't use beforeEach, you probably don't need to worry about this
+
+      it 'should test a specific feature', ->
+         # actual test code
+
+
+It's also possible to nest tests, to take advantage of common setup
+
+    describe 'TestSuite name', ->
+      before ->  # setup
+      after ->   # teardown
+
+      it 'should test a specific feature', ->
+        # test code
+
+      describe 'the nested context', ->
+        before -> # only applies to this level
+        after -> # only applies to this level
+
+        it 'should also test this feature', ->
+          # test code that inherits the enclosing context defined by 
+          # the top-level before and after
+
+
+The `before` and `after` functions should ensure that the tests are (roughly) in the same state when they leave the tests as when they started. Practically, we try to ensure that the database is unchanged (newly created document sets are deleted, for example), but don't worry about the browser being at the same page.
+See the [Mocha documentation](http://visionmedia.github.io/mocha/#pending-tests) for details on how to do cool things like skip tests, or only run one test.
+
 
 ## Asynchronicity
 
@@ -191,17 +240,39 @@ describe 'Login', ->
 
 If your method is going to be useful in the entire unit test suite, consider adding it to `lib/browser.coffee`.
 
-## The test contract in Overview
 
-Our tests must uphold these requirements. This is a reasonable balance between simplicity and speed.
+## browser
 
-* Start browsers in `before` blocks and quit them in `after` blocks (that is, reuse the same browser for all tests in a file).
-* In general, create objects in `before` blocks and delete them in `after` blocks. For instance, if you're testing a DocumentSet, create it once and delete it once. If you're logging in as a user, create the user once and delete it once.
-* You can nest `describe` blocks. That works very well with `before` and `after`.
-* Each block must leave things as it found them. For instance, if you're testing login and each test is meant to start logged out, then make sure each test _ends_ logged out.
-* All browsers must be cleaned, with `.deleteAllCookies().quit()`. (`deleteAllCookies()` requires a page to be loaded; by putting it at the _end_ of all test suites instead of the _beginning_, we save a page load per suite.)
+The main help class is `browser` (`lib/browser.coffee`). A browser provides an interface to promise-generating methods that are standard to wd.js (and Selenium).
 
-It would be cleaner to use `beforeEach` and `afterEach` exclusively. Unfortunately, page loads take hundreds of milliseconds (even seconds, in dev environments, as RequireJS fetches every JavaScript file individually). We should try and avoid unnecessary page requests, when that doesn't make the code too messy.
+    require('../lib/browser')
+
+
+    # Other test setup here
+    before -> @myBrowser = browser.create()  # We start a Firefox browser
+    after -> @myBrowser.quit() # Kill the browser after tests
+
+    it 'should do browser stuff', ->
+      @myBrowser
+        .get(SomeUrl)
+        .waitForElementByCss('.some-button') # Use wait for non-instantaneous effects
+        .click()
+        .waitForElementByCss('.something-appearing-after-click').should.eventually.exist # Chai asserters
+
+Rather than using `waitForElementByCss` and its relatives, try our helper functions `elementBy` and `waitForElementBy`.
+
+    @myBrowser
+      .get(SomeUrl)
+      .waitForElementBy(tag: 'a', contains: 'click me', visible: true)
+      .click()
+
+Both methods take the same arguments, and `waitForElement` can be given an additional timeout parameter.
+There arguments you can use are: name, value, class, className, contains, tag, visible (true by default). To specify a timeout use the form:
+
+     @myBrowser.waitForElementBy({class: 'button', name: 'History Reset'}, 10000) # specify timeout in ms
+
+Look in the source for other functions that may be useful (like, `listenForJqueryAjaxComplete`/`waitForJqueryAjaxComplete`).
+
 
 ## asUser
 
@@ -242,3 +313,17 @@ But this _will_ work:
 That's because the promise returned in the `.then` call _is_ actually a WebDriver promise. It's a promise returned from `@browser2`, so `.elementByCss` will be called on `@browser2`.
 
 And for debug logging in particular, consider `.print(...)` instead of `.then(-> console.log(...))`. `.print(...)` will output `...` followed by the promise's result.
+
+
+## The test contract in Overview
+
+Our tests must uphold these requirements. This is a reasonable balance between simplicity and speed.
+
+* Start browsers in `before` blocks and quit them in `after` blocks (that is, reuse the same browser for all tests in a file).
+* In general, create objects in `before` blocks and delete them in `after` blocks. For instance, if you're testing a DocumentSet, create it once and delete it once. If you're logging in as a user, create the user once and delete it once.
+* You can nest `describe` blocks. That works very well with `before` and `after`.
+* Each block must leave things as it found them. For instance, if you're testing login and each test is meant to start logged out, then make sure each test _ends_ logged out.
+* All browsers must be cleaned, with `.deleteAllCookies().quit()`. (`deleteAllCookies()` requires a page to be loaded; by putting it at the _end_ of all test suites instead of the _beginning_, we save a page load per suite.)
+
+It would be cleaner to use `beforeEach` and `afterEach` exclusively. Unfortunately, page loads take hundreds of milliseconds (even seconds, in dev environments, as RequireJS fetches every JavaScript file individually). We should try and avoid unnecessary page requests, when that doesn't make the code too messy.
+
