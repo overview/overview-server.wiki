@@ -1,3 +1,5 @@
+Note: this page is known to be out of date. Overview [no longer uses Squeryl](https://github.com/overview/overview-server/commit/dfb23a74935de7c6d201edd1c4926d8e6e27059e).
+
 # We got data. So we put it in a base.
 
 The way we use our database has evolved over time, and we've developed our own little idioms to accomplish various tasks. Here we can document our approach, hopefully helping to achieve some cohesion.
