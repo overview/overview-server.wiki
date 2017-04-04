@@ -19,9 +19,10 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
   * [[List of Overview Plugin projects]]
-* [[Incantations]] -- command line recipes and SQL queries
+* [[Developing with the database]]
 * [[Manual Integration Tests]]
 * [[Git Workflow]]
+* [[Incantations]] -- command line recipes and SQL queries
 
 ## Deploying Overview
 
