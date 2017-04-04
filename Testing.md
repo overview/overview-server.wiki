@@ -18,8 +18,7 @@ This builds Overview in its release configuration, then sets up and runs all bac
 
 ## Running Scala unit tests
 
-First, make sure the development services are up:
-    docker-compose start
+First, make sure the development services are up: `docker-compose start`
 
 Before the first time you run the tests, you need to bring the test db up to date.
 
@@ -53,6 +52,8 @@ Beware: `.sbt run` will also recompile any changed files in `app/` or `test/` wh
 
 
 ## Running Integration tests
+
+See also [[Writing integration tests]].
 
 Set up the test suite:
 
