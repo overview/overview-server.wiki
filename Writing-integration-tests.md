@@ -46,7 +46,7 @@ describe 'Login', ->
 Follow along in [test/integration/test/LoginSpec.coffee](https://github.com/overview/overview-server/blob/21cf8543e618077360f62c1ce216eaecd93d5208/test/integration/test/LoginSpec.coffee#L33).
 
 
-# Mocha
+## Mocha
 
 [Mocha](http://visionmedia.github.io/mocha) is our integration test framework, which makes our tests look something like:
 
@@ -137,7 +137,7 @@ Notice that:
 * The return value is a promise. So mocha-as-promised will ensure the test completes.
 * The returned promise includes a Chai assertion. `eventually` indicates that the assertion operates on a promise and returns a promise.
 
-## Promise chains
+### Promise chains
 
 Promises do two things:
 
@@ -162,7 +162,7 @@ You can "chain" promises together to ensure things happen in a certain order. Fo
 
 Don't you like how CoffeeScript indentation helps out with the dots? It's exactly as if the whitespace weren't there.
 
-## MYO helper functions
+### MYO helper functions
 
 We like our tests to be readable, which sometimes requires the definition of nicely named helper functions. In order for the helper functions to work in the promise chains, they need to be added with `testMethods.usingPromiseChainMethods` (support/testMethods)
   
@@ -180,7 +180,7 @@ We like our tests to be readable, which sometimes requires the definition of nic
           .doSomeComplexAction()
           # rest of the test
 
-## Promise tricks
+### Promise tricks
 
 If your test needs actions to be executed in two browsers, you need to combine the promises:
 
