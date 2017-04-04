@@ -10,6 +10,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 
 ## Developing
 * [[Setting up a development environment]]
+* [[Testing]]
 * Writing Plugins
   * [[Overview API Overview]]
   * [[Developing your first Overview Plugin]]
@@ -18,8 +19,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
   * [[List of Overview Plugin projects]]
-* [[Incantations]] -- command line recipes for solving specific problems
-* [[Useful SQL queries]]
+* [[Incantations]] -- command line recipes and SQL queries
 * [[Manual Integration Tests]]
 * [[Git Workflow]]
 
