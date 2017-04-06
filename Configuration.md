@@ -13,16 +13,17 @@ Defaults are for overview-local configuration.
 
 Variable | Default | Meaning
 -------- | ------- | -------
-`APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or a hacker could fake cookies and log in
-`OVERVIEW_MULTI_USER` | `false` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
+`OV_APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or a hacker could fake cookies and log in
+`OV_MULTI_USER` | `false` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
+`OV_WELCOME_BANNER` | (a welcome message) | Message to display on welcome screen (if multi-user). Show a logo if not set.
 `OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
-`OV_WELCOME_BANNER` | (a welcome message) | Message to display on welcome screen. Show a logo if not set.
-`N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
-`MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
-`CLUSTERING_MEMORY` | `2500m` | Maximum amount of memory to use when building a `Tree`
-`PDF_MEMORY` | `1400m` | Maximum amount of memory to use when processing an uploaded PDF
-`TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
-`LIBRE_OFFICE_PATH` | `soffice` (**you should change this**) | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
+`OV_ADMIN_ONLY_EXPORT` | `false` | Allow only admin users to export and share document sets
+`OV_N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
+`OV_MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
+`OV_CLUSTERING_MEMORY` | `2500m` | Maximum amount of memory to use when building a `Tree`
+`OV_PDF_MEMORY` | `1400m` | Maximum amount of memory to use when processing an uploaded PDF
+`OV_TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
+`OV_LIBRE_OFFICE_PATH` | `soffice` (**you should change this**) | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_SSL`, `SMTP_TLS`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | (unset) | SMTP server settings. If unset, emails will be printed to standard output. Overview uses SMTP for user registration and password reset.
 `DATABASE_SERVER_NAME` | `localhost` | PostgreSQL hostname
 `DATABASE_PORT` | `5432` | PostgreSQL port
