@@ -9,11 +9,16 @@ If you aren't using `overview-local`, we assume you know how to set environment 
 So, what are you waiting for? Get configuring!
 
 ## Environment variables
+Defaults are for overview-local configuration.
 
 Variable | Default | Meaning
 -------- | ------- | -------
-`APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or any hacker will be able to log in as any user
 `OVERVIEW_MULTI_USER` | `true` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
+`OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
+`OV_WECLOME_BANNER` |  | Message to display on welcome screen. Show a logo if not set.
+`N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously `TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
+`LIBRE_OFFICE_PATH` | `soffice` (**you should change this**) | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
+`APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or any hacker will be able to log in as any user
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_SSL`, `SMTP_TLS`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | (unset) | SMTP server settings. If unset, emails will be printed to standard output. Overview uses SMTP for user registration and password reset.
 `GOOGLE_ANALYTICS_ID` | (unset) | If set, use Google Analytics
 `INTERCOM_APP_ID`, `INTERCOM_SECRET_KEY` | (unset) | If set, replace "Contact us" link with a "Talk to us" link that uses [Intercom](https://www.intercom.io/)
@@ -33,9 +38,7 @@ Variable | Default | Meaning
 `CLUSTERING_MEMORY` | `2500m` | Maximum amount of memory to use when building a `Tree`
 `PDF_MEMORY` | `1400m` | Maximum amount of memory to use when processing an uploaded PDF
 `MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
-`LIBRE_OFFICE_PATH` | `soffice` (**you should change this**) | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
-`TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
-`N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
+(each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
 `MESSAGE_BROKER_HOSTNAME` | `localhost` | Address of worker, accessible to frontend
 `MESSAGE_BROKER_PORT` | `9030` | Port of worker, accessible to frontend
 `MESSAGE_BROKER_CLIENT_HOSTNAME` | `localhost` | Address of frontend, accessible to worker
