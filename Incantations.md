@@ -17,10 +17,17 @@ This will work for the main server (aka overview-web). To do this for another pr
 ### Really, really clean
 Run the `auto/clean-fully.sh` script. Cleans up "everything SBT ever did."
 
-### See how much disk is being used for uploaded files
-For an overview-local installation, make sure the server is running, then do
+### See how much disk is being used
+For an overview-local installation, make sure the server is running, then:
 
+To check postgres:
+`docker exec -it overview-database du -h -d 1 /var/lib/postgresql/data`
+
+To check blob storage (raw uploads, and PDFs for display):
 `docker exec -it overview-worker du -h -d 1 /var/lib/overview/blob-storage/`
+
+To check elastic search:
+`docker exec -it overview-searchindex du -h -d 1 /usr/share/elasticsearch/data`
 
 ### Dump a document set, like we do for clustering
 
