@@ -29,6 +29,13 @@ To check blob storage (raw uploads, and PDFs for display):
 To check elastic search:
 `docker exec -it overview-searchindex du -h -d 1 /usr/share/elasticsearch/data`
 
+### Vaccuum Postgres
+
+Postgres should use substantially less disk than blob storage. If this is not the case, Postgres may need its large object table vacuumed. This is where uploads are stored, temporarily, before processing, and large uploads may fragment the table and make it unnecessarily large. To fix this,
+
+`docker exec -it overview-database psql -h localhost -U overview -c "vacuum full verbose pg_largeobject"`
+
+
 ### Dump a document set, like we do for clustering
 
 First, run `./sbt worker/stage` once.
