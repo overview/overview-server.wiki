@@ -16,7 +16,7 @@ Overview limits document-set sizes so it doesn't get overloaded on production. S
 If you're on Windows or Mac, some or all of Overview is running in a virtual machine. A virtual machine restricts the resources Overview can use. See the [overview-local](https://github.com/overview/overview-local) instructions to increase the amount of memory.
 
 ### Disk usage and vacuuming
-You'll need to ensure Overview has enough disk space for the uploaded documents. Generally, you'll need somewhat more than twice the storage required for the original documents (Overview stores the original documents, a display PDF version, and various other data.) You can [check](https://github.com/overview/overview-server/wiki/Incantations#see-how-much-disk-is-being-used) how much space is being used by each component. If Postgres is using more than blob storage (PDF and source file storage), you may need to [vaccuum](https://github.com/overview/overview-server/wiki/Incantations#vaccuum-postgres) the database.
+You'll need to ensure Overview has enough disk space for the uploaded documents. Generally, you'll need somewhat more than twice the storage required for the original documents (Overview stores the original documents, a display PDF version, and various other data.) You can [check](https://github.com/overview/overview-server/wiki/Incantations#see-how-much-disk-is-being-used) how much space is being used by each component. If Postgres is using more disk space than blob storage is using (PDF and source file storage), you may need to [vaccuum](https://github.com/overview/overview-server/wiki/Incantations#vaccuum-postgres) the database.
 
 
 ### Increase clustering memory
