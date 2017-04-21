@@ -2,6 +2,11 @@ Overview is designed to support document sets that contain millions of documents
 
 Before reading these tips, try simply uploading your huge document set. Maybe it will work! If it doesn't, read on....
 
+### Use the command line
+
+The [command line uploader](https://github.com/overview/overview-upload-directory) can be a far more robust way to import large numbers of files, in part because web browsers don't do well with selecting more than about 10,000 files at t time, and in part because it's restartable and will resume where it left off if something goes wrong (like network troubles.)
+
+
 ### Set the maximum number of documents
 
 Overview limits document-set sizes so it doesn't get overloaded on production. Set `MAX_DOCUMENTS` in your [[Configuration]] if you want more than two million.
@@ -9,6 +14,10 @@ Overview limits document-set sizes so it doesn't get overloaded on production. S
 ### Give Docker more resources
 
 If you're on Windows or Mac, some or all of Overview is running in a virtual machine. A virtual machine restricts the resources Overview can use. See the [overview-local](https://github.com/overview/overview-local) instructions to increase the amount of memory.
+
+### Disk usage and vacuuming
+You'll need to ensure Overview has enough disk space for the uploaded documents. Generally, you'll need somewhat more than twice the storage required for the original documents (Overview stores the original documents, a display PDF version, and various other data.) You can [check](https://github.com/overview/overview-server/wiki/Incantations#see-how-much-disk-is-being-used) how much space is being used by each component. If Postgres is using more than blob storage (PDF and source file storage), you may need to [vaccuum](https://github.com/overview/overview-server/wiki/Incantations#vaccuum-postgres) the database.
+
 
 ### Increase clustering memory
 
