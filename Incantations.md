@@ -46,10 +46,11 @@ Notes:
 * On Linux, use `xvfb-run mocha` instead of just `mocha` to hide Firefox, so you can multitask in peace.
 
 ### View document conversion times (and other logs)
-* Start `overview-manage show-logs`
-* Browse to `http://localhost:9292`
-* Click the "Load" icon in the upper-right, then choose "Conversion".
-You should see how many conversions we've had recently, and whether they've been quick, slow, very slow or ridiculously slow.
+For overview-local, run `[dump-logs](https://github.com/overview/overview-local/blob/master/dump-logs)` or `[tail-logs](https://github.com/overview/overview-local/blob/master/tail-logs)`
+
+For Overview on AWS, do `overview-manage show-logs` then browse to `http://localhost:9292`.
+
+Click the "Load" icon in the upper-right, then choose "Conversion". You should see how many conversions we've had recently, and whether they've been quick, slow, very slow or ridiculously slow.
 
 ## Useful SQL queries
 
