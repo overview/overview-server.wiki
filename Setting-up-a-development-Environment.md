@@ -15,9 +15,9 @@ We support Mac OS X, Windows and Linux. You need to be comfortable with command-
 export DATABASE_PORT=9010
 export DATABASE_NAME=overview-dev
 ```
-5. Download the relevant containers
+5. Start all of Overview's services (like Postgres and Elastic Search) by doing
 `docker-compose up`
-6. `./dev`
+6. Then run `./dev` in a different terminal window.
 
 That last command will take a long time the first time you run it -- maybe an hour -- as it downloads and compiles components. When the text stops, it's ready. You should see this:
 
