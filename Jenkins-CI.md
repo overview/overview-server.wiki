@@ -71,8 +71,8 @@ sudo systemctl start docker # for docker-compose pull
 (cd overview-server && ./sbt '; common/update; common/test:update; worker/update; worker/test:update; update; test:update; db-evolution-applier/update' && auto/setup-coffee-tests.sh && auto/setup-integration-tests.sh && sudo docker-compose pull)
 rm -rf overview-server
 ```
-4. Create a snapshot
-5. Create an AMI from the snapshot, and label it `jenkins-test-slave`
+4. "Stop" the instance (in AWS website)
+5. Create an AMI from the instance, and label it `jenkins-test-slave`
 6. Configure the AMI in Jenkins: log in -> configuration -> system -> AMIS -> AMI ID
-7. Test the new image by committing to master and watching what Jenkins does about it
-8. Spin down the instance.
+7. Test the new image by triggering a build in Jenkins. If there's an error, "Start" the instance (in step 4) and iterate, fixing bugs.
+8. Terminate down the instance.
