@@ -28,16 +28,23 @@ Here's how to create the new AMI:
 # 2. Copy/paste the following commands.
 # 3. Create a snapshot, and turn it into an AMI.
 export DEBIAN_FRONTEND=noninteractive
+
 curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+
+
 # http://docs.docker.com/engine/installation/ubuntulinux/
 sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
 echo "deb https://apt.dockerproject.org/repo ubuntu-zesty main" | sudo tee /etc/apt/sources.list.d/docker.list
+
+curl https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+echo 'deb http://dl.google.com/linux/deb/ stable non-free main' | sudo tee /etc/apt/sources.list.d/google.list
+
 sudo apt-get -y -q update
 sudo apt-get -y -q dist-upgrade
 # Again! The first never seems to finish the job...
 sudo apt-get -y -q update
 sudo apt-get -y -q dist-upgrade
-sudo apt-get -y -q install build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4
+sudo apt-get -y -q install build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4 google-chrome-stable
 
 sudo pip3 install docker-compose
 sudo usermod -G docker ubuntu # make "docker start" work for ubuntu
