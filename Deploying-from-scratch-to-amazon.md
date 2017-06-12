@@ -67,7 +67,7 @@ Treat the `overview-production-secrets` S3 bucket as living documentation.
 6. Choose the `production-frontend` target group
 7. Register the `production-conglomerate` instance with the target group
 
-*The Play web server includes a redirect rule: all requests other than `https://www.overviewdocs.com` will be forwarded to `https://www.overviewdocs.com`.*
+*The Play web server includes a redirect rule: all requests other than `https://www.overviewdocs.com` will be forwarded to `https://www.overviewdocs.com`. This is configured by the `OV_URL` environment variable.*
 
 # Creating the `manage` instance
 
