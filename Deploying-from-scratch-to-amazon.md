@@ -37,14 +37,17 @@ Treat the `overview` VPC as living documentation. A redux:
 2. Create a subnet `overview`, VPC `overview`, in our availability zone, with CIDR block `10.0.0.0/24`, auto-assign public IP.
 3. Create an internet gateway `overview`, attach it to VPC `overview`, and add a route to it for `0.0.0.0/24` on the `overview` default route table.
 4. Add all the appropriate IDs to `aws-overview-tools/script/launch-overview-environment.sh`
+5. Create a second subnet, `overview2`, in a different availability zone. (The load balancer won't initialize without two availability zones.)
 
 # Security groups
 
-Treat the `production-web`, `production-worker`, `production-searchindex` and `production-database` security groups as living documentation.
+Treat the `production-web`, `production-worker` and `production-database` security groups as living documentation. Ditto `production-conglomerate`, which is for when you put all of those services on the same machine.
+
+Also create a `production-load-balancer` security group: it accepts ports 80 and 443.
 
 # Machine roles
 
-Treat the `production-conglomerate`, `production-worker`, `production-searchindex`, `production-database` IAM roles as living documentation.
+Treat the `production-conglomerate`, `production-worker`, `production-database` IAM roles as living documentation.
 
 # Elastic IP address
 
@@ -53,6 +56,18 @@ Create an Elastic IP address, unassociated, and point the authoritative DNS A re
 # Secrets on S3
 
 Treat the `overview-production-secrets` S3 bucket as living documentation.
+
+# Load balancer
+
+1. Create an EC2 "Target group" called `production-frontend`. Set it to port `9000`.
+2. Create an EC2 "Application Load Balancer" called `production-load-balancer`. Add listeners for ports 80 and 443. Choose the `overview` VPC and the `overview` and `overview2` subnets.
+3. When prompted, "Request a new certificate from ACM". Create a certificate for `overviewdocs.com` _and_ `www.overviewdocs.com`. Then choose it where you're creating the load balancer.
+4. Choose the `TLS-1-2-2017-01` security policy.
+5. Choose the `production-load-balancer` security group
+6. Choose the `production-frontend` target group
+7. Register the `production-conglomerate` instance with the target group
+
+*The Play web server includes a redirect rule: all requests other than `https://www.overviewdocs.com` will be forwarded to `https://www.overviewdocs.com`.*
 
 # Creating the `manage` instance
 
