@@ -191,9 +191,9 @@ if [ "$1" = "ssh" ]; then
   if [ -n "$2" ] && [ -n "$3" ]; then
     IP_ADDRESS_COMMAND="overview-manage status | grep '$2' | grep '$3' | head -n 1 | cut -f 4"
     SSH_COMMAND="ssh \$($IP_ADDRESS_COMMAND)"
-    ssh -t "$OVERVIEW_MANAGE_HOST" $SSH_COMMAND
+    ssh -A -t "$OVERVIEW_MANAGE_HOST" $SSH_COMMAND
   else
-    ssh -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login"
+    ssh -A -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login"
   fi
 elif [ "$1" = "show-logs" ]; then
   IP_ADDRESS=$(overview-manage status 2>/dev/null | grep logstash | head -n1 | cut -f4 | sed 's/\s//g')
@@ -201,7 +201,7 @@ elif [ "$1" = "show-logs" ]; then
   set -x
   ssh -NL "9292:$IP_ADDRESS:80" "$OVERVIEW_MANAGE_HOST"
 else
-  ssh -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login /usr/local/bin/overview-manage $@"
+  ssh -A -t "$OVERVIEW_MANAGE_HOST" "/usr/local/bin/overview-manage $@"
 fi
 ```
 
