@@ -193,7 +193,7 @@ if [ "$1" = "ssh" ]; then
     SSH_COMMAND="ssh \$($IP_ADDRESS_COMMAND)"
     ssh -A -t "$OVERVIEW_MANAGE_HOST" $SSH_COMMAND
   else
-    ssh -A -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY bash --login"
+  ssh -A -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY AWS_KEYPAIR_NAME=$AWS_KEYPAIR_NAME AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION bash --login"
   fi
 elif [ "$1" = "show-logs" ]; then
   IP_ADDRESS=$(overview-manage status 2>/dev/null | grep logstash | head -n1 | cut -f4 | sed 's/\s//g')
@@ -201,7 +201,7 @@ elif [ "$1" = "show-logs" ]; then
   set -x
   ssh -NL "9292:$IP_ADDRESS:80" "$OVERVIEW_MANAGE_HOST"
 else
-  ssh -A -t "$OVERVIEW_MANAGE_HOST" "/usr/local/bin/overview-manage $@"
+  ssh -A -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY AWS_KEYPAIR_NAME=$AWS_KEYPAIR_NAME AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION /usr/local/bin/overview-manage $@"
 fi
 ```
 
