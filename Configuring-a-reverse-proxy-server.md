@@ -50,13 +50,15 @@ location / {
 }
 ```
 
-# Port forwarding with iptables
+# Port forwarding with iptables (Linux)
 
 If you're only using HTTP (you shouldn't -- use HTTPS so you don't send cleartext documents and passwords over the network), you might want your reverse proxy to do nothing more than redirect incoming requests on port 80 to the Overview server on port 9000.
 
-On Linux, you can use `iptables` for this:
+On Linux, you can use `iptables` for this. First, make sure Overview is running on port 9000: `curl localhost:9000`. Next, make sure it _isn't_ running on port 80: `curl localhost:80` should say the connection has been refused. Then let's work on making `curl localhost:80` work:
 
 `sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 9000`
+
+Presto: `curl localhost:80` should work.
 
 If Overview is running in Docker, you might want a Docker-specific rule. In this example, if your Docker bridge IP is `172.17.0.2`, run `echo 1 > /proc/sys/net/ipv4/ip_forward` and then try this iptables rule:
 
