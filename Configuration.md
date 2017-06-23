@@ -15,7 +15,8 @@ Variable | Default | Meaning
 -------- | ------- | -------
 `OV_APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or a hacker could fake cookies and log in
 `OV_MULTI_USER` | `false` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
-`OV_WELCOME_BANNER` | (a welcome message) | Message to display on welcome screen (if multi-user). Show a logo if not set.
+`OV_WELCOME_BANNER` | `` | Message to display on welcome screen (if multi-user). Show a logo if not set.
+`OV_URL` | (unset) | If set, redirect users to this URL if they reached Overview via another URL
 `OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
 `OV_ADMIN_ONLY_EXPORT` | `false` | Allow only admin users to export and share document sets
 `OV_N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
@@ -25,6 +26,7 @@ Variable | Default | Meaning
 `OV_TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
 `OV_LIBRE_OFFICE_PATH` | `soffice` (**you should change this**) | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_SSL`, `SMTP_TLS`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | (unset) | SMTP server settings. If unset, emails will be printed to standard output. Overview uses SMTP for user registration and password reset.
+`OV_SEARCH_DIRECTORY` | `./search` | Where to store [search-index data](https://github.com/overview/overview-server/wiki/Reindexing-documents)
 `DATABASE_SERVER_NAME` | `localhost` | PostgreSQL hostname
 `DATABASE_PORT` | `5432` | PostgreSQL port
 `DATABASE_NAME` | `overview` | PostgreSQL database name
@@ -32,7 +34,6 @@ Variable | Default | Meaning
 `DATABASE_PASSWORD` | `overview` | PostgreSQL password; set anything if auth method is `trust`
 `DATABASE_SSL` | | If `true`, use SSL
 `DATABASE_SSL_FACTORY` | | If `org.postgresql.ssl.NonValidatingFactory`, don't validate server certificate even if `DATABASE_SSL` is true
-`ES_HOSTS` | `127.0.0.1:9200` | ElasticSearch HTTP servers, as comma-separated `addr:port` pairs. Choose the `9200-9299` range of ports, *not* the `9300-9399` range.
 `BLOB_STORAGE_FILE_BASE_DIRECTORY` | `./blob-storage` | Where to store files (uploaded files will be written in this folder after they're processed)
 `BLOB_STORAGE_PAGE_DATA_LOCATION` | `file:page-data` | Where to store page images. Use `s3:my-overview-page-data-bucket` for S3
 `BLOB_STORAGE_FILE_CONTENTS_LOCATION` | `file:file-contents` | Where to store original uploaded files after they're processed
