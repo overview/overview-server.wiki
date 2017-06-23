@@ -50,6 +50,20 @@ location / {
 }
 ```
 
+# Port forwarding with iptables
+
+If you're only using HTTP (you shouldn't -- use HTTPS so you don't send cleartext documents and passwords over the network), you might want your reverse proxy to do nothing more than redirect incoming requests on port 80 to the Overview server on port 9000.
+
+On Linux, you can use `iptables` for this:
+
+`sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 9000`
+
+If Overview is running in Docker, you might want a Docker-specific rule. In this example, if your Docker bridge IP is `172.17.0.2`, run `echo 1 > /proc/sys/net/ipv4/ip_forward` and then try this iptables rule:
+
+`sudo iptables -A DOCKER ! -i docker0 -p tcp -m tcp --dport 80 -j DNAT --to-destination 172.17.0.2:9000`
+
+This setup will last until your next reboot. Hopefully you'll install an HTTPS reverse proxy before that.
+
 # Overview can redirect
 
 Reverse proxies are often useful for redirecting users who browse to an HTTP URL to an HTTPS one. Amazon Elastic Load Balancer doesn't have that feature, though. So Overview can do it, too.
