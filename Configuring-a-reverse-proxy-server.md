@@ -49,3 +49,9 @@ location / {
   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 }
 ```
+
+# Overview can redirect
+
+Reverse proxies are often useful for redirecting users who browse to an HTTP URL to an HTTPS one. Amazon Elastic Load Balancer doesn't have that feature, though. So Overview provides the same feature.
+
+Set the `OV_URL` environment variable to your canonical URL: ours, of course, is `https://www.overviewdocs.com`. When somebody browses to `https://overviewdocs.com` or `http://www.overviewdocs.com` -- basically, any URL that isn't `https://www.overviewdocs.com` -- Overview will respond with a redirect.
