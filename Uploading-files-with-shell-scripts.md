@@ -9,7 +9,14 @@ Here's a walkthrough for using [overview-upload](https://github.com/overview/ove
 # 2. Create a document set via overview-upload
 
 1. Get an API token: browse to https://www.overviewdocs.com/api-tokens, type "overview-upload", click "Generate token", and copy the code. We'll call it **GLOBAL_API_TOKEN** here.
-2. Run `overview-create-document-set --server https://www.overviewdocs.com --api-token GLOBAL_API_TOKEN "Hello, world!"`
+2. Run this command:
+
+```sh
+overview-create-document-set \
+  --server https://www.overviewdocs.com \
+  --api-token GLOBAL_API_TOKEN \
+  "Hello, world!"
+```
 
 *You can add metadata fields by adding a parameter like `--metadata-schema-field-names="Date,Author"` to the command. You can also add them later.*
 
@@ -32,7 +39,12 @@ Store that API token somewhere, too. We'll call it **DOCUMENT_SET_API_TOKEN** he
 
 Let's say you want to upload all the files in `my-folder` to Overview. You can do it using `overview-upload`:
 
-`overview-upload --server https://www.overviewdocs.com --token DOCUMENT_SET_API_TOKEN my-folder`
+```sh
+overview-upload \
+  --server https://www.overviewdocs.com \
+  --token DOCUMENT_SET_API_TOKEN \
+  my-folder
+```
 
 Browse to the `View at` URL again, and you'll see all the files you uploaded.
 
