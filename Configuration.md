@@ -15,7 +15,7 @@ Variable | Default | Meaning
 -------- | ------- | -------
 `OV_APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or a hacker could fake cookies and log in
 `OV_MULTI_USER` | `false` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
-`OV_WELCOME_BANNER` | `` | Message to display on welcome screen (if multi-user). Show a logo if not set.
+`OV_WELCOME_BANNER` | (unset) | Message to display on welcome screen (if multi-user). Show a logo if not set.
 `OV_URL` | (unset) | If set, redirect users to this URL if they reached Overview via another URL
 `OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
 `OV_ADMIN_ONLY_EXPORT` | `false` | Allow only admin users to export and share document sets
