@@ -27,8 +27,8 @@ POST https://www.overviewdocs.com/api/v1/document-sets
 Created document set "Hello, world!"
 Metadata fields:
 Document set ID: 12345
-View at: https://www.overviewdocs.com/documentsets/12345
-Add documents with API token: 41twgivsgfwc3m0jh8yx5aa0a
+**View at**: https://www.overviewdocs.com/documentsets/12345
+Add documents with **API token**: 41twgivsgfwc3m0jh8yx5aa0a
 ```
 
 Browse to the `View at` URL to see your new, empty document set.
