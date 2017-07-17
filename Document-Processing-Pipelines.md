@@ -23,23 +23,23 @@ Each import pipeline creates Documents. Document data is stored in a few places:
 
 ## File Upload Pipeline
 
-1.
-    User uploads files into GroupedFileUploads (and Postgres Large Objects).
+1. User uploads files into GroupedFileUploads (and Postgres Large Objects).
 
     1. On demand, the server creates a [FileGroup](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/FileGroup.scala) to hold all the files the user will upload. (There is one FileGroup per User+DocumentSet, and DocumentSet may be null here.)
     2. The user streams each file into a [GroupedFileUpload](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/GroupedFileUpload.scala), assigning a client-generated GUID to handle resuming. See [js-mass-upload](https://github.com/overview/js-mass-upload) for design details.
     3. The user clicks "Finish". Overview creates the [DocumentSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentSet.scala) if it's a new document set, then Overview sets `FileGroup.addToDocumentSetId` and kicks off the worker process.
-2.
-    [Worker creates documents](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsImpl.scala). For each uploaded file:
+2. [Worker creates documents](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsImpl.scala). For each uploaded file:
     1. Worker generates a "view" PDF (for the user to see) out of the raw uploaded file:
+
         * For a non-PDF file (e.g., `.doc`), we convert to PDF by shelling to LibreOffice
         * For a PDF file, we use [PdfOcr.makeSearchablePdf](https://github.com/overview/pdfocr)
-    2. Worker copies the PDF raw uploaded file and "view" PDF file to BlobStorage.
-    3. Worker reads the PDF text and creates and indexes a Document. If the user chose to split by page, worker generates a document per page and writes the page-view PDFs to BlobStorage in this step. Worker also generates thumbnails in this step.
-    4. Worker deletes the GroupedFileUpload and its associated Postgres Large Object. (Now, if Overview restarts, it won't re-process this file.)
-    Worker can have many [actors](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsWorker.scala), each processing a GroupedFileUpload. Worker [aggregates](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsWorkBroker.scala) progress reports from these simultaneous sources.
 
-    Step 2i may generate [DocumentProcessingError](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentProcessingError.scala) objects instead of Document objects, if Overview can't handle the file the user uploaded. (Implementation note: step 2iii may generate DocumentProcessingErrors as well, but there's no good reason for that.)
+        For files Overview can't understand or if the user cancels, worker generates a [DocumentProcessingError](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentProcessingError.scala) instead of a Document.
+    2. Worker copies the PDF raw uploaded file and "view" PDF file to BlobStorage.
+    3. Worker reads the PDF text and creates and indexes a Document. If the user chose to split by page, worker generates a document per page and writes the page-view PDFs to BlobStorage in this step. Worker also generates thumbnails in this step. If the user cancels, worker generates a DocumentProcessingError instead of a Document.
+    4. Worker deletes the GroupedFileUpload and its associated Postgres Large Object. (Now, if Overview restarts, it won't re-process this file.)
+
+    Worker can have many [actors](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsWorker.scala), each processing a GroupedFileUpload. Worker [aggregates](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsWorkBroker.scala) progress reports from these simultaneous sources.
 3. Worker sorts the documents and writes the result to `document_set.sorted_document_ids`.
 4. Worker deletes the FileGroup.
 
