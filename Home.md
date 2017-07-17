@@ -45,7 +45,7 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 
 ## Design documents
 
-* [[Document Processing Pipeline]]
+* [[Document Processing Pipelines]]
 * [[Glossary]]
 * [[Coding Style]]
 * [[Server Ports]]
