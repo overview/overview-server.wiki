@@ -22,6 +22,8 @@ Variable | Default | Meaning
 `OV_N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
 `OV_MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
 `OV_CLUSTERING_MEMORY` | `2500m` | Maximum amount of memory to use when building a `Tree`
+`OV_MAX_MB_PER_SORT` | `200` | Maximum amount of memory to use when the user sorts a document set by a metadata field (in MB). Overview will use temporary files when you surpass this; they're a bit slower.
+`OV_N_CONCURRENT_SORTS` | `2` | Maximum number of document sets to sort simultaneously (for multi-user installations). (Maximum system-wide sort memory will be this times `OV_MAX_MB_PER_SORT`.)
 `OV_PDF_MEMORY` | `1400m` | Maximum amount of memory to use when processing an uploaded PDF
 `OV_TESSERACT_PATH` | `tesseract` | Location of `tesseract` executable (worker only)
 `OV_LIBRE_OFFICE_PATH` | `soffice` (**you should change this**) | Location of `soffice` executable. **Do** set this to the absolute path to `soffice.bin`, or Overview won't be able to stop LibreOffice when it hits an infinite loop from an invalid input file (worker only)
