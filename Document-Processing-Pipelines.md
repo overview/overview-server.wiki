@@ -39,7 +39,7 @@ Each import pipeline creates Documents. Document data is stored in a few places:
     4. Worker deletes the GroupedFileUpload and its associated Postgres Large Object. (Now, if Overview restarts, it won't re-process this file.)
     Worker can have many [actors](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsWorker.scala), each processing a GroupedFileUpload. Worker [aggregates](https://github.com/overview/overview-server/blob/master/worker/src/main/scala/com/overviewdocs/jobhandler/filegroup/AddDocumentsWorkBroker.scala) progress reports from these simultaneous sources.
 
-    Steps 2i and 2iii may generate [DocumentProcessingError](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentProcessingError.scala) objects instead of Document objects, if Overview can't handle the file the user uploaded.
+    Step 2i may generate [DocumentProcessingError](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentProcessingError.scala) objects instead of Document objects, if Overview can't handle the file the user uploaded. (Implementation note: step 2iii may generate DocumentProcessingErrors as well, but there's no good reason for that.)
 3. Worker sorts the documents and writes the result to `document_set.sorted_document_ids`.
 4. Worker deletes the FileGroup.
 
