@@ -21,7 +21,6 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [[List of Overview Plugin projects]]
 * [[Uploading files with shell scripts]]
 * [[Developing with the database]]
-* [[Manual Integration Tests]]
 * [[Git Workflow]]
 * [[Incantations]] -- command line recipes and SQL queries
 
