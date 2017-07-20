@@ -123,13 +123,21 @@ Logstash will email us when messages bode badly. It'll send errors to [Amazon SN
 
 ## Starting the instance
 
-In `aws-overview-tools`, run `script/launch-overview-environment.sh logstash`. This will create a logstash instance.
+In `aws-overview-tools`, run `script/launch-logstash.py`. This will create a logstash instance.
 
 Now, back on the `manage` instance, send messages to logstash:
 
 1. `sudo apt-get install rsyslog-relp`
 1. `echo '$ModLoad omrelp' | sudo tee /etc/rsyslog.d/39-logstash.conf && echo '*.* :omrelp:LOGSTASH_IP:2514' | sudo tee -a /etc/rsyslog.d/39-logstash.conf`, where `LOGSTASH_IP` is the IP address.
 1. `sudo systemctl restart rsyslog`
+
+## Setting up Elastic Load Balancer log messages
+
+Elastic Load Balancer will create lots of log files in an S3 bucket; we want Logstash to read them. We'll get AWS to notify Logstash of new files using SQS, the Simple Queue Service. To set it up:
+
+1. Create an S3 bucket, `overview-production-load-balancer-logs`, by choosing "Create this location for me" when enabling access logs on a load balancer. (There may be a chicken-and-egg problem here; if you haven't created the load balancer, come back to this step later.)
+2. On a dev machine, `aws iam create-policy --policy-name OverviewReceiveElbLogs --policy-document '{"Version":"2012-10-17","Statement":[{"Action":["s3:GetObject"],"Effect":"Allow","Resource":["arn:aws:s3:::overview-production-load-balancer-logs"]}]}'`.
+3. Attach the new OverviewReceiveElbLogs policy to the "logstash" IAM role.
 
 # Prepare conglomerate
 
