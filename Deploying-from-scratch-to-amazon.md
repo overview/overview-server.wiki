@@ -199,7 +199,7 @@ elif [ "$1" = "show-logs" ]; then
   IP_ADDRESS=$(overview-manage status 2>/dev/null | grep logstash | head -n1 | cut -f4 | sed 's/\s//g')
   echo "Browse to http://localhost:9292 to browse production _and_ staging server logs"
   set -x
-  ssh -NL "9292:$IP_ADDRESS:5601" "$OVERVIEW_MANAGE_HOST"
+  ssh -NL "9292:$IP_ADDRESS:80" "$OVERVIEW_MANAGE_HOST"
 else
   ssh -A -t "$OVERVIEW_MANAGE_HOST" "env AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY AWS_KEYPAIR_NAME=$AWS_KEYPAIR_NAME AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION /usr/local/bin/overview-manage $@"
 fi
