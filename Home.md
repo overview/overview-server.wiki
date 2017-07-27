@@ -19,6 +19,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
   * [[List of Overview Plugin projects]]
+* [[Adding language support]]
 * [[Uploading files with shell scripts]]
 * [[Developing with the database]]
 * [[Git Workflow]]
