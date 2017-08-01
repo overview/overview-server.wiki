@@ -27,10 +27,12 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 
 ## Deploying Overview
 
-Most deployments are though the Dockerized overview-local. 
+Most deployments are though the Dockerized overview-local.
+
 * [Installing and Running Overview](https://github.com/overview/overview-local)
 * How to [update overview-local container images](https://github.com/overview/overview-server/wiki/Updating-docker-images-for-overview-local-deployment) after making changes to the source in overview-server.
 * Deployment [[Tagging Policy]]
+* [[Backup Strategies]]
 
 
 Some other useful things you may want to do
