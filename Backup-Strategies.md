@@ -80,7 +80,7 @@ Gotchas:
 
 Snapshots are excellent in a cloud environment -- AWS, for instance.
 
-## 2d. Use Point-in-Time Recovery (advanced, not Overview-approved)
+## 2d. Use Point-in-Time Recovery (advanced, unsupported)
 
 PostgreSQL has a [Write-Ahead Log](https://www.postgresql.org/docs/9.6/static/wal-intro.html) feature that lets you recover to any point in time that has been configured correctly. Cloud providers like [Amazon RDS](https://aws.amazon.com/rds/postgresql/) can take advantage of this. Unfortunately, the write-ahead log can get large if you use it for point-in-time recovery; also, restoring from it can take a long time.
 
