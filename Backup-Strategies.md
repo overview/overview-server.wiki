@@ -74,16 +74,16 @@ Gotchas:
 
 Snapshots are excellent in a cloud environment -- AWS, for instance.
 
-## 2c. Enable Point-in-Time Recovery (advanced)
-
-PostgreSQL has a [Write-Ahead Log](https://www.postgresql.org/docs/9.6/static/wal-intro.html) feature that lets you recover to any point in time that has been configured correctly. Cloud providers like [Amazon RDS](https://aws.amazon.com/rds/postgresql/) can take advantage of this.
-
-S3 has [versioning](http://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html), which stores enough information that you can revert your blob-storage to a specific point in time.
-
-Overview doesn't recommending using versioning techniques with its Lucene indexes.
-
-## 2d. Download Your Document Sets as Spreadsheets
+## 2c. Download Your Document Sets as Spreadsheets
 
 This strategy takes no technical expertise.
 
 You can export a document set from Overview in spreadsheet format. You can then re-import exported CSV-format spreadsheets into Overview. The re-imported version won't have thumbnails, and you won't be able to browse it like a PDF; but if you care more about document tags and metadata, this is the simplest approach.
+
+## 2d. Enable Point-in-Time Recovery (advanced, not Overview-approved)
+
+PostgreSQL has a [Write-Ahead Log](https://www.postgresql.org/docs/9.6/static/wal-intro.html) feature that lets you recover to any point in time that has been configured correctly. Cloud providers like [Amazon RDS](https://aws.amazon.com/rds/postgresql/) can take advantage of this. Unfortunately, the write-ahead log can get large if you use it for point-in-time recovery; also, restoring from it can take a long time.
+
+S3 has [versioning](http://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html), which stores enough information that you can revert your blob-storage to a specific point in time. This kind of restore, too, can take a long time.
+
+Overview doesn't recommending using any versioning techniques with its Lucene indexes. (Lucene supports versioning, but Overview doesn't take advantage of those features.)
