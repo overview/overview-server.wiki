@@ -32,7 +32,13 @@ We recommend the following approaches to backing up and restoring Overview's dat
 
 If you like, you can use separate approaches for Lucene, PostgreSQL and Blob Storage data. For instance, if you use Overview mainly to generate spreadsheets of data, you may decide to only back up the PostgreSQL data and not even devise a backup strategy for the Lucene or Blob Storage data.
 
-## 2a. Store All Data in a Single File (as in overview-local)
+## 2a. Download Your Document Sets as Spreadsheets
+
+This strategy takes no technical expertise.
+
+You can export a document set from Overview in spreadsheet format. You can then re-import exported CSV-format spreadsheets into Overview. The re-imported version won't have thumbnails, and you won't be able to browse it like a PDF; but if you care more about document tags and metadata, this is the simplest approach.
+
+## 2b. Store All Data in a Single File (as in overview-local)
 
 If you're using `overview-local`, you can use its [backup and restore programs](https://github.com/overview/overview-local#backing-up-overviews-data-on-linux). If you're not using Docker, you can follow the same logic:
 
@@ -50,7 +56,7 @@ Gotchas:
 * Overview can't run while the backup is happening. PostgreSQL and Lucene databases can be corrupted if Overview writes them while the backup script reads them. If you don't stop Overview, the backups may be useless.
 * The larger your database, the longer it will take to back up and restore.
 
-## 2b. Take Volume Snapshots
+## 2c. Take Volume Snapshots
 
 Overview's databases are on filesystems. Many filesystems have a "snapshot" operation that backs up all its files simultaneously. This can't corrupt a PostgreSQL or Lucene database.
 
@@ -74,13 +80,7 @@ Gotchas:
 
 Snapshots are excellent in a cloud environment -- AWS, for instance.
 
-## 2c. Download Your Document Sets as Spreadsheets
-
-This strategy takes no technical expertise.
-
-You can export a document set from Overview in spreadsheet format. You can then re-import exported CSV-format spreadsheets into Overview. The re-imported version won't have thumbnails, and you won't be able to browse it like a PDF; but if you care more about document tags and metadata, this is the simplest approach.
-
-## 2d. Enable Point-in-Time Recovery (advanced, not Overview-approved)
+## 2d. Use Point-in-Time Recovery (advanced, not Overview-approved)
 
 PostgreSQL has a [Write-Ahead Log](https://www.postgresql.org/docs/9.6/static/wal-intro.html) feature that lets you recover to any point in time that has been configured correctly. Cloud providers like [Amazon RDS](https://aws.amazon.com/rds/postgresql/) can take advantage of this. Unfortunately, the write-ahead log can get large if you use it for point-in-time recovery; also, restoring from it can take a long time.
 
