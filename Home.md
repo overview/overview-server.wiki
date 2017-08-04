@@ -10,6 +10,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 
 ## Developing
 * [[Setting up a development environment]]
+* [[How we set up continuous integration on Jenkins]]
 * [[Testing]]
 * Writing Plugins
   * [[Overview API Overview]]
