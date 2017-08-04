@@ -7,7 +7,9 @@
 1. Give yourself temporary SSH access (via the security group) and install Jenkins:
     1. `sudo apt-get update && sudo apt-get dist-upgrade`
     1. Follow the instructions at https://pkg.jenkins.io/debian-stable/ to install:
-        1. `wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -`
-        1. `sudo apt-add-repository 'deb https://pkg.jenkins.io/debian-stable binary/'`
-        1. `sudo apt-get update`
-        1. `sudo apt-get install jenkins`
+        ```sh
+        wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
+        sudo apt-add-repository 'deb https://pkg.jenkins.io/debian-stable binary/'
+        sudo apt-get update
+        sudo apt-get install jenkins
+        ```
