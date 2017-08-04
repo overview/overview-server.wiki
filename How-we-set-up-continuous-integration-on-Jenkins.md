@@ -19,7 +19,7 @@
     1. From your computer, `ssh -L 8080:localhost:8080 ubuntu@[JenkinsIP]` and browse to http://localhost:8080
     1. Copy/paste the administrator password in (as prompted by Jenkins)
     1. "Select plugins to install" => choose defaults, ...
-        * plus: embeddable-build-status, JUnit Plugin, GitHub Plugin, GitHub Authentication Plugin
+        * plus: embeddable-build-status, JUnit Plugin, GitHub Plugin, GitHub Authentication Plugin, Amazon EC2 Plugin
         * minus: Ant Plugin, Gradle Plugin
     1. Skip creating the administrator user. Click "Start Using Jenkins"
     1. "Manage Jenkins" => "Configure System":
