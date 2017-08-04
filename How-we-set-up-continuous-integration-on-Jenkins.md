@@ -39,16 +39,13 @@
         * Save. You'll be locked out.
 1. Adjust DNS to point to your new server.
 1. Set up the HTTPS proxy:
-    *
+    * Install programs
         ```sh
         sudo apt-get install haproxy
         sudo add-apt-repository ppa:certbot/certbot
         sudo apt-get update
         sudo apt-get install certbot
         sudo certbot certonly --standalone -d jenkins-ci.overviewdocs.com -m admin@overviewdocs.com --agree-tos -n
-        cat /etc/letsencrypt/live/jenkins-ci.overviewdocs.com/{privkey,fullchain}.pem > /etc/haproxy/ssl.pem
-        chown haproxy:haproxy /etc/haproxy/ssl.pem
-        chmod 0600 /etc/haproxy/ssl.pem
         ```
     * Fill in `/etc/haproxy/haproxy.cfg`:
         ```
