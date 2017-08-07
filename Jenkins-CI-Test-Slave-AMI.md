@@ -44,7 +44,7 @@ sudo apt-get -y -q dist-upgrade
 # Again! The first never seems to finish the job...
 sudo apt-get -y -q update
 sudo apt-get -y -q dist-upgrade
-sudo apt-get -y -q install build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-client-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-nor tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4 google-chrome-stable
+sudo apt-get -y -q install awscli build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-client-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-nor tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4 google-chrome-stable
 
 sudo pip3 install docker-compose
 sudo usermod -G docker ubuntu # make "docker start" work for ubuntu
