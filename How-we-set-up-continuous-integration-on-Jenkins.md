@@ -142,3 +142,6 @@
     1. Check `Quiet period` and enter `120` seconds (builds cost time and money; this can save us a few)
     1. Make the Pipeline script `Pipeline script from SCM`. Select `Git` as a source, and enter `https://github.com/overview/overview-server`
     1. Make `*/master` and `*/feature-*` are the branch specifiers
+1. Hook up to GitHub
+    1. Add `[![Build Status](http://jenkins-ci.overviewdocs.com/job/overview-server/badge/icon)](http://jenkins-ci.overviewdocs.com/job/overview-server/)` to `README.md`
+    1. In `overview-server` project settings on GitHub, add "Integrations and Services" -> "Jenkins (GitHub plugin)" -> `https://jenkins-ci.overviewdocs.com/github-webhook/`
