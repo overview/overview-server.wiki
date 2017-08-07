@@ -29,7 +29,7 @@ Here's how to create the new AMI:
 # 3. Create a snapshot, and turn it into an AMI.
 export DEBIAN_FRONTEND=noninteractive
 
-curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 
 
 # http://docs.docker.com/engine/installation/ubuntulinux/
@@ -44,7 +44,7 @@ sudo apt-get -y -q dist-upgrade
 # Again! The first never seems to finish the job...
 sudo apt-get -y -q update
 sudo apt-get -y -q dist-upgrade
-sudo apt-get -y -q install build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4 google-chrome-stable
+sudo apt-get -y -q install build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-client-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-nor tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4 google-chrome-stable
 
 sudo pip3 install docker-compose
 sudo usermod -G docker ubuntu # make "docker start" work for ubuntu
@@ -75,7 +75,7 @@ sudo chmod 755 /etc/rc.local
 git clone https://github.com/overview/overview-server
 sudo systemctl start docker # for docker-compose pull
 
-(cd overview-server && ./sbt '; common/update; common/test:update; worker/update; worker/test:update; update; test:update; db-evolution-applier/update' && auto/setup-coffee-tests.sh && auto/setup-integration-tests.sh && sudo docker-compose pull)
+(cd overview-server && ./sbt '; common/update; common/test:update; worker/update; worker/test:update; update; test:update; db-evolution-applier/update' && sudo docker-compose pull && auto/setup-coffee-tests.sh && auto/setup-integration-tests.sh && (cd web && npm install))
 rm -rf overview-server
 ```
 4. "Stop" the instance (in AWS website)
