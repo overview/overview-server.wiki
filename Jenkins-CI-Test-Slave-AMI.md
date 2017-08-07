@@ -82,4 +82,4 @@ rm -rf overview-server
 5. Create an AMI from the instance, and label it `jenkins-test-slave`
 6. Configure the AMI in Jenkins: log in -> configuration -> system -> AMIS -> AMI ID
 7. Test the new image by triggering a build in Jenkins. If there's an error, "Start" the instance (in step 4) and iterate, fixing bugs.
-8. Terminate down the instance.
+8. Terminate the instance.
