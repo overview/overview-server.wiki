@@ -133,7 +133,7 @@
     1. `Advanced` => `Number of Executors`: `1`
     1. Check `Stop/Disconnect on Idle Timeout`
     1. `Tags`: `role:jenkins-test-slave`, `Name:jenkins-test-slave`, `Environment:ci`
-    1. `IAM Profile`: `jenkins-test-slave`, a role with permission to write to `s3://overview-builds`.
+    1. `IAM Profile`: The description of your IAM "instance-profile" Role. This starts with `arn:` and ends with `instance-profile/jenkins-test-slave` -- a role with permission to write to `s3://overview-builds`.
 1. Add `overview-server` project
     1. Browse to Jenkins and click `Create new jobs`
     1. Name `overview-server`, `Pipeline`, `OK`
