@@ -113,3 +113,32 @@
             --quiet
         ```
     * `chmod +x /etc/cron.daily/letsencrypt`
+1. Set up EC2 spot-instance nodes
+    1. Browse to Jenkins, "Manage Jenkins" -> "Configure System"
+    1. "Add New Cloud" => "Amazon EC2"
+    1. Check `Use EC2 instance profile to obtain credentials`
+    1. Choose region `us-east-1`
+    1. Enter a private key (I forget how I generated this....)
+    1. Advanced -> "Add" an AMI....
+    1. `Description`: `Jenkins-CI`
+    1. `AMI ID`: Build using [[Jenkins-CI Test Slave AMI]] instructions and set the ID here
+    1. `Instance Type`: something big, `Availability Zone`: whatever's best. At time of writing, `C48xlarge` and `us-east-1d` have a good price. (Use the AWS console to find a combination that seems reliable.)
+    1. `Spot Max Bid Price`: whatever -- `0.5` means 50 cents per hour. (Expect 3 builds per hour. Jenkins won't build every commit, if you commit lots of commits at the same time.)
+    1. `Choose Bid Type`: `persistent`
+    1. `Security group names`: `test-slave` (which grants SSH access to `Jenkins-CI` security group)
+    1. `Remote FS root`: `/home/ubuntu`
+    1. `Remove user`: `ubuntu`
+    1. `Labels`: `test-slave`
+    1. `Idle termination time`: `30`
+    1. `Advanced` => `Number of Executors`: `1`
+    1. Check `Stop/Disconnect on Idle Timeout`
+    1. `Tags`: `role:jenkins-test-slave`, `Name:jenkins-test-slave`, `Environment:ci`
+    1. `IAM Profile`: `jenkins-test-slave`, which has permission to write to `s3://overview-builds`
+1. Add `overview-server` project
+    1. Browse to Jenkins and click `Create new jobs`
+    1. Name `overview-server`, `Pipeline`, `OK`
+    1. Check `GitHub project` and enter URL `https://github.com/overview/overview-server`
+    1. Check `GitHub hook trigger for GITScm polling`
+    1. Check `Quiet period` and enter `120` seconds (builds cost time and money; this can save us a few)
+    1. Make the Pipeline script `Pipeline script from SCM`. Select `Git` as a source, and enter `https://github.com/overview/overview-server`
+    1. Make `*/master` and `*/feature-*` are the branch specifiers
