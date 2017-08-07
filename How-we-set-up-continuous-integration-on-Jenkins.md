@@ -149,4 +149,4 @@
     1. On Jenkins, add "Slack" plugin in `Manage Plugins`
     1. On Slack, add "Jenkins" plugin
     1. Copy/paste the `Team Domain` and `Integration Token` from Slack into Jenkins
-   1. On Jenkins, go to "overview-server" -> "configure" 
+    1. (That's it -- the `Jenkinsfile` will handle the rest.)
