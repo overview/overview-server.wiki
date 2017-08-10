@@ -31,7 +31,7 @@ overview-manage deploy overview-server@master staging
 git tag deploy-2015-12-10.01
 git push origin deploy-2015-12-10.01
 # deploy will be really fast -- it's already built
-overview-manage deploy overview-server@deploy-2015-12-10.01 production
+overview-manage deploy overview-server@deploy-2015-12-10.01 staging
 # Test just to be absolutely sure....
 aws-overview-tools/script/staging-stop.sh
 ```
