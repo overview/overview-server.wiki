@@ -8,7 +8,9 @@ AWS_DEFAULT_REGION=us-east-1
 OVERVIEW_MANAGE_HOST=ubuntu@...
 ```
 
-We also assume you've set up [overview-manage](https://github.com/overview/overview-server/wiki/Deploying-from-scratch-to-amazon#set-up-shortcuts-on-your-development-machine)
+We also assume you've set up [overview-manage](https://github.com/overview/overview-server/wiki/Deploying-from-scratch-to-amazon#set-up-shortcuts-on-your-development-machine).
+
+And we assume Jenkins has published a build -- meaning there are no errors.
 
 # Deploy on production (on AWS)
 
