@@ -48,7 +48,7 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 * [[Viewing logs]]
 
 ## Design documents
-
+* [[Architecture Overview]]
 * [[Document Processing Pipelines]]
 * [[Glossary]]
 * [[Coding Style]]
