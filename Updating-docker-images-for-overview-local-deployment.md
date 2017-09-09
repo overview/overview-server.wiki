@@ -13,7 +13,7 @@ Overview-local relies on a number of [docker images](https://github.com/overview
 
 `./release master` updates [overview-docker](https://github.com/overview/overview-docker) on GitHub, this will automatically trigger a build of [Overview Base on Docker Hub](https://hub.docker.com/r/overview/overview-base/), which should then trigger an update to all of the dependent [docker images](https://github.com/overview/overview-local/blob/master/update) required by overview-local. 
 
-You can also build specific tags like `./release deploy-2015-12-10.01` or commits like `./release a1b2c3f4'.
+You can also build specific tags like `./release deploy-2015-12-10.01` or commits like `./release a1b2c3f4`.
 
 You can check to see [if the overview-base build has started](https://hub.docker.com/r/overview/overview-base/builds/). Several dependent containers have to build as well, such as overview-web, overview-searchindex, etc.
 
