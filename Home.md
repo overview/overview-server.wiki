@@ -6,6 +6,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 
 * [Installing and Running Overview](https://github.com/overview/overview-local)
 * [[Configuration]]
+* [[Uploading from the command line]]
 * [[Handling huge document sets]]
 
 ## Developing
@@ -20,7 +21,6 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [[Plugins on Docker Hub]]
   * [[List of Overview Plugin projects]]
 * [[Adding a document language]]
-* [[Uploading files with shell scripts]]
 * [[Developing with the database]]
 * [[Git Workflow]]
 * [[Incantations]] -- command line recipes and SQL queries
