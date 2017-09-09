@@ -38,18 +38,16 @@ aws-overview-tools/script/staging-stop.sh
 
 # Release new Docker images
 
-Docker Hub can only release images we've built with `overview-manage`. So you'll probably end up doing one of these two things:
+Docker Hub can only release images we've built with Jenkins. You'll probably end up doing one of these two things:
 
 ## 1. Release what's on production
 
 ```
-overview-manage deploy overview-server@deploy-2015-12-10.01 production
 overview-docker/release deploy-2015-12-10.01
 ```
 
 ## 2. Release something else
 
 ```
-overview-manage build overview-server@a1b2c3f4
 overview-docker/release a1b2c3f4
 ```
