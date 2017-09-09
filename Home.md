@@ -31,8 +31,6 @@ Most deployments are though the Dockerized overview-local.
 
 * [Installing and Running Overview](https://github.com/overview/overview-local)
 * How to [update overview-local container images](https://github.com/overview/overview-server/wiki/Updating-docker-images-for-overview-local-deployment) after making changes to the source in overview-server.
-* [[Legacy AWS deployment]]
-* [[How we set up continuous integration on Jenkins]]
 * Deployment [[Tagging Policy]]
 * [[Backup Strategies]]
 
@@ -46,6 +44,7 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 * [[Deploying and releasing]] -- everyday commands
 * [[Deploying from scratch to Amazon]]
 * [[Managing Overview on Amazon]]
+* [[How we set up continuous integration on Jenkins]]
 * [[Creating staging instances on Amazon]]
 * [[Viewing logs]]
 
