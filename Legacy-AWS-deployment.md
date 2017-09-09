@@ -1,3 +1,7 @@
+
+# Deployment using legacy AWS process
+We strongly recommend you use [overview-local](https://github.com/overview/overview-local) for new deployment. 
+
 All these recipes assume you've set these environment variables:
 
 ```
@@ -12,7 +16,7 @@ We also assume you've set up [overview-manage](https://github.com/overview/overv
 
 And we assume Jenkins has published a build -- meaning there are no errors.
 
-# Deploy on production (on AWS)
+# Deploy on production (AWS)
 
 ```
 git tag deploy-2015-12-10.01
