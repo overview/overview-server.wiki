@@ -6,11 +6,7 @@ Getting changes made to [overview-server](https://github.com/overview/overview-s
 3. update your overview-local instance. 
 
 ### Updating overview-server
-Get new code committed to overview-server, tagged, and rolled into a zip file on AWS using Overview Manage scripts. Minimally, something like
-
-`overview-manage build overview-server@7ef4def`
-
-where the hex string is the revision you want to build.
+Get new code committed to overview-server, after which it should automatically be built by our [Jenkins integration]()https://github.com/overview/overview-server/wiki/How-we-set-up-continuous-integration-on-Jenkins.
 
 ### Updating Docker images
 Overview-local relies on a number of [docker images](https://github.com/overview/overview-local/blob/master/update), which are updated from overview-local via [overview-docker](https://github.com/overview/overview-docker). 
