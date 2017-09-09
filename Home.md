@@ -10,7 +10,6 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 
 ## Developing
 * [[Setting up a development environment]]
-* [[How we set up continuous integration on Jenkins]]
 * [[Testing]]
 * Writing Plugins
   * [[Overview API Overview]]
@@ -32,8 +31,11 @@ Most deployments are though the Dockerized overview-local.
 
 * [Installing and Running Overview](https://github.com/overview/overview-local)
 * How to [update overview-local container images](https://github.com/overview/overview-server/wiki/Updating-docker-images-for-overview-local-deployment) after making changes to the source in overview-server.
+* [[Legacy AWS deployment]]
+* [[How we set up continuous integration on Jenkins]]
 * Deployment [[Tagging Policy]]
 * [[Backup Strategies]]
+
 
 
 Some other useful things you may want to do
