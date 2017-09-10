@@ -1,6 +1,9 @@
 If you're deploying Overview -- either on your own machine, in your company's intranet or on the cloud -- you'll want to consider the worst. What happens if all Overview's files become unavailable?
 
-# 1. Analyze Your Needs
+# 1. The recommended approach
+We recommend [overview-local](https://github.com/overview/overview-local) for all new deployments. It includes [backup and restore programs](https://github.com/overview/overview-local#backing-up-overviews-data-on-linux). Be sure to stop the server before backing up or restoring, or you may get inconsistent data.
+
+# 2. Rolling your own 
 
 First, take a few minutes to decide: what problems are you worried about, and how hard to you want to work to solve them?
 
