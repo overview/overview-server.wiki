@@ -1,6 +1,6 @@
+We strongly recommend you use [overview-local](https://github.com/overview/overview-local) for new deployment. These instructions are for the core Overview team maintaining the production server at overviewdocs.com.
 
 # Deployment using legacy AWS process
-We strongly recommend you use [overview-local](https://github.com/overview/overview-local) for new deployment. 
 
 All these recipes assume you've set these environment variables:
 
@@ -14,7 +14,7 @@ OVERVIEW_MANAGE_HOST=ubuntu@...
 
 We also assume you've set up [overview-manage](https://github.com/overview/overview-server/wiki/Deploying-from-scratch-to-amazon#set-up-shortcuts-on-your-development-machine).
 
-And we assume Jenkins has published a build -- meaning there are no errors.
+After each push to the repo Jenkins does a build and test. You can see the current build status [here](https://jenkins-ci.overviewdocs.com/). The rest of these instructions assumes Jenkins has published a build -- meaning there are no errors.
 
 # Deploy on production (AWS)
 
