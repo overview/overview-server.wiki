@@ -17,6 +17,7 @@ Variable | Default | Meaning
 `OV_MULTI_USER` | `false` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
 `OV_WELCOME_BANNER` | (unset) | Message to display on welcome screen (if multi-user). Show a logo if not set.
 `OV_URL` | (unset) | If set, redirect users to this URL if they reached Overview via another URL
+`OV_DOMAIN_NAME` | (unset) | See [overview-local docs](https://github.com/overview/overview-local#free-and-easy-ssl). We encourage you to set `OV_URL` and `OV_MULTI_USER` if you set this, so errors in your configuration won't make all your documents public.
 `OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
 `OV_ADMIN_ONLY_EXPORT` | `false` | Allow only admin users to export and share document sets
 `OV_N_DOCUMENT_CONVERTERS` | `1` | Maximum total number of PDF/LibreOffice/Tesseract processes to run simultaneously (each takes 100% CPU, so don't set this higher than the number of processors) (worker only)
