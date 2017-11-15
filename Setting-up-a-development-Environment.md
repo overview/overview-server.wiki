@@ -4,50 +4,21 @@ We support Mac OS X, Windows and Linux. You need to be comfortable with command-
 
 1. Install dependencies:
   * [Docker](https://www.docker.com/) (on Ubuntu, you'll need to `pip install docker-compose` as well)
-  * [Java 8 Development Kit, 64-bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
   * [Git](https://git-scm.com/downloads)
-  * [LibreOffice](https://www.libreoffice.org/download/libreoffice-fresh/)
-  * [Tesseract](https://github.com/tesseract-ocr/tesseract)
-2. `git clone https://github.com/overview/overview-server.git`
-3. `cd overview-server`
-4. Add the following to your .bashrc file and re-start your shell, or just run these commands
-```
-export DATABASE_PORT=9010
-export DATABASE_NAME=overview-dev
-```
-5. Start all of Overview's services (like Postgres and Elastic Search) by doing
-`docker-compose up`
-6. Then run `./dev` in a different terminal window.
+1. `git clone https://github.com/overview/overview-server.git`
+1. `cd overview-server`
+1. `docker-compose up`
 
-That last command will take a long time the first time you run it -- maybe an hour -- as it downloads and compiles components. When the text stops, it's ready. You should see this:
+That last command will take a long time the first time you run it -- maybe hours -- as it downloads and compiles components. When the text stops, it's ready.
 
-```
-[overview-server] --- (Running the application from SBT, auto-reloading is enabled) ---
-[overview-server] 
-[overview-server] [info] play - Listening for HTTP on /0:0:0:0:0:0:0:0:9000
-[overview-server] 
-[overview-server] (Server started, use Ctrl+D to stop and go back to the console...)
-```
-
-Kill everything with Ctrl+C. (Ignore the Ctrl+D suggestion.)
-
-On Windows and Mac, if you see this error
-
-    ERROR: Couldn't connect to Docker daemon - you might need to run `docker-machine start default`.
-
-it means the Docker Virtual Machine -- which we use to run Postgres and Redis -- isn't running, so you need to start it again by running these commands
-
-    docker-machine start default
-    eval "$(docker-machine env default)"
-
-then run `./dev` again.
+You should also set up integration tests. Install [Node](https://nodejs.org/en/) LTS so you can run those. (Test that `node --version` is greater than `8` and that `npm --version` does not produce an error.)
 
 # Logging in
 
 You can set the OVERVIEW_MULTI_USER flag to false (see [configuration](https://github.com/overview/overview-server/wiki/Configuration)) to bypass all login and user management. Or you can use the default admin login, `admin@overviewdocs.com`/`admin@overviewdocs.com`. Or you can register a new user. Overview won't actually email you, but you can read the email it _would_ have sent on the console where you ran `./dev`.
 
 # Getting plugins running
-A fressh development install does not have plugins configured (Word cloud, Entities, etc.) To get these to appear in the Add View menu, you need to do two things:
+A fresh development install does not have plugins configured (Word cloud, Entities, etc.) To get these to appear in the Add View menu, you need to do two things:
 
 * Add the plugins from the Admin menu, giving a URL and description for each. For a normal development environment, the url will be `http://localhost:[port]` where port matches the numbers in [plugins.yml](https://github.com/overview/overview-server/blob/master/plugins.yml)
 * Then start the plugins running with `docker-compose -f plugins.yml up` 
@@ -56,26 +27,44 @@ A fressh development install does not have plugins configured (Word cloud, Entit
 
 Overview is a hive of servers. Here they are:
 
-* [PostgreSQL](http://www.postgresql.org/), [ElasticSearch](https://www.elastic.co/products/elasticsearch) and [Redis](http://redis.io/): started by `docker-compose`. Read `docker-compose.yml` for details. To configure these, learn about Docker and go nuts.
-* *overview-server*: a [Play](https://playframework.com/) web server that listens on port 9000, with source code in `app/` and unit tests in `test/`. If Play is running while you edit the source code (in `app/`), Play will automatically recompile the next time you load a page.
-* *worker*: a plain Java program, with source code and tests in `worker/`. It won't restart when you edit code.
+* [PostgreSQL](http://www.postgresql.org/): stores our data _about_ documents. (Actual documents are stored elsewhere.)
+* [Redis](http://redis.io): caches stuff.
+* *overview-server*: a [Play](https://playframework.com/) web server that listens at http://localhost:9000, with source code in `web/`. If Play is running while you edit the source code (in `web/`), Play will automatically recompile the next time you load a page.
+* *worker*: a plain Java program, with source code and tests in `worker/`. It won't restart when you edit code -- at least, not by default.
 * *plugins*: Each plugin is in fact a [tiny web server](https://github.com/overview/overview-server/wiki/Overview-API-Overview). To start them all, `docker-compose -f plugins.yml up`
 
-`./dev` really runs `docker-compose start; ./sbt worker/run; ./sbt run`. If you're going to fiddle, you should probably run each command in its own console.
+If you're going to fiddle, you should probably run each command in its own console.
+
+# Incantations
+
+* `./sbt web/test`: Compiles and unit-tests the code in `web/`.
+* `./sbt '; project web; ~test-quick'`: Useful when coding in `web/`. Recompiles and re-tests, every time a file changes. It's equally great for the `worker` and `common` projects.
+    * Beware: if you run `~test-quick` while `dev` is also hosting a web server, you can hit a race: `dev` will recompile when you refresh the web page, and `~test-quick` will recompile when you save a file. They'll step on each other's toes and one will crash. Train yourself to wait for `./sbt ~test-quick` to finish its work before you refresh the page.
+* `./sbt db-evolution-applier/run`: runs `db-evolution-applier/src/main/resources/migration/*.sql` on the development database. For the test database, use `./sbt test-db-evolution-applier/run`.
+* `./auto/test-coffee.sh`: continually re-runs JavaScript unit tests in `web/test/js/`.
+* `./auto/test-coffee-once.sh`: just runs the tests once
+* `./build overview-server.zip`: creates a build, `overview-server.zip`.
+* `./auto/psql.sh` and `./auto/psql.sh overview-test`: log in to the `overview-dev` and `overview-test` databases, respectively. [PostgreSQL SQL Documentation](http://www.postgresql.org/docs/9.4/interactive/sql.html)
+
+All these commands will transparently run inside a Docker container. That means you won't need to install any dependencies.
+
+# Where's my data?
+
+Everything goes in Docker volumes. You can see those volumes in `docker-compose.yml`. Here are the Docker volumes we use:
+
+* Document Sets and document metadata go in `database` (Postgres)
+* File contents (raw uploaded files and ready-to-view PDFs) go in `blob-storage` (flat files; in production it's S3)
+* Search indexes (one per document set) go in `search` (flat files)
+* Build stuff goes in `homedir`
+
+To make Overview stop, hit `Ctrl+C`. If you want everything destroyed, add the _scary_ option `-v` to the non-scary command, `docker-compose down`. The `-v` option will delete all Overview data. You've been warned.
 
 ## Hacking Docker services
 
-Run `docker-compose stop` to stop services and `docker-compose pull` to grab new versions from Docker Hub. To see logs, run `docker-compose logs overview-dev-database` (other servers: `overview-dev-searchindex`, `overview-test-searchindex`, `overview-dev-redis`).
-
-To "log in" to one of those servers' containers to investigate files, run `docker-compose run overview-dev-searchindex bash`. The container you're looking in will be totally unaware of the running process, but the filesystem may be interesting to you.
-
-To actually connect to the servers, you'll first need their IP. On Windows/Mac OS X, run `docker-machine ip`. On Linux, use `localhost`.
-
-To fiddle with the database, run `psql -U overview -h [IP] -p 9010 overview-dev`. [PostgreSQL SQL Documentation](http://www.postgresql.org/docs/9.4/interactive/sql.html)
-
-To fiddle with the search index, install [elasticsearch-py](https://www.elastic.co/guide/en/elasticsearch/client/python-api/current/index.html) and connect to `IP:9200`. [elasticsearch-dsl manual](http://elasticsearch-dsl.readthedocs.org/en/latest/) [ElasticSearch reference](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)
-
-To fiddle with Redis, install [redis-cli](http://redis.io) and run `redis -h [IP] -p 9020`. [Redis command reference](http://redis.io/commands)
+* `docker ps` shows running Docker containers. (A "container" is basically a Linux process. Even if you're on Windows or Mac.)
+* `docker ps -a` shows running _and_ "stopped" Docker containers.
+* `auto/docker-exec.sh bash` will run `bash` inside the _already-running_ "dev" container (which you run by calling `docker-compose up`)
+* `auto/docker-run.sh bash` will run `bash` inside a fresh "dev" container. This will have the same _persisted_ data (built files, search indexes, etc) as the running "dev" container, but it won't be able to "see" the running "dev" container.
 
 ## Hacking the web server
 
@@ -87,7 +76,7 @@ Beware: if you run both commands simultaneously, `sbt` will destroy its own file
 
 ## Hacking the worker
 
-To run just the worker, run `./sbt worker/re-start`. It will restart every time you change a file in `worker/src/main` or `common/src/main`.
+To run just the worker, run `./sbt worker/re-start`. It will restart every time you change a file in `worker/src/main` or `common/src/main`. (You'll probably want to have `docker-compose up -d database redis` running. You might not want the web server running.)
 
 To run unit tests every time you change a file in `worker/src` or `common/src/main`, run `./sbt '; project worker; ~test-quick'`.
 
@@ -97,32 +86,10 @@ Beware: if you run `worker/re-start` and `; project worker; ~test-quick` simulta
 
 To run unit tests every time you change a file in `common/src`, run `./sbt '; project common; ~test-quick'`.
 
-## Running database migrations
-
-Database migrations are stored in `conf/db/migration`, in alphabetical order. Do not edit them. Instead, add a new file when you want to change the schema.
-
-Run pending migrations on your dev database using `./sbt db-evolution-applier/run`. Run them on your test database using `./sbt test-db-evolution-applier/run`.
-
 ## Hacking CoffeeScript/JavaScript
-
-Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-coffee-tests.sh`.
 
 Run `auto/test-coffee.sh` to auto-test all CoffeeScript/JavaScript code any time it changes. The code is in `app/assets/javascripts` and the tests are in `test/assets/javascripts`.
 
 ## Running/writing integration tests
 
-Adding a new feature? Fixing a regression? You should write an integration test. An integration test starts with a fresh install and ends with something the user sees.
-
-Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-integration-tests.sh`. Then run `auto/test-integration.sh`.
-
-# Eclipse
-
-* Get the Scala IDE for eclipse at http://scala-ide.org. If you are running Eclipse 4.2 (Juno), make sure you get the correct version of the plugin: http://scala-ide.org/download/nightly.html#scala_ide_helium_nightly_for_eclipse_42_juno
-* The Scala IDE Set Diagnostic tool may recommend increasing memory. See http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse for details. To edit eclipse.ini, right click on the Eclipse icon and select "Show Package Contents". Eclipse.ini is in the Contents/MacOS folder.
-* Install the Scala IDE Play plugin http://scala-ide.org/docs/tutorials/play/index.html
-* In a terminal, run `./sbt all/compile`
-* In a terminal, `play eclipse`
-* Start Eclipse
-* Import `overview-server` as a project, along with the following sub-directories:
-  * common
-  * worker
+Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-integration-tests.sh`. Then run `auto/test-integration.sh`. This expects Overview to be listening at http://localhost:9000.
