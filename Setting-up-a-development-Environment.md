@@ -38,8 +38,8 @@ If you're going to fiddle, you should probably run each command in its own conso
 # Incantations
 
 * `./sbt web/test`: Compiles and unit-tests the code in `web/`.
-* `./sbt '; project web; ~test-quick'`: Useful when coding in `web/`. Recompiles and re-tests, every time a file changes. It's equally great for the `worker` and `common` projects.
-    * Beware: if you run `~test-quick` while `dev` is also hosting a web server, you can hit a race: `dev` will recompile when you refresh the web page, and `~test-quick` will recompile when you save a file. They'll step on each other's toes and one will crash. Train yourself to wait for `./sbt ~test-quick` to finish its work before you refresh the page.
+* `./sbt '; project web; ~testQuick'`: Useful when coding in `web/`. Recompiles and re-tests, every time a file changes. It's equally great for the `worker` and `common` projects.
+    * Beware: if you run `~testQuick` while `dev` is also hosting a web server, you can hit a race: `dev` will recompile when you refresh the web page, and `~testQuick` will recompile when you save a file. They'll step on each other's toes and one will crash. Train yourself to wait for `./sbt ~testQuick` to finish its work before you refresh the page.
 * `./sbt db-evolution-applier/run`: runs `db-evolution-applier/src/main/resources/migration/*.sql` on the development database. For the test database, use `./sbt test-db-evolution-applier/run`.
 * `./auto/test-coffee.sh`: continually re-runs JavaScript unit tests in `web/test/js/`.
 * `./auto/test-coffee-once.sh`: just runs the tests once
@@ -70,21 +70,21 @@ To make Overview stop, hit `Ctrl+C`. If you want everything destroyed, add the _
 
 To run just the web server, run `./sbt run`. It will restart every time you change a file in `app/`, `test/`, or `common/src/main` and then reload.
 
-To run unit tests every time you change a file in `app/` or `test`/, run `./sbt ~test-quick`.
+To run unit tests every time you change a file in `app/` or `test`/, run `./sbt '; project web; ~testQuick'`.
 
-Beware: if you run both commands simultaneously, `sbt` will destroy its own files, leading to errors. Train yourself to wait for `./sbt ~test-quick` to finish its work before you refresh the page.
+Beware: if you run both commands simultaneously, `sbt` will destroy its own files, leading to errors. Train yourself to wait for `~testQuick` to finish its work before you refresh the page.
 
 ## Hacking the worker
 
 To run just the worker, run `./sbt worker/re-start`. It will restart every time you change a file in `worker/src/main` or `common/src/main`. (You'll probably want to have `docker-compose up -d database redis` running. You might not want the web server running.)
 
-To run unit tests every time you change a file in `worker/src` or `common/src/main`, run `./sbt '; project worker; ~test-quick'`.
+To run unit tests every time you change a file in `worker/src` or `common/src/main`, run `./sbt '; project worker; ~testQuick'`.
 
-Beware: if you run `worker/re-start` and `; project worker; ~test-quick` simultaneously, `sbt` will destroy its own files, leading to errors. Run one and then the other. Or don't auto-restart the worker; just run `./sbt worker/run` instead.
+Beware: if you run `worker/re-start` and `; project worker; ~testQuick` simultaneously, `sbt` will destroy its own files, leading to errors. Run one and then the other. Or don't auto-restart the worker; just run `./sbt worker/run` instead.
 
 ## Hacking common code
 
-To run unit tests every time you change a file in `common/src`, run `./sbt '; project common; ~test-quick'`.
+To run unit tests every time you change a file in `common/src`, run `./sbt '; project common; ~testQuick'`.
 
 ## Hacking CoffeeScript/JavaScript
 
