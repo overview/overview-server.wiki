@@ -92,4 +92,4 @@ Run `auto/test-coffee.sh` to auto-test all CoffeeScript/JavaScript code any time
 
 ## Running/writing integration tests
 
-Install [NodeJS](https://nodejs.org/en/). Then run `auto/setup-integration-tests.sh`. Then run `auto/test-integration.sh`. This expects Overview to be listening at http://localhost:9000.
+Run `integration-tests/run` to test everything. This expects `./dev` to be running.
