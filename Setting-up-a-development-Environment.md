@@ -7,7 +7,7 @@ We support Mac OS X, Windows and Linux. You need to be comfortable with command-
   * [Git](https://git-scm.com/downloads)
 1. `git clone https://github.com/overview/overview-server.git`
 1. `cd overview-server`
-1. `docker-compose up`
+1. `./dev`
 
 That last command will take a long time the first time you run it -- maybe hours -- as it downloads and compiles components. When the text stops, it's ready.
 
