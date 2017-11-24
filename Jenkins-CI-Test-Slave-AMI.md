@@ -1,13 +1,14 @@
 We run automated tests on as many features as we can.
 
+**TODO wipe all this out. Jenkins now works with cloud-init scripts, so we should make this a cloud-init. The only problem: AWS's default 8GB might not be enough space, and I don't know how to increase it.**
+
 # Creating a new jenkins-test-slave AMI
 
-Normally, each push to master will make Jenkins spin up a test slave to run automated tests. The image keeps a cached copy of the libraries it used to compile and test Overview when the image was created.
+Normally, each push to master will make Jenkins spin up a test slave to run automated tests.
 
-That's normally fine. There are two reasons it might not be:
+That slave needs to run _something_ -- an Amazon Machine Image containing an operating system and Jenkins slave.
 
-1. Our library dependencies change. Since Jenkins spins up a new instance each time it runs a test, each new instance needs to download the latest versions of libraries. This slows things down testing incrementally -- after a year or two, a refresh may be in order.
-2. When our dependencies (Java, Tesseract, LibreOffice, Node) change, the test slave won't have the software we need. We need to install those new dependencies.
+We try to keep the slave image minimal, so we won't need to change it often. But every once in a while, you may need to change the build environment; and then you'll need to use this guide.
 
 Here's how to create the new AMI:
 
@@ -29,54 +30,15 @@ Here's how to create the new AMI:
 # 3. Create a snapshot, and turn it into an AMI.
 export DEBIAN_FRONTEND=noninteractive
 
-curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
-
-
-# http://docs.docker.com/engine/installation/ubuntulinux/
-sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
-echo "deb https://apt.dockerproject.org/repo ubuntu-zesty main" | sudo tee /etc/apt/sources.list.d/docker.list
-
-curl https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-echo 'deb http://dl.google.com/linux/deb/ stable non-free main' | sudo tee /etc/apt/sources.list.d/google.list
+# https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu zesty stable"
 
 sudo apt-get -y -q update
 sudo apt-get -y -q dist-upgrade
-# Again! The first never seems to finish the job...
-sudo apt-get -y -q update
-sudo apt-get -y -q dist-upgrade
-sudo apt-get -y -q install awscli build-essential ca-certificates ca-certificates-java docker-engine firefox libreoffice openjdk-8-jdk openjdk-8-jre-headless nodejs postgresql-client-9.6 tesseract-ocr tesseract-ocr-ara tesseract-ocr-cat tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-nld tesseract-ocr-por tesseract-ocr-nor tesseract-ocr-ron tesseract-ocr-rus tesseract-ocr-spa tesseract-ocr-swe xvfb unzip zip libyaml-dev python3 python3-dev python3-pip libxss1 libgconf2-4 google-chrome-stable
-
+sudo apt-get -y -q install awscli ca-certificates docker-ce unzip python3-pip openjdk-8-jre-headless
 sudo pip3 install docker-compose
 sudo usermod -G docker ubuntu # make "docker start" work for ubuntu
-
-cat <<'EOF' | sudo tee /etc/rc.local
-#!/bin/bash
-# Set JENKINS_URL and SLAVE_NAME
-QS=$(curl "http://169.254.169.254/latest/user-data") # e.g., "JENKINS_URL=xxx&SLAVE_NAME=xxx&..."
-saveIFS="$IFS"
-IFS="&"
-set -- $QS
-for assignment in $*; do
-  # e.g., "declare JENKINS_URL=xxx"
-  declare "$assignment"
-done
-IFS="$saveIFS"
-curl "$JENKINS_URL"jnlpJars/slave.jar -o /tmp/slave.jar && \
-  sudo -u ubuntu java -jar /tmp/slave.jar -jnlpUrl "$JENKINS_URL"computer/"$SLAVE_NAME"/slave-agent.jnlp
-EOF
-sudo chown root:root /etc/rc.local
-sudo chmod 755 /etc/rc.local
-
-# Cache Java/Node dependencies.
-#
-# Do this before creating an AMI. It's unnecessary, and it doesn't cache the
-# dependencies of *future* versions of Overview.... Nevertheless, it saves a
-# ton of time each build.
-git clone https://github.com/overview/overview-server
-sudo systemctl start docker # for docker-compose pull
-
-(cd overview-server && ./sbt '; common/update; common/test:update; worker/update; worker/test:update; update; test:update; db-evolution-applier/update' && sudo docker-compose pull && auto/setup-coffee-tests.sh && auto/setup-integration-tests.sh && (cd web && npm install))
-rm -rf overview-server
 ```
 4. "Stop" the instance (in AWS website)
 5. Create an AMI from the instance, and label it `jenkins-test-slave`
