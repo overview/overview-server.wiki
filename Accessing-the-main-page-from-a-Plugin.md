@@ -110,4 +110,6 @@ Your plugin may send these messages to the Overview web client at any time. Each
     * The bitset must map `documentId & 0xffffffff` to `1` iff the document should appear in the returned document list.
     * The bitset must be encoded such that the most-significant bit of the first byte will be document `0`, the second-most-significant bit will be document `1`, and so on. Overview will ignore bits referring to documents that do not exist.
     * Overview will AND this bitset with all other filters': the search phrase, tags, and any other ViewFilters.
+* `setViewFilterChoices(choices)`: overwrites `setViewFilter`'s `options.choices`. Does not change the current document list.
+* `setViewFilterSelection({ ids, operation })`: sets `ids` and `operation` in the select box that you created with `setViewFilter`. `ids` is an Array of Strings; `operation` is one of `"any"`, `"all"` or `"none"`.
 * `patchDocument(options)`: if you pass `options.title`, saves a new title on the document. If you pass `options.metadata`, saves new metadata. (These will cause a `notify:document`.)
