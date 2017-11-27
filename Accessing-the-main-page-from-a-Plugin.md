@@ -102,7 +102,7 @@ Your plugin may send these messages to the Overview web client at any time. Each
 * `setViewFilter(options)`: adds another search filter that works even when the plugin is not visible. This requires several options:
   * `renderOptions`: see [FilterView comments](https://github.com/overview/overview-server/blob/master/web/js/apps/DocumentListParamsSelector/views/FilterView.js)
   * `choices`: see [FilterView comments](https://github.com/overview/overview-server/blob/master/web/js/apps/DocumentListParamsSelector/views/FilterView.js)
-  * `url`: a URL -- presumably to an endpoint in your plugin -- that the Overview _server_ will access when filtering documents. Overview will send an HTTP `GET` request to the given URL, adding `apiToken`, `ids` and `operation` to the query string.
+  * `url`: a URL -- presumably to an endpoint in your plugin -- that the Overview _server_ will access when searching for documents. Overview will send an HTTP `GET` request to the given URL, adding `apiToken`, `ids` and `operation` to the query string.
     * **Security risk**: since Overview sends an API key to this URL, it grants the URL's web server access to all your documents. Use an HTTPS URL that you trust with your documents.
     * The `ids` are Strings the plugin specified in `options.choices`, comma-separated. (Do not allow commas in your IDs.)
     * The `operation` determines how the filter is to interpret those IDs: documents matching `"any"`, `"all"` or `"none"` of them.
