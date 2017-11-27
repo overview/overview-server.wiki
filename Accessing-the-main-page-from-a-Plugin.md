@@ -25,7 +25,7 @@ Here's what you need to know:
 
 ## Calling Conventions
 
-Think of a `postMessage()` call like a function call. Here's an example:
+Think of a `postMessage()` call to Overview as a function call. Here's an example:
 
 ```javascript
 const message = {
