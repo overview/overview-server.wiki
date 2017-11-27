@@ -21,7 +21,7 @@ Here's what you need to know:
 * This interface is made for plugins to control the **Overview web client** on behalf of the user.
 * `window.parent.postMessage()` happens from the **plugin web page**. If you want your plugin's HTTP backend to control Overview's web client, you'll need to do it through your plugin web page.
 * `window.parent.postMessage(...)` returns immediately, and it never gives a return value.
-* Your plugin web page can _only_ `postMessage` to the Overview web client it appears in: it cannot message any other recipient. In particular, the Overview web client is _not_ the [Overview REST API](https://overviewproject.docs.apiary.io/), nor is it Overview's web server. (Your plugin may access Overview's REST API over traditional HTTP; it may not send requests to Overview's HTTP web server outside of the API.)
+* Your plugin web page can _only_ `postMessage` to the Overview web client it appears in: it cannot message any other recipient. In particular, the Overview web client is _not_ the [Overview REST API](https://overviewproject.docs.apiary.io/), nor is it Overview's web server. (Your plugin may access Overview's REST API over traditional HTTP; it may not send requests to Overview's web server outside of the API.)
 
 ## Calling Conventions
 
