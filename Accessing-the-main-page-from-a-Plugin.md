@@ -12,7 +12,7 @@ Here's a plugin that documents how to set Overview's selection from within a plu
 
 https://github.com/overview/overview-apps/blob/master/document-list-params/show.html
 
-# Guide To Overview's window.postMessage() Interface
+# Overview's window.postMessage() Interface
 
 ## Message-sending Concepts
 
