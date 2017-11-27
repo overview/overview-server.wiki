@@ -108,5 +108,6 @@ Your plugin may send these messages to the Overview web client at any time. Each
     * The `operation` determines how the filter is to interpret those IDs: documents matching `"any"`, `"all"` or `"none"` of them.
     * The server must respond with an `application/octet-stream` bitset.
     * The bitset must map `documentId & 0xffffffff` to `1` iff the document should appear in the returned document list.
+    * The bitset will be encoded such that the most-significant bit of the first byte will be document `0`, the second-most-significant bit will be document `1`, and so on.
     * Overview will AND this bitset with all other filters': the search phrase, tags, and any other ViewFilters.
-* `patchDocument(options)`: if you pass `options.title`, sets a new title on the document. If you pass `options.metadata`, sets new metadata.
+* `patchDocument(options)`: if you pass `options.title`, saves a new title on the document. If you pass `options.metadata`, saves new metadata. (These will cause a `notify:document`.)
