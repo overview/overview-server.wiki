@@ -39,7 +39,7 @@ window.postMessage(message, '*')    // postMessage() with message and origin
 * The **args** is an Array of arguments. Most calls accept one argument, so use a single-element Array.
 * `window.postMessage()` requires an "origin" argument, and we passed `'*'` here. That's a red flag, so let's go into detail. The _origin_ security layer lets your plugin prevent itself from sending a message to a server you don't expect. That keeps your plugin's _data_ away from an evil Overview lookalike. If your plugin derives its data from a valid `apiKey` (which an evil Overview lookalike can't guess), and if your plugin is accessible from multiple Overview instances (such as a development instance, a staging instance and a production instance), then it makes sense to pass `'*'` as the origin. Many plugins don't store any data _at all_: for them, an origin of `'*'` is fine.
 
-## Automatic Messages from Overview
+## Automatic "notify:" Messages from Overview
 
 The Overview web page will keep your plugin abreast of what the user is doing. Listen for its messages like this:
 
@@ -55,5 +55,30 @@ window.addEventListener('message', function(ev) {
 })
 ```
 
-Overview will post these messages to the plugin iframe, each containing `event` and `args`, whether or not you add a listener.
+Overview will post these messages to the plugin iframe, each containing `event` and `args`, whether or not you have added a listener.
 
+### Calls that "return" values
+
+As mentioned above, there is no return value from `window.postMessage()`. But you _can_ request that Overview send a `notify:` message. This is especially important when your plugin's iframe first loads: first your plugin needs to start listening for messages, and _then_ it can request that Overview notify it of what it cares about.
+
+For instance:
+
+```javascript
+window.addEventListener('message', function(ev) {
+  if (ev.data.event === 'notify:documentListParams') {
+    console.log("The document list is now: " + JSON.stringify(ev.data.args[0]))
+  }
+})
+
+window.postMessage({ call: 'notifyDocumentListParams' }, '*')
+// Very soon, Overview will send a 'notify:documentListParams' message.
+```
+
+## List of notify: messages
+
+The Overview web client will automatically send these messages to your plugin after their values change or your plugin requests them.
+
+* `notify:documentListParams`: `args[0]` contains the DocumentListParams, an Object describing the current search criteria for the documents the Overview web client is displaying. In this guide, we've used `{ q: "search" }` as a frequent example. See https://github.com/overview/overview-server/blob/master/web/js/apps/Show/models/DocumentListParams.js for living documentation.
+* `notify:documentList`: `args[0]` contains an Object with `{ length: <Number> }`. The document list length changes to `null` whenever the user tries to search for new documents; it will change to non-`null` when the server responds with a count.
+* `notify:documentSet`: `args[0]` contains a DocumentSet Object. This has a `metadataSchema` Object describing all metadata fields.
+* `notify:document`: `args[0]` contains an Object with `{ id, title, snippet, pageNumber, url, metadata, indexInDocumentList }`.
