@@ -74,7 +74,7 @@ window.postMessage({ call: 'notifyDocumentListParams' }, '*')
 // Very soon, Overview will send a 'notify:documentListParams' message.
 ```
 
-## List of notify: messages
+## List of notify: Messages
 
 The Overview web client will automatically send these messages to your plugin after their values change or your plugin requests them.
 
@@ -82,3 +82,31 @@ The Overview web client will automatically send these messages to your plugin af
 * `notify:documentList`: `args[0]` contains an Object with `{ length: <Number> }`. The document list length changes to `null` whenever the user tries to search for new documents; it will change to non-`null` when the server responds with a count.
 * `notify:documentSet`: `args[0]` contains a DocumentSet Object. This has a `metadataSchema` Object describing all metadata fields.
 * `notify:document`: `args[0]` contains an Object with `{ id, title, snippet, pageNumber, url, metadata, indexInDocumentList }`.
+
+## List of Function Calls
+
+Your plugin may send these messages to the Overview web client at any time. Each will make the Overview web client do something:
+
+* `goToNextDocument()`: navigate to the next document in the document list.
+* `goToPreviousDocument()`: navigate to the previous document in the document list.
+* `notifyDocumentListParams()`: send the plugin a `notify:documentListParams` message.
+* `notifyDocumentList()`: send the plugin a `notify:documentList` message.
+* `notifyDocumentSet()`: send the plugin a `notify:documentSet` message.
+* `notifyDocument()`: send the plugin a `notify:document` message.
+* `openMetadataSchemaEditor()`: open the metadata schema editor.
+* `postMessageToPluginIframes(...)`: sends a `window.postMessage()` message to all plugin iframes. This calling convention is different: call it like `{ call: 'postMessageToPluginIframes', message: "here is the message" }`. The recipients will see `message` as their `ev.data`. In this example, they will see `"here is the message"`: Overview will not touch the message, and it won't wrap it with an `event` or `args`.
+* `refineDocumentListParams(changedParams)`: changes one aspect of the search parameters and searches for documents matching the new parameters. For instance, if the user has already searched for tag "A" and you send `{ q: "search" }`, then the user will now be searching for documents matching the search phrase "search" with tag "A". You can also "un-set" a certain part of the search by passing it as `null`: for instance, `{ q: null }`.
+* `setDocumentListParams(newParams)`: changes all aspects of the search parameters and searches for documents matching what you request. For instance, if the user has already searched for tag "A" and you send `{ q: "search" }`, then the user will now be searching for documents matching the search phrase "search" with any tag.
+* `setModalDialog(options)`: opens a modal dialog atop of Overview containing an `iframe` pointed at `options.url`. Pass `{ url: null }` to dismiss the dialog. (The user can also dismiss the dialog by clicking an "X" in its corner.)
+* `setRightPane(options)`: opens a right pane to the right of the document list containing an `iframe` pointed at `options.url`. Pass `{ url: null }` to close the pane.
+* `setViewFilter(options)`: adds another search filter that works even when the plugin is not visible. This requires several options:
+  * `renderOptions`: see [FilterView comments](https://github.com/overview/overview-server/blob/master/web/js/apps/DocumentListParamsSelector/views/FilterView.js)
+  * `choices`: see [FilterView comments](https://github.com/overview/overview-server/blob/master/web/js/apps/DocumentListParamsSelector/views/FilterView.js)
+  * `url`: a URL -- presumably to an endpoint in your plugin -- that Overview will access when filtering documents. Overview will send an HTTP `GET` request to the given URL, adding `apiToken`, `ids` and `operation` to the query string.
+    * **Security risk**: since Overview sends an API key to this URL, it grants the URL's web server access to all your documents. Use an HTTPS URL that you trust with your documents.
+    * The `ids` are Strings the plugin specified in `options.choices`, comma-separated. (Do not allow commas in your IDs.)
+    * The `operation` determines how the filter is to interpret those IDs: documents matching `"any"`, `"all"` or `"none"` of them.
+    * The server must respond with an `application/octet-stream` bitset.
+    * The bitset must map `documentId & 0xffffffff` to `1` iff the document should appear in the returned document list.
+    * Overview will AND this bitset with all other filters': the search phrase, tags, and any other ViewFilters.
+* `patchDocument(options)`: if you pass `options.title`, sets a new title on the document. If you pass `options.metadata`, sets new metadata.
