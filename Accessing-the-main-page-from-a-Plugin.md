@@ -59,7 +59,7 @@ Overview will post these messages to the plugin iframe, each containing `event` 
 
 ### Calls that "return" values
 
-As mentioned above, there is no return value from `window.postMessage()`. But you _can_ request that Overview send a `notify:` message. This is especially important when your plugin's iframe first loads: first your plugin needs to start listening for messages, and _then_ it can request that Overview notify it of what it cares about.
+As mentioned above, there is no return value from `window.postMessage()`. But you _can_ request that Overview send a `notify:` message. This is useful when your plugin wants to access information during page load: first your plugin needs to start listening for messages, and _then_ it can request that Overview notify it of what it cares about.
 
 For instance:
 
