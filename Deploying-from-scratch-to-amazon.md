@@ -1,8 +1,7 @@
 ## These instructions are deprecated as of 2015, used for legacy installations only. Please install using [overview-local](https://github.com/overview/overview-local).
 
+## Prerequisites
 This guide is only for those who are happy with the command-line. It won't include full paths, so you'll need to navigate on your own.
-
-# Prerequisites
 
 * The [aws command-line tools](http://aws.amazon.com/cli/)
 * Ruby, with `gem install bundler`
