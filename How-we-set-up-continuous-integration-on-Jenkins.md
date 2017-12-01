@@ -134,6 +134,10 @@
     1. Check `Stop/Disconnect on Idle Timeout`
     1. `Tags`: `role:jenkins-test-slave`, `Name:jenkins-test-slave`, `Environment:ci`
     1. `IAM Profile`: The description of your IAM "instance-profile" Role. This starts with `arn:` and ends with `instance-profile/jenkins-test-slave` -- a role with permission to write to `s3://overview-builds`.
+1. Add Docker Hub credentials
+    1. Make sure you have access to https://hub.docker.com/r/overview/
+    1. Browse to Jenkins and click `Credentials` (left sidebar), `(global)`, and then `Add Credentials` (left sidebar)
+    1. Add a `Username with Password` with Scope `System`, ID and Description both `docker-hub`, and the username and password that you used to log in to https://hub.docker.com.
 1. Add `overview-server` project
     1. Browse to Jenkins and click `Create new jobs`
     1. Name `overview-server`, `Pipeline`, `OK`
