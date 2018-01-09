@@ -17,12 +17,32 @@ Here come some mind benders. Absorb them:
 * A Plugin is a web server.
 * The person who calls the web server is the _user_. (It's an `iframe` in the Overview web page.)
 * The user requests `/metadata` with no arguments to verify that a Plugin URL is valid.
-* When the user creates a View that refers to your Plugin, he or she will request `/show` with `server`, `documentSetId` and `apiToken` in the query string. The response will go into the iframe.
+* When the user creates a View that refers to your Plugin, he or she will request `/show` with `origin`, `server`, `documentSetId` and `apiToken` in the query string. The response will go into the iframe.
 * That is all.
 
 A Plugin needn't use the Overview API. It needn't use cookies. It needn't worry about authentication. Heck, you can upload a couple of flat files to S3 and call that a Plugin.
 
 In sum: a Plugin is an website that is invoked in an iframe.
+
+## Data and Messages
+
+[[https://github.com/overview/overview-server/blob/master/doc/plugin-architecture.png|alt=Division of Responsibilities]]
+
+Overview's web page includes your plugin in an iframe. Great. But what does your plugin _do_?
+
+Most plugins provide a means of searching. They'll want to index documents and to help Overview search them. They may store plugin-specific data within their own databases (using `apiToken` as a unique key), or they may read and/or write Overview's `metadata`, `tag` or `store` structures.
+
+The plugin will need to communicate with its own server and with Overview. That means passing messages along one of several channels:
+
+* The plugin iframe can send and receive messages from its parent frame, Overview's main page, using [window.postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) calls. For instance, the plugin can tell Overview's main page to change its search parameters. These calls are fire-and-forget: they don't have return values and the plugin can't detect errors in Overview's main page. Messages go both ways: Overview's main page will notify the plugin iframe when the user changes documents or search parameters. This is the best way to communicate with Overview (because the main page will provide feedback if you, say, edit the current document's metadata) -- but it has the fewest methods (for instance, it can't stream documents) and the most restrictions (for instance, you can't detect errors with it). See [Accessing the main page from a Plugin](https://github.com/overview/overview-server/wiki/Accessing-the-main-page-from-a-Plugin) for instructions.
+* The plugin _iframe_ can make HTTPS requests to Overview's API. For instance, it can write document metadata or stream lists of documents. In the plugin's JavaScript, `(new URL(document.location)).searchParams.origin` is the URL of Overview's API server, and you'll need to set an `Authorization` header of `window.btoa((new URL(document.location)).searchParams.apiToken + ':x-auth-token')` with every request. This is particularly useful when your HTTP plugin is a static website.
+* The plugin _iframe_ can make HTTPS requests to the plugin _server_. This is the most flexible sort of request: the server can format data the way the plugin JavaScript wants it. In the plugin's JavaScript, `window.origin` will be the URL of the plugin server. You should probably add `'?apiToken=' + (new URL(document.location)).searchParams.apiToken` to the URL to authenticate with the plugin server.
+* The plugin _server_ can make HTTPS requests to Overview's API. From the plugin server, `request.params.server` is the URL of Overview's API server, and `request.params.documentSetId` and `request.params.apiToken` will identify the document set.
+
+Avoid these misconceptions:
+
+* `origin` and `server` aren't interchangeable. `origin` is the `window.location.origin` of the plugin parent's iframe, which is the URL of the Overview server _from the perspective of the user_. `server` is the URL of the Overview server _from the perspective of the plugin server_. In development mode, the user will view Overview at `http://localhost:9000` (that's the `origin`) and the plugin will view Overview at `http://overview-web` within a Docker network (that's the `server`).
+* `documentSetId` does not uniquely describe a document set. Only `(server, documentSetId)` uniquely describe a document set. Your plugin server may be used by different instances of Overview.
 
 # Using a web framework
 
