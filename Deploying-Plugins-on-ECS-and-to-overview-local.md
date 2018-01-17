@@ -33,7 +33,7 @@ This is ... a pain. "Fargate" makes these steps simpler, but we've already reser
 1. Log into [AWS Management Console](https://aws.amazon.com)
 1. Navigate to `ECS` (Elastic Container Service)
 1. Find the latest `Task Definition` for your plugin. Click `Create New Revision`.
-1. Scroll down until you find the "container" section of the task. Click it. Change the version number in the container definition's popup.
+1. Scroll down until you find the "container" section of the task. Click it. Change the image's version number in the container definition's popup.
 1. Close the popup and click `Create` to create a new Task Definition.
 1. Navigate to the plugin's `Service` (in the `plugins2` cluster).
 1. Click `Update` (to update the service)
