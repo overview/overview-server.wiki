@@ -19,6 +19,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [[Accessing the main page from a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
+  * [[Deploying Plugins on ECS and to overview-local]]
   * [[List of Overview Plugin projects]]
 * [[Adding a document language]]
 * [[Developing with the database]]
