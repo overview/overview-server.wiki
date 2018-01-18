@@ -35,7 +35,7 @@ The contract:
 
 * It's a multi-stage build.
 * A `development` stage is there for `./dev`
-* A `production` stage runs an HTTP server listening on port 80. This is the _final_ stage, for `integration-test/run-in-docker-compose` and Docker Hub
+* A `production` stage creates a Docker image that runs an HTTP server listening on port 80. This is the _final_ stage, for `integration-test/run-in-docker-compose` and Docker Hub
 
 # ./release 1.0.1: push to Git and Docker Hub
 
