@@ -16,6 +16,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [[Overview API Overview]]
   * [[Developing your first Overview Plugin]]
   * [[Writing a Plugin]]
+  * [[Ideal Plugin Development Environment]]
   * [[Accessing the main page from a Plugin]]
   * [Overview API reference](http://docs.overviewproject.apiary.io/)
   * [[Plugins on Docker Hub]]
