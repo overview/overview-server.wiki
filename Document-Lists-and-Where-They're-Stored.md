@@ -13,7 +13,7 @@ From Overview's perspective, a document consists of:
 
 File contents, file views and thumbnails are stored in "blob storage". Blob storage an abstraction around services like Amazon S3: it's scalable and does not require a filesystem.
 
-Text, metadata and PDF notes are stored in Postgres. We also store them in document-set-specific Lucene indexes, to allow advanced searches.
+Text, metadata and PDF notes are stored in Postgres. Overview also stores values derived from them in document-set-specific Lucene indexes, to allow advanced searches.
 
 Many computers share document data: web servers (which act on behalf of users), workers (which create documents in the first place), Lucene, Postgres, plugins -- and, of course, the end user.
 
@@ -27,18 +27,18 @@ Overview's document lists solve an entire class of problems:
 
 ## Biggest: raw document data
 
-*For*: user requests for a single document at a time.
+*For*: user requests (when downloading or viewing a document); worker (when generating documents).
 
-Sometimes, the user requests exactly one document. That makes things easy: we can just stream all the data for a document.
+Sometimes, the user requests exactly one document. That makes things easy: we can just stream all the data.
 
 *Maximum size*:
 
 * uploaded files can be hundreds of megabytes large
 * file views can also be hundreds of megabytes large
-* extracted text can be at most double `max_n_chars_per_document`, which is around 1MB at the time of writing
-* user data is limited by the amount we let users upload. Right now we stick with our framework default, 100KB each.
+* extracted text can be at most triple `max_n_chars_per_document`: around 1.5MB at the time of writing
+* user data is limited by the amount we let users upload. Right now we stick with our framework default, 100KB for metadata and 100KB for PDF notes.
 
-*Maximum size in memory*: uploaded files and file views must always be streamed, so they only consume a buffer -- maybe a few hundred kilobytes. Text and user data won't add up to more than 2MB. (Even perverse metadata JSON like `{"foo":[[[[[[[[[[...]]]]]]]]]]}` can only amount to tens of thousands of Objects.)
+*Maximum size in memory*: uploaded files and file views must always be streamed, so they only consume a buffer -- maybe a few hundred kilobytes. Text and user data won't add up to more than 2MB. (Even perverse metadata JSON like `{"foo":[[[[[[[[[[...]]]]]]]]]]}` can only consume tens of thousands of Objects.)
 
 ## Page: 0-50 documents
 
@@ -46,7 +46,7 @@ Sometimes, the user requests exactly one document. That makes things easy: we ca
 
 Overview's largest component is its "document list": the search results. We only show the documents the user can see.
 
-*Maximum size in memory*: an API request for all fields, including text, can consume 2MB per document.
+*Maximum size in memory*: an API request for all fields, including text, can consume 2MB per document. On Overview's front-end, text isn't included and we only show 20 documents: a user who uploads perverse data may achieve a maximum of 4MB. More realistically, with 5KB user data per document, the page costs 100KB (uncompressed).
 
 We also use pages of documents while streaming: we load a page from the database, then send it to the client; then we load a second page, then send it to the client; and so on. We transmit text over the API when requested; we don't transmit text for the Overview UI.
 
@@ -69,7 +69,7 @@ We use DocumentIdList in a few places:
 * We cache search results in Redis after every search. When the user tries to load page N of documents, we just ask Redis for bytes `4*N*pageSize .. 4*N*(pageSize + 1)`. That's 200 bytes for a page of 50 documents.
 * The `document_set` and `document_id_list` tables in Postgres store pre-sorted DocumentIdLists, for reasons we'll soon see.
 
-## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): when order is unimportant
+## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): 0-10M document IDs, unordered
 
 *For*: joining document sets; filtering document lists
 
