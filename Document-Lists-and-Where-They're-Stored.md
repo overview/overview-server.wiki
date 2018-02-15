@@ -86,13 +86,13 @@ These slowdowns give us two problems to solve:
 1. During search, we receive document IDs from Lucene, from other plugins, and from Postgres. How do we intersect those results, so we have a single set of document IDs? If those search results are all Arrays, we seem doomed to spend several seconds at 100% CPU, just merging results.
 2. How do we sort the final DocumentIdList, given that sorting documents can take minutes?
 
-The answer involves document ID _sets_: unordered lists. We can make them very compact, using a special property of Overview's document IDs.
+The answer involves document ID _sets_: unordered lists. We can make them compact, using a special property of Overview's document IDs.
 
 Within a given DocumentSet, document IDs start at (`documentSetId << 32L`) and are assigned incrementally. That means `documentId.toInt` (or `documentId & 0xffffffff`) of the first document in any document set is `0`; the second document in any document set has `1`; and so on. If we allow a maximum of 10M documents, the maximum 32-bit ID is 9,999,999.
 
-A document ID set tells us, for each document ID, whether the document ID is _included_ or _excluded_. That's one boolean per document: one byte per document.
+A document ID set tells us, for each document ID, whether the document ID is _included_ or _excluded_. That's one boolean per document.
 
-A DocumentIdSet is a [Bitset](https://en.wikipedia.org/wiki/Bit_array). For a 10M-document document set, the DocumentIdSet is an array of exactly 10,000,000 boolean values: one per document ID.
+DocumentIdSet is a [Bitset](https://en.wikipedia.org/wiki/Bit_array). For a 10M-document document set, the DocumentIdSet is an array of exactly 10,000,000 boolean values: one bit (not byte) per document ID.
 
 Here's the in-memory representation of a _20_-document DocumentIdSet, which takes three bytes:
 
