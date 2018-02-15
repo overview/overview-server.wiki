@@ -6,11 +6,11 @@ Here are some collected command lines and SQL snippets that have proven useful d
 Afrer running `./dev` to start the development server, run `auto/psql.sh overview-dev` to get a PSQL prompt connected to the development database
 
 ### Run only specific tests
-`./sbt "test-only *DocumentSetFileControllerSpec"`
+`./sbt "testOnly *DocumentSetFileControllerSpec"`
 
 This will work for the main server (aka overview-web). To do this for another project, e.g. worker, common, do
 
-`./sbt "; project common; test-only *ContentDispositionSpec"`
+`./sbt "; project common; testOnly *ContentDispositionSpec"`
 
 [More](https://github.com/overview/overview-server/wiki/Setting-up-a-development-Environment#hacking-the-worker).
 
