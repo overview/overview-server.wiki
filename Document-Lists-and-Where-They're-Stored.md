@@ -48,7 +48,7 @@ Overview's largest component is its "document list": the search results. We only
 
 *Maximum size in memory*: an API request for all fields, including text, can consume 2MB per document. On Overview's front-end, text isn't included and we only show 20 documents: a user who uploads perverse data may achieve a maximum of 4MB. More realistically, with 5KB user data per document, the page costs 100KB (uncompressed).
 
-We also use pages of documents while streaming: we load a page from the database, then send it to the client; then we load a second page, then send it to the client; and so on. We transmit text over the API when requested; we don't transmit text for the Overview UI.
+Internally, Overview components stream documents by paginating: they'll load one page from the database, transmit it, and repeat until done. The components can choose their memory consumption by assuming `1 document <= 2MB`.
 
 ## [DocumentIdList](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdList.scala): 0-10M document IDs, in order
 
