@@ -44,15 +44,17 @@ Then something like: `DATABASE_PORT=9010 DATABASE_NAME=overview-dev worker/targe
 
 ### Run an integration test
 
-`cd test/integration && mocha --grep PdfUpload`
+`integration-test/run spec/file_upload_spec.rb`
 
 Notes:
 
-* `ls test/integration/test` to see the full list of test files
-* The `--grep` argument is a regex, and it applies to the full test name. So you can use, say, `PdfUpload.*in.the.default.tree`
-* On Linux, use `xvfb-run mocha` instead of just `mocha` to hide Firefox, so you can multitask in peace.
+* `ls integration-test/spec` to see the full list of test files
+* It's _always_ `spec/`. The path is relative to `run`, not relative to the current working directory.
+* Use `run-browser` to watch the test occur. (You must have `vncviewer` in your `PATH`.)
+* See [overview-integration-tester](https://github.com/overview/overview-integration-tester) docs for a more complete explanation
 
 ### View logs
+
 For overview-local, run [dump-logs](https://github.com/overview/overview-local/blob/master/dump-logs) or [tail-logs](https://github.com/overview/overview-local/blob/master/tail-logs)
 
 For Overview on AWS, do `overview-manage show-logs` then browse to `http://localhost:9292`. To view document set conversion times click the "Load" icon in the upper-right, then choose "Conversion". You should see how many conversions we've had recently, and whether they've been quick, slow, very slow or ridiculously slow.
