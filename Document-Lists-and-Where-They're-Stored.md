@@ -58,7 +58,7 @@ Of course, to know which documents to fetch, we need document IDs. And so we hav
 
 Picture it: The user searches and finds 200k documents. Overview downloads the first page of results. Now, how does the user load the second page?
 
-We can't just re-search and pick page two of the results. What if documents are added to the document set before the user sees page two? The user might see one document twice in the same list, and another document might never appear. (Also, re-searching costs time.)
+We can't just re-search and pick page two of the results. What if documents are added to the document set before the user sees page two, thus changing the results of subsequent searches? The user might load page two and see a document repeated; another document might never appear.
 
 We cache the list of documents by caching all document IDs. To be specific: we cache the lower 32 bits of each document's IDs. (The upper 32 bits of a document ID are the document-set ID.)
 
