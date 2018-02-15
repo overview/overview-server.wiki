@@ -132,7 +132,7 @@ A DocumentIdSet, maxing out at 128kb, is suitable for passing between datacenter
 
 * Overview's API allows callers to search for documents by ID bitset.
 * Lucene, plugins with ViewFilters, and Postgres all return search results as DocumentIdSets. Overview intersects them instantaneously during search.
-* To sort search results, Overview grabs a pre-sorted DocumentIdList for _all_ documents in the document set. It filters the DocumentIdList, only including documents in the DocumentIdSet. (This is fast: `O(n)`.) The bottleneck is in transferring DocumentIdLists: max ~0.5s to read the complete DocumentIdList from Postgres, max ~0.5s to write the filtered DocumentIdList to Redis.
+* To sort search results, Overview grabs a pre-sorted DocumentIdList for _all_ documents in the document set. It filters the DocumentIdList, only including documents in the DocumentIdSet. (This is fast: `O(n)`.) The bottleneck is in transferring DocumentIdLists: max ~0.5s to read the complete DocumentIdList from Postgres, max ~0.5s to write the filtered DocumentIdList to Redis. (See [[Search Engine Internals]] for a thorough explanation.)
 
 DocumentIdSet and DocumentIdList let us search 10M documents in 1-2 seconds. We cache the resulting DocumentIdLists in Redis; after that, pagination and streaming take milliseconds of overhead.
 
