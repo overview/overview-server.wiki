@@ -68,7 +68,7 @@ This is an important number: **a search result costs at most 40MB**. This is too
 
 We use DocumentIdList in a few places:
 
-* We cache search results in Redis after every search. When the user tries to load page N of documents, we just ask Redis for bytes `4*N*pageSize .. 4*N*(pageSize + 1)`. That's 200 bytes for a page of 50 documents.
+* **A search result is a DocumentIdList**. We cache it in Redis after every search. When the user tries to load page N of search-result documents, we just ask Redis for the IDs stored in bytes `4*N*pageSize .. 4*N*(pageSize + 1)`. That's tiny.
 * The `document_set` and `document_id_list` tables in Postgres store pre-sorted DocumentIdLists, for reasons we'll soon see.
 
 ## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): 0-10M document IDs, unordered
