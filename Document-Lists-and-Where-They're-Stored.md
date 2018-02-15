@@ -99,6 +99,7 @@ For example: here's the in-memory representation of a 20-document DocumentIdSet.
 ```
  byte 1   byte 2   byte 3
 01011011 00111010 01100000
+│  │        │        │──┬─
 │  │        │        │  │
 │  │        │        │  └ the last bits of the last byte are unused
 │  │        │        │
