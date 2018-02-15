@@ -1,13 +1,4 @@
-There are three kinds of tests: Scala unit tests (back end), Coffeescript unit tests (front end), and integration tests.
-
-Many tests require a test database or search index. Like Overview's other required services, these are set up through docker-compose.yml. The test database is called overview-test on the same overview-dev-database Postgres container, while the test Elastic Search is a completely different container called overview-test-searchindex.
-
-If you get errors like this:
-
-`[error]      com.zaxxer.hikari.pool.PoolInitializationException: Exception during pool initialization: Connection to 192.168.99.100:9010 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections. (HikariPool.java:581)`
-
-Most likely you have forgotten to do `docker-compose start` first.
-
+There are three kinds of tests: Scala unit tests, JavaScript unit tests, and integration tests.
 
 ## Run all tests on release build
 
@@ -34,33 +25,32 @@ This tests all projects. To test specific projects, use
    ./sbt common/test
    ./sbt worker/test
 
+Scala unit tests require a test database. Like Overview's other required services, these are set up through docker-compose.yml. The test database is called overview-test on the same database Postgres container.
+
+If you get errors like this:
+
+`[error]      com.zaxxer.hikari.pool.PoolInitializationException: Exception during pool initialization: Connection to 192.168.99.100:9010 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections. (HikariPool.java:581)`
+
+Most likely you have forgotten to do `docker-compose start` first.
 
 ### Run only specific unit tests
 
-    ./sbt "test-only *DocumentSetFileControllerSpec"
+    ./sbt "testOnly *DocumentSetFileControllerSpec"
 
 This will work for the main server (aka overview-web). To do this for another project, e.g. worker, common, do
 
-    ./sbt "; project common; test-only *ContentDispositionSpec"
+    ./sbt "; project common; testOnly *ContentDispositionSpec"
 
 
 ### Automatically re-run tests
 
-To run unit tests every time you change a file in `app/` or `test`/, run `./sbt ~test-quick`.
+To run unit tests every time you change a file in `web/`, run `./sbt '; project web; ~testQuick'`.
 
-Beware: `.sbt run` will also recompile any changed files in `app/` or `test/` whenever you reload a page. If you run both commands simultaneously, `sbt` will destroy its own files, leading to errors. Train yourself to wait for `./sbt ~test-quick` to finish its work before you refresh the page.
+Beware: `./dev` recompiles changed files whenever you reload a page. If you run both `./dev` and `./sbt ... ~testQuick` simultaneously, the processes can overwrite one another's data files, causing errors. Train yourself to wait for `~testQuick` to finish before you refresh the page.
 
 
 ## Running Integration tests
 
-See also [[Writing integration tests]].
+If you're running `./dev`, you can integration-test against that: `integration-test/run`
 
-Set up the test suite:
-
-1. Install [NodeJS](http://nodejs.org/). `npm` must be in your path.
-2. Run `auto/setup-integration-tests.sh` from your `overview-server` checkout. This will run an `npm install` command.
-
-And now run the integration test suite:
-
-    ./run # and keep it running in the background
-    auto/test-integration.sh
+Alternatively, to integration-test against a production-style cluster, run `./docker/build` to build Docker images and then run `integration-test/run-in-docker-compose` to spin up the cluster and test against it.
