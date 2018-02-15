@@ -68,3 +68,45 @@ We use DocumentIdList in a few places:
 
 * We cache search results in Redis after every search. When the user tries to load page N of documents, we just ask Redis for bytes `4*N*pageSize .. 4*N*(pageSize + 1)`. That's 200 bytes for a page of 50 documents.
 * The `document_set` and `document_id_list` tables in Postgres store pre-sorted DocumentIdLists, for reasons we'll soon see.
+
+## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): when order is unimportant
+
+*For*: joining document sets; filtering document lists
+
+Let's face reality: sorting is slow.
+
+Sorting 10M IDs takes ~1s on a 3.5Ghz machine. Sorting documents by anything other than ID takes orders of magnitude longer.
+
+**Sorting can take minutes.** If we sort by title, for instance, we need to read every title from the database, build 10M collation keys (say ~100 bytes each), and then sort the resulting 1GB of data. If we sort by a metadata field, it's slower still: we need to parse all the metadata JSON, which takes time; and we're forced to sort on disk, because there may be 100GB of collation keys to sort.
+
+These slowdowns give us two problems to solve:
+
+1. During search, we receive document IDs from Lucene, from other plugins, and from Postgres. How do we intersect those results, so we have a single set of document IDs? If those search results are all Arrays, we seem doomed to spend several seconds at 100% CPU, just merging results.
+2. How do we sort the final DocumentIdList, given that sorting documents can take minutes?
+
+The answer involves document ID _sets_: unordered lists. We can make them very compact, using a special property of Overview's document IDs.
+
+Within a given DocumentSet, document IDs start at (`documentSetId << 32L`) and are assigned incrementally. That means `documentId.toInt` (or `documentId & 0xffffffff`) of the first document in any document set is `0`; the second document in any document set has `1`; and so on. If we allow a maximum of 10M documents, the maximum 32-bit ID is 9,999,999.
+
+A document ID set tells us, for each document ID, whether the document ID is _included_ or _excluded_. That's one boolean per document: one byte per document.
+
+A DocumentIdSet is a [Bitset](https://en.wikipedia.org/wiki/Bit_array). For a 10M-document document set, the DocumentIdSet is an array of exactly 10,000,000 boolean values: one per document ID.
+
+Here's the in-memory representation of a _20_-document DocumentIdSet, which takes three bytes:
+
+```
+ byte 1   byte 2   byte 3
+01011011 00110011 10100000
+│  │        │        │  │
+│  │        │        │  └ the last bits of the last byte are unused
+│  │        │        │
+│  │        │        └ document 19: excluded (bit is unset)
+│  │        │
+│  │        └ document 11: included (bit is set)
+│  │
+│  └ document 3: included (bit is set)
+│
+└ document 0: excluded (bit is unset)
+```
+
+*Maximum size in memory*: `(1 bit/document) * (10M documents) * (1 byte / 8 bits) = 128kb`.
