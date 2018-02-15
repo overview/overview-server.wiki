@@ -17,19 +17,20 @@ Text, metadata and PDF notes are stored in Postgres. Overview also stores values
 
 Many computers share document data: web servers (which act on behalf of users), workers (which create documents in the first place), Lucene, Postgres, plugins -- and, of course, the end user.
 
-Overview's document lists solve an entire class of problems:
+Overview transmits documents using four broad patterns:
+* Single-document data: Overview transmits large quantities of data about a single document, without overwhelming memory usage.
+* Pages of document data: Overview transmits document text and user data in reasonably-sized batches.
+* Document ID Lists: Overview transmits an ordered list of document IDs which can be looked up later. (The canonical example is a search result.)
+* Document ID Sets: Overview transmits an unordered set of document IDs used while generating search results.
+* Selection IDs: Overview transmits a handle to clients so they can paginate through search results.
 
-* *who*: How does one computer tell another computer
-* *what*: about a 0-documents to 10M-documents sized subset of a document set (Overview's target scale)
-* *when*: in such a way that the list of documents doesn't change over time
-* *where*: and data-structure sizes fit bandwidth and storage constraints
-* *why*: so the user sees the desired documents
-
-## Biggest: raw document data
+## Single-document data
 
 *For*: user requests (when downloading or viewing a document); worker (when generating documents).
 
 Sometimes, the user requests exactly one document. That makes things easy: we can just stream all the data.
+
+*Canonical example*: when viewing a document in the PDF viewer, the file view is streamed to the client in one request.
 
 *Maximum size*:
 
@@ -40,9 +41,11 @@ Sometimes, the user requests exactly one document. That makes things easy: we ca
 
 *Maximum size in memory*: uploaded files and file views must always be streamed, so they only consume a buffer -- maybe a few hundred kilobytes. Text and user data won't add up to more than 2MB. (Even perverse metadata JSON like `{"foo":[[[[[[[[[[...]]]]]]]]]]}` can only consume tens of thousands of Objects.)
 
-## Page: 0-50 documents
+## Pages of document data: 0-50 documents
 
 *For*: showing the user a list of documents; responding to an API request.
+
+*Canonical examples*: Overview's document list, or the API endpoint [/api/v1/document-sets/{documentSetId}/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection)
 
 Overview's largest component is its "document list": the search results. We only show the documents the user can see.
 
@@ -55,6 +58,8 @@ Of course, to know which documents to fetch, we need document IDs. And so we hav
 ## [DocumentIdList](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdList.scala): 0-10M document IDs, in order
 
 *For*: supporting streaming documents and loading pages of documents.
+
+*Example*: These lists are stored server-side. We store entire-document lists in Postgres; we store search results in Redis. You can access search-result IDs by passing [?fields=id](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection) to the API.
 
 Picture it: The user searches and finds 200k documents. Overview downloads the first page of results. Now, how does the user load the second page?
 
@@ -74,6 +79,8 @@ We use DocumentIdList in a few places:
 ## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): 0-10M document IDs, unordered
 
 *For*: joining document sets; filtering document lists
+
+*Examples*: The [?documentIdsBitSetBase64](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection) API option lets you specify one; plugins can serve them via ViewFilter, too. Mostly, they're used internally.
 
 Let's face reality: sorting is slow.
 
@@ -132,3 +139,15 @@ A DocumentIdSet, maxing out at 128kb, is suitable for passing between datacenter
 DocumentIdSet and DocumentIdList let us search 10M documents in 1-2 seconds. We cache the resulting DocumentIdLists in Redis; after that, pagination and streaming take milliseconds of overhead.
 
 *Implementation note*: most bitset libraries are written for in-memory calculations, not for transmission. Bitset libraries typically *optimize* in two ways: they store data in machine-word sized integers (32- or 64-bit) instead of bytes (8-bit); and they store the bit representing the first document as the _last_ bit of the word rather than the first. These speedups impede transmission because there's no standard. Overview stores Java's optimized bitsets _within_ its components. But when Overview communicates with plugins and end-users, it transmits and receives bitsets as illustrated above: *big-endian*, *most-significant bit first*. If you're implementing a plugin, you may need to massage your bitset library's data into this standard format. (Here's [how Overview converts](https://github.com/overview/overview-server/blob/a5d84e71241b2fbd180c9b1afdf54102f1bf6844/web/app/util/BitSetUtil.scala) from transmission format to internal format, for example.)
+
+## [Selection](https://github.com/overview/overview-server/blob/master/web/app/models/Selection.scala#L10)
+
+*For*: transmitting a handle to a document list over the Internet.
+
+*Example*: The API's [selectionId](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection/list-all-documents) lets you paginate through a request. So does the Overview web UI. Overview's server responds to every search with a `selectionId`, and the client can use the `selectionId` to fetch subsequent pages.
+
+Even 128kb is too large to pass in every HTTP request and response. So when Overview caches a DocumentList in Redis, it assigns a 128-bit [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) and passes _that_ over the wire.
+
+When new DocumentLists are created, Redis evicts the least-recently used ones. So a selection ID will work for minutes, or maybe hours ... but not days. Once evicted, the ID will never be useful again.
+
+*Maximum size in memory*: 16 bytes.
