@@ -50,6 +50,8 @@ Overview's largest component is its "document list": the search results. We only
 
 Internally, Overview components stream documents by paginating: they'll load one page from the database, transmit it, and repeat until done. The components can choose their memory consumption by assuming `1 document <= 2MB`.
 
+Of course, to know which documents to fetch, we need document IDs. And so we have...:
+
 ## [DocumentIdList](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdList.scala): 0-10M document IDs, in order
 
 *For*: supporting streaming documents and loading pages of documents.
