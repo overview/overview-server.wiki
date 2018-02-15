@@ -53,6 +53,7 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 ## Design documents
 * [[Architecture Overview]]
 * [[Document Lists and Where They're Stored]]
+* [[Search Engine Internals]]
 * [[Document Processing Pipelines]]
 * [[Glossary]]
 * [[Coding Style]]
