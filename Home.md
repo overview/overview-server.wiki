@@ -56,7 +56,6 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 * [[Search Engine Internals]]
 * [[Document Processing Pipelines]]
 * [[Glossary]]
-* [[Coding Style]]
 * [[Internationalization]] (also known as "i18n")
 * Plugins
   * [[Plugin FAQ]]
