@@ -96,7 +96,7 @@ Here's the in-memory representation of a _20_-document DocumentIdSet, which take
 
 ```
  byte 1   byte 2   byte 3
-01011011 00110011 10100000
+01011011 00111010 01100000
 │  │        │        │  │
 │  │        │        │  └ the last bits of the last byte are unused
 │  │        │        │
@@ -107,6 +107,15 @@ Here's the in-memory representation of a _20_-document DocumentIdSet, which take
 │  └ document 3: included (bit is set)
 │
 └ document 0: excluded (bit is unset)
+
+... total list of included document IDs:
+        1, 3, 4, 6, 7; 10, 11, 12, 14; 17, 18
+        (11 document IDs)
+
+... representation in ASCII:
+        [3`
+        (3 bytes)
+        (Most bitsets aren't valid ASCII, but they're just as small.)
 ```
 
 *Maximum size in memory*: `(1 bit/document) * (10M documents) * (1 byte / 8 bits) = 128kb`.
