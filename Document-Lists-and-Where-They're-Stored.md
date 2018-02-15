@@ -7,7 +7,7 @@ From Overview's perspective, a document consists of:
 * Raw data the user uploaded -- a `.doc` or `.pdf` or `.csv` file, for instance. We call this the "uploaded file". One uploaded file can spawn multiple documents if, for instance, the user opted to generate one document per page.
 * Rendered data for display -- a specially-generated PDF. We call this the "file view." Don't confuse this with the uploaded file, even if the uploaded file was a PDF. The file view can have embedded OCR data, for instance.
 * Thumbnail -- generated from the file view.
-* Extracted text -- which we call "text".
+* Extracted text.
 * User data: "metadata" and "PDF notes". (Overview renders "PDF Notes" atop the file view.) The user can overwrite these fields.
 * A 64-bit integer ID.
 
