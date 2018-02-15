@@ -9,7 +9,7 @@ From Overview's perspective, a document consists of:
 * Thumbnail -- generated from the file view.
 * Extracted text.
 * User data: "metadata" and "PDF notes". (Overview renders "PDF Notes" atop the file view.) The user can overwrite these fields.
-* A 64-bit integer ID.
+* A 64-bit integer ID. The most-significant 32 bits are the document-set ID. The lower 32 bits are 0-N, where N is the number of documents in the document set.
 
 File contents, file views and thumbnails are stored in "blob storage". Blob storage an abstraction around services like Amazon S3: it's scalable and does not require a filesystem.
 
