@@ -94,7 +94,7 @@ A document ID set tells us, for each document ID, whether the document ID is _in
 
 DocumentIdSet is a [Bitset](https://en.wikipedia.org/wiki/Bit_array). For a 10M-document document set, the DocumentIdSet is an array of exactly 10,000,000 boolean values: one bit (not byte) per document ID.
 
-Here's the in-memory representation of a _20_-document DocumentIdSet, which takes three bytes:
+For example: here's the in-memory representation of a 20-document DocumentIdSet. It costs 3 bytes:
 
 ```
  byte 1   byte 2   byte 3
@@ -122,10 +122,12 @@ Here's the in-memory representation of a _20_-document DocumentIdSet, which take
 
 *Maximum size in memory*: `(1 bit/document) * (10M documents) * (1 byte / 8 bits) = 128kb`.
 
-This is suitable for passing between datacenter computers. Overview uses DocumentIdSet extensively:
+A DocumentIdSet, maxing out at 128kb, is suitable for passing between datacenter computers. Overview uses DocumentIdSets extensively:
 
 * Overview's API allows callers to search for documents by ID bitset.
 * Lucene, plugins with ViewFilters, and Postgres all return search results as DocumentIdSets. Overview intersects them instantaneously during search.
 * To sort search results, Overview grabs a pre-computed DocumentIdList for _all_ documents in the document set. It filters the DocumentIdList, only including documents in the DocumentIdSet. The bottleneck is in transferring DocumentIdLists: max ~0.5s to read the complete DocumentIdList from Postgres, max ~0.5s to write the filtered DocumentIdList to Redis.
 
 DocumentIdSet and DocumentIdList let us search 10M documents in 1-2 seconds. We cache the resulting DocumentIdLists in Redis; after that, pagination and streaming take milliseconds of overhead.
+
+*Implementation note*: in memory, bitset libraries typically *optimize* in two ways: they store data in machine-word sized integers (32- or 64-bit) instead of bytes (8-bit); and they store the bit representing the first document as the _last_ bit of the word rather than the first. These speedups impede transmission because there's no standard. Overview stores Java's optimized bitsets _within_ components. But when Overview is transmitting with plugins and end-users it transmits (and receives) bitsets as illustrated above: *big-endian*, *most-significant bit first*. If you're implementing a plugin with a ViewFilter, you may need to massage your bitset library's data into this standard format.
