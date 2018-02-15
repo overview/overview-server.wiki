@@ -23,7 +23,6 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
   * [[Deploying Plugins on ECS and to overview-local]]
   * [[List of Overview Plugin projects]]
 * [[Adding a document language]]
-* [[Developing with the database]]
 * [[Git Workflow]]
 * [[Incantations]] -- command line recipes and SQL queries
 
