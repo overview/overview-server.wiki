@@ -39,7 +39,7 @@ Sometimes, the user requests exactly one document. That makes things easy: we ca
 * extracted text can be at most triple `max_n_chars_per_document`: around 1.5MB at the time of writing
 * user data is limited by the amount we let users upload. Right now we stick with our framework default, 100KB for metadata and 100KB for PDF notes.
 
-*Maximum size in memory*: uploaded files and file views must always be streamed, so they only consume a buffer -- maybe a few hundred kilobytes. Text and user data won't add up to more than 2MB. (Even perverse metadata JSON like `{"foo":[[[[[[[[[[...]]]]]]]]]]}` can only consume tens of thousands of Objects.)
+*Maximum size in memory*: uploaded files and file views must always be streamed. Their footprint in _memory_ is the size of the buffer used during streaming -- maybe a few hundred kilobytes. Text and user data won't add up to more than 2MB. (Even perverse metadata JSON like `{"foo":[[[[[[[[[[...]]]]]]]]]]}` can only consume tens of thousands of Objects.)
 
 ## Pages of document data: 0-50 documents
 
