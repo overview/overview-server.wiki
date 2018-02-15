@@ -47,11 +47,13 @@ Sometimes, the user requests exactly one document. That makes things easy: we ca
 
 *Canonical examples*: Overview's document list, or the API endpoint [/api/v1/document-sets/{documentSetId}/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection)
 
-Overview's largest component is its "document list": the search results. We only show the documents the user can see.
+(Uploaded file views and file contents aren't transmitted in pages: they're only transmitted one-at-a-time.)
+
+Overview's most prominent component is its "document list": the search results. We only show the documents the user can see.
 
 *Maximum size in memory*: an API request for all fields, including text, can consume 2MB per document. On Overview's front-end, text isn't included and we only show 20 documents: a user who uploads perverse data may achieve a maximum of 4MB. More realistically, with 5KB user data per document, the page costs 100KB (uncompressed).
 
-Internally, Overview components stream documents by paginating: they'll load one page from the database, transmit it, and repeat until done. The components can choose their memory consumption by assuming `1 document <= 2MB`.
+Internally, Overview streams documents to itself (for search-indexing, for instance) and to API clients by paginating. It creates a DocumentIdList and then transmits a page of documents at a time. Overview's internal components limit their memory consumption by assuming `1 document <= 2MB` and specifying the page sense that makes sense for the task.
 
 Of course, to know which documents to fetch, we need document IDs. And so we have...:
 
@@ -63,20 +65,21 @@ Of course, to know which documents to fetch, we need document IDs. And so we hav
 
 Picture it: The user searches and finds 200k documents. Overview downloads the first page of results. Now, how does the user load the second page?
 
-We can't just re-search and pick page two of the results. What if documents are added to the document set before the user sees page two, thus changing the results of subsequent searches? The user might load page two and see a document repeated; another document might never appear.
+We can't simply re-search and return page two of the new search results. What if the user searches by tag, then alters documents' tags while paginating through search results? Subsequent pages would be based on a search that happened at a different _time_ -- and thus had different results. (In practice: documents would never appear in the document list.) The upshot: **a search result is specific to the _time_ the search was run.**
 
-We cache the list of documents by caching all document IDs. To be specific: we cache the lower 32 bits of each document's IDs. (The upper 32 bits of a document ID are the document-set ID.)
+So we need a structure to store a "snapshot" of a list of documents. The obvious answer: store the IDs.
+
+To be specific: a DocumentIdList stores the lower 32 bits of each document's IDs. (The upper 32 bits of a document ID are the document-set ID.)
 
 *Maximum size in memory*: `(4b / document) * (10M documents) = 40MB`
 
 This is an important number: **a search result costs at most 40MB**. This is too large to pass to the end user. It's quite large even on an intranet: it can take ~0.5s to pass it from one computer to another.
 
-We use DocumentIdList in a few places:
+**A search result is a DocumentIdList**. We cache it in Redis after every search. When the user tries to load page N of search-result documents, we just ask Redis for the IDs stored in bytes `4*N*pageSize .. 4*N*(pageSize + 1)`. That's tiny.
 
-* **A search result is a DocumentIdList**. We cache it in Redis after every search. When the user tries to load page N of search-result documents, we just ask Redis for the IDs stored in bytes `4*N*pageSize .. 4*N*(pageSize + 1)`. That's tiny.
-* The `document_set` and `document_id_list` tables in Postgres store pre-sorted DocumentIdLists, for reasons we'll soon see.
+The `document_set` and `document_id_list` tables in Postgres store pre-sorted DocumentIdLists, for reasons we'll soon see.
 
-## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): 0-10M document IDs, unordered
+## [DocumentIdSet](https://github.com/overview/overview-server/blob/master/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala): 0-10M document IDs, for when ordering doesn't matter
 
 *For*: joining document sets; filtering document lists
 
@@ -121,11 +124,6 @@ For example: here's the in-memory representation of a 20-document DocumentIdSet.
 ... total list of included document IDs:
         1, 3, 4, 6, 7; 10, 11, 12, 14; 17, 18
         (11 document IDs)
-
-... representation in ASCII:
-        [3`
-        (3 bytes)
-        (Most bitsets aren't valid ASCII, but they're just as small.)
 ```
 
 *Maximum size in memory*: `(1 bit/document) * (10M documents) * (1 byte / 8 bits) = 128kb`.
@@ -134,7 +132,7 @@ A DocumentIdSet, maxing out at 128kb, is suitable for passing between datacenter
 
 * Overview's API allows callers to search for documents by ID bitset.
 * Lucene, plugins with ViewFilters, and Postgres all return search results as DocumentIdSets. Overview intersects them instantaneously during search.
-* To sort search results, Overview grabs a pre-computed DocumentIdList for _all_ documents in the document set. It filters the DocumentIdList, only including documents in the DocumentIdSet. The bottleneck is in transferring DocumentIdLists: max ~0.5s to read the complete DocumentIdList from Postgres, max ~0.5s to write the filtered DocumentIdList to Redis.
+* To sort search results, Overview grabs a pre-sorted DocumentIdList for _all_ documents in the document set. It filters the DocumentIdList, only including documents in the DocumentIdSet. (This is fast: `O(n)`.) The bottleneck is in transferring DocumentIdLists: max ~0.5s to read the complete DocumentIdList from Postgres, max ~0.5s to write the filtered DocumentIdList to Redis.
 
 DocumentIdSet and DocumentIdList let us search 10M documents in 1-2 seconds. We cache the resulting DocumentIdLists in Redis; after that, pagination and streaming take milliseconds of overhead.
 
