@@ -145,7 +145,7 @@ After all that wiring, we have extremely fast sorting in the common case and a u
 
 ## 6. Filter by regular expression
 
-Overview's regular-expression searches operate on document text. There's no index for that: it's orders of magnitude slower than other types of searche.
+Overview's regular-expression searches operate on document text. There's no index for that: it's orders of magnitude slower than other types of search.
 
 Currently, Overview has a failsafe to make sure queries return quickly enough: it [limits](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/conf/application.conf#L129) the number of documents being searched by regex. The default limit is 2,000.
 
