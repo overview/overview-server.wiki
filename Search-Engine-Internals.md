@@ -254,7 +254,7 @@ Regular-expression search works by scanning all the text of every document in a 
 
 Overview uses [re2j](https://github.com/google/re2j) so a single user can't disable the Overview web server.
 
-A plausible future speedup would be to compile [re2](https://github.com/google/re2/) as a PostgreSQL extension. This would speed up searches considerably, but it would make deployment more complex.
+A plausible future speedup would be to compile [re2](https://github.com/google/re2/) as a PostgreSQL extension. This would speed up regex searches somewhat by sending less over the network; but it would make deployment more complex.
 
 ## Sort needs progress reporting
 
