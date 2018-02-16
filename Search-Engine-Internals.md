@@ -66,7 +66,7 @@ First, understand a distinction:
     * a list of [SelectionWarnings](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/models/SelectionWarning.scala) from various search engines.
     * an ID (a [UUID])(https://en.wikipedia.org/wiki/Universally_unique_identifier)
 
-A `SelectionRequest` is permanent and independent: no matter what's in what database or what server runs the code, an HTTP request will always map to the exact same `SelectionRequest`.
+A `SelectionRequest` is the search engine's representation of the user's HTTP request. It is completely independent from the database and search index.
 
 A `Selection` is specific to the exact time at which the search occurred. If you search once, then add or edit documents, then search again, the second search's `Selection` may differ from the first search's `Selection`.
 
