@@ -20,6 +20,7 @@ This document explains how Overview's search works in broad strokes; then it exp
     1. Query each ViewFilter
 1. Intersect all results to find the definitive DocumentIdSet
 1. Sort the DocumentIdSet
+1. Filter by regular expression
 1. Cache the resulting `Selection` in Redis
 
 ## 1. Parse the SelectionRequest
@@ -103,7 +104,9 @@ Progress reporting is a cross-cutting concern. It's more complex than the actual
 * The `onCallback` argument is defined by [DocumentListController](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/DocumentListController.scala#L111-L117). The HTTP response for a (non-API) search becomes a JSON Array served as an HTTP `chunked` response: a sequence of `{ progress: 0.25 }`-style Objects and then finally a search result at the end.
 * The Overview web interface [streams](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/js/apps/Show/models/DocumentList.coffee#L337-L346) the JSON response and [displays](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/js/apps/Show/views/DocumentListTitle.coffee#L26) the progress.
 
+After all that wiring, we have extremely fast sorting in the common case and a user-friendly progress bar when it isn't fast.
 
+## 6. Filter by regular expression
 
 # Off-the-shelf software won't solve these problems
 
