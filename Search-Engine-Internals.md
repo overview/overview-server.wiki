@@ -151,7 +151,7 @@ Currently, Overview has a failsafe to make sure queries return quickly enough: i
 
 *Future directions*: an alternate approach would be to show a progressbar and allow users to cancel regex searches. But cancellation is another cross-cutting concern; the limit is simpler.
 
-Remember the original `Query` is a tree of search instructions. Regex searches are part of that tree. But we don't process them with Lucene because Lucene doesn't hold the document text. And we don't run them in parallel with all the other searches, because we want the user to filter a smaller-than-2,000-documents subsets of the document set.
+Remember the original `Query` is a tree of search instructions. Regex searches are part of that tree. But we don't process them with Lucene because Lucene doesn't hold the document text. And we don't run them in parallel with all the other searches, because we want the user to filter a smaller-than-2,000-documents subset of the document set.
 
 Overview's solution: defer regular-expression search as long as possible.
 
