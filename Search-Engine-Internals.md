@@ -181,7 +181,7 @@ After sorting, [`DocumentSelectionBackend#queryToRegexSearchRules()`](https://gi
 
 With the regex nodes in hand, `DocumentSelectionBackend` [filters](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/DocumentSelectionBackend.scala#L384-L399) the already-sorted `DocumentIdList` by streaming documents and applying all filters to all documents. If there are fewer than 2,000 documents before matching, it knows the search result is correct. Otherwise, filtering stops: it returns the set of matching documents and a warning that only 2,000 were tested.
 
-## 7. Caching the result
+## 7. Cache the result
 
 Now we have a `Selection`: a list of `SelectionWarnings` and a `DocumentIdList`. `SelectionBackend` [writes](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/SelectionBackend.scala#L222-L232) it to Redis in three separate keys:
 
@@ -206,11 +206,13 @@ ElasticSearch and PostgreSQL are both built to house One Big Database. All the d
 Off-the-shelf software won't work properly with one index per document set:
 
 * In ElasticSearch, each search index requires running processes. It's [inefficient](https://www.elastic.co/blog/found-sizing-elasticsearch#index-per-user) and will run up against operating-system limits such as maximum number of children or file descriptors per process.
-* In PostgreSQL, using an arbitrary number of indexes on a table makes `INSERT` arbitrarily slow (because each `INSERT` is checked against each index); using an arbitrary number of tables makes [everything](https://www.postgresql.org/message-id/18728.1027611113%40sss.pgh.pa.us) arbitrarily slow. 
+* In PostgreSQL, using an arbitrary number of indexes on a table makes `INSERT` arbitrarily slow (because each `INSERT` is checked against each index); using an arbitrary number of tables makes [everything](https://www.postgresql.org/message-id/18728.1027611113%40sss.pgh.pa.us) arbitrarily slow.
+
+And so if Overview relies on ElasticSearch or PostgreSQL for search, it needs One Big Index that holds all documents from all document sets.
 
 Here's why the One Big Index approach doesn't work for Overview.
 
-### 1a. One index has too many terms
+### 1a. One Big Index has too many terms
 
 Full-text search stores documents the way a textbook's index stores pages. It finds all the _terms_ (words) in the document, and then writes an index: `dog` appears in documents 3, 5, and 8, for instance; and `doll` appears in documents 2, 3 and 6.
 
@@ -222,7 +224,7 @@ What happens if you index 100,000,000 terms? Well, a whole lot of terms start wi
 
 Overview solves this problem by creating one index per document set. When you search a document set in Overview, your search won't consider terms from other users' documents.
 
-### 1b. One index has too many fields
+### 1b. One Big Index has too many fields
 
 Overview supports user-specified "Fields". (They're sometimes called "Metadata fields.") Each field the user creates is indexed as text.
 
@@ -230,7 +232,7 @@ Search indexes aren't built to handle a crazy number of fields. In ElasticSearch
 
 Overview solves this problem by creating one index per document set. When you add a field to a document set in Overview, other document sets aren't affected.
 
-### 1c. Reindexing is too slow
+### 1c. One Big Index is too slow to reindex
 
 When Overview gets a new search feature, we reindex all document sets. At the time of writing, reindexing takes hours. What happens while reindexing is happening?
 
@@ -240,7 +242,7 @@ Overview's solution is neater: delete all search indexes. It works because each 
 
 Overview [schedules](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SearchBackend.scala#L85-L98) the most-recently-searched DocumentSets' [reindex jobs](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/background/reindex/Reindexer.scala#L67-L76) first. If a user searches a DocumentSet that does not yet have an index, Overview will tell the user to re-run the search in a few seconds. At worst, reindexing can force a currently-online user or two to wait a few seconds. On the flipside, system administrators (and `overview-local` users) needn't consider deployments or backups when Overview gains a new search feature.
 
-### 1d. One index shares term vectors (which may matter in the future)
+### 1d. One Big Index shares term vectors across document sets (which may matter in the future)
 
 Today, Overview's doesn't sort search results by (relevance)[https://www.elastic.co/guide/en/elasticsearch/guide/current/relevance-intro.html] (how important each found document is, with respect to the search terms). And today, Overview doesn't expose a document set's [term  vectors](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-termvectors.html) (its counts of how often a term appears).
 
@@ -253,3 +255,22 @@ Regular-expression search works by scanning all the text of every document in a 
 Overview uses [re2j](https://github.com/google/re2j) so a single user can't disable the Overview web server.
 
 A plausible future speedup would be to compile [re2](https://github.com/google/re2/) as a PostgreSQL extension. This would speed up searches considerably, but it would make deployment more complex.
+
+## Sort needs progress reporting
+
+We know: sorting document IDs within Postgres or Lucene could be faster than a custom sort algorithm, because they'd transmit less data over the network. It would transmit less data over the network. But the operation could still cost minutes. A sensible user would assume the website is broken. It's a non-option.
+
+### Is there truly no way to sort without progress reporting?
+
+We haven't found one.
+
+Here's the obvious alternate sort strategy: store a clustered [B-tree index](https://en.wikipedia.org/wiki/B-tree) per document set, per sort field. This would slow down indexing and reindexing acceptably; and it could speed `DocumentIdList` sorting to the point that we wouldn't need to report progress. We'd want to keep our `DocumentIdList` cached in PostgreSQL to handle sub-second searches; but a cache miss would only cost a few seconds, not minutes.
+
+But this introduces new problems:
+
+* Where to store the B-tree indexes? Maybe in PostgreSQL, but [each index makes file lookup slower](https://www.postgresql.org/message-id/18728.1027611113%40sss.pgh.pa.us)) (and we're discussing perhaps tens of thousands of indexes, across all document sets). Plus, immediately after import the visibility map wouldn't allow index-only scans, so PostgreSQL's implementation risks being too slow to avoid progress reports. (This isn't to say the concept of B-trees is bad: just that PostgreSQL's implementation might not suit Overview's use needs.)
+* How do we create a new index? When the user adds a Field, the documents' metadata JSON might already contain values. We'd need to create a new index. That could take minutes. And if the user sorted by it, we'd need to report index-creation progress.
+
+These are the exact problems we face with Lucene. So it seems wise to store the sort indexes and search indexes in the same place.
+
+In conclusion: there may be architectures that are better for end-users. But any solution that allows users to sort requires progress reporting.
