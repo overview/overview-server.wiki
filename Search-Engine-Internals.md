@@ -40,12 +40,70 @@ If query-parsing fails, we return that error to the user. Otherwise ... now we h
 
 *Future directions*: currently, the `Query` is one part of the search. Originally, it was the part which was sent to the search index. Now, it also handles regular-expression search. Someday, it may encompass _all_ aspects of the search.
 
-# 2. Check Redis for an existing Selection
+## 2. Check Redis for an existing Selection
 
 We have two different code paths that query Redis:
 
 1. [SelectionHelpers.selectFast()](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/SelectionHelpers.scala#L111-L130) applies if the user supplies a `selectionId`. If `selectionId` is set, `selectFast()` queries Redis for the Selection and returns the result: either "not found" or the `Selection`.
-1. [SelectionHelpers.selectSlow()](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/SelectionHelpers.scala#L132-L143) applies as long as the user does not pass `?refresh=true`. It [hashes](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SelectionBackend.scala#L185-L192) the `SelectionRequest` and [asks Redis](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SelectionBackend.scala#L111) for a `selectionId` matching the hash. If the `selectionId` exists, [the Selection is valid](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SelectionBackend.scala#L185-L192) and gets returned. Otherwise, we run the actual query engine.
+1. [SelectionHelpers.selectSlow()](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/SelectionHelpers.scala#L132-L143) applies as long as the user does not pass `?refresh=true`. It [hashes](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SelectionBackend.scala#L185-L192) the `SelectionRequest` and [asks Redis](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SelectionBackend.scala#L111) for a `selectionId` matching the hash. If the `selectionId` exists, [the Selection is valid](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SelectionBackend.scala#L185-L192) and gets returned. Otherwise, we run the main query engine.
+
+## 3. Gather `DocumentIdSet`s
+
+Overview's search uses set logic: `AND` and `OR`. [DocumentIdSet](https://github.com/overview/overview-server/wiki/Document-Lists-and-Where-They%27re-Stored#documentidset-0-10m-document-ids-for-when-ordering-doesnt-matter) stores these in bitsets.
+
+(When you browse the code you'll see references to [DocumentIdFilter](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/common/src/main/scala/com/overviewdocs/models/DocumentIdFilter.scala). Conceptually, this is equivalent to a `DocumentIdSet`. (`DocumentIdFilter` simply optimizes the `Empty` and `All` special cases.)
+
+[DocumentSelectionBackend](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L237-L277) queries all services in parallel. Each service can return a `DocumentIdFilter` and a list of `SelectionWarning`s.
+
+### 3a. Tags (and other little-used features)
+
+We store document tags, Tree nodes and StoreObjects in PostgreSQL. [One query](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L283-L368) finds the document IDs that match the SelectionRequest.
+
+### 3b. Lucene
+
+Most full-text search is offloaded to the document set's dedicated Lucene index, [DocumentSetLuceneIndex](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/searchindex/DocumentSetLuceneIndex.scala). Its [searchForIds()](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/searchindex/DocumentSetLuceneIndex.scala#L273-L300) converts the `Query` to Lucene syntax (producing `SelectionWarnings` if there are too many terms in the query, if queried metadata fields aren't indexed, or if the index hasn't been built yet) and builds the `DocumentIdSet` result.
+
+The Lucene indexes run in the worker(s). The `DocumentSelectionBackend` [requests](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L195-L206) the search [over Akka](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/SearchBackend.scala#L85-L98).
+
+### 3c. ViewFilters
+
+Plugins may create their own index structures, and `DocumentSelectionBackend` will search them [in parallel](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L208-L220) [over http](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/ViewFilterBackend.scala). Each request can result in warnings if the plugin server doesn't respond or produces an invalid response.
+
+## 4. Intersect all results
+
+`DocumentSelectionBackend`'s final [idsFilter](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L267) is simply the intersection of all `DocumentIdSet`s.
+
+## 5. Sort the results
+
+Let's face reality: sorting is slow.
+
+Sorting 10M IDs takes ~1s on a 3.5Ghz machine. Sorting documents by anything other than ID takes orders of magnitude longer. (Overview scales to 10M-document sets.)
+
+**Sorting can take minutes.** If we sort by title, for instance, we need to read every title from the database, build 10M collation keys (say ~100 bytes each), and then sort the resulting 1GB of data. If we sort by a metadata field, it's slower still: we need to parse all the metadata JSON, which takes time; and we're forced to sort on disk, because there may be 100GB of collation keys to sort.
+
+Sorting algorithms have existed since the dawn of computing. PostgreSQL, Lucene and virtually any other database will run this computation in the same manner. It can take minutes no matter which engine runs it. The problem is: _when_ should sorting happen? Waiting minutes per search is not acceptable.
+
+In Overview:
+
+* We sort by title by default, and the user's other sort options are limited to metadata fields. That means we can cache sort results in the common case.
+* Users can update metadata at any time, changing the sort order, and then search immediately afterwards. That means we need user-friendly feedback when there is no cached result.
+
+Here's Overview's solution:
+
+**Cache sort results** as [DocumentIdLists](https://github.com/overview/overview-server/wiki/Document-Lists-and-Where-They%27re-Stored#documentidlist-0-10m-document-ids-in-order) in Postgres: `document_set.document_ids_sorted` (sorted by title) and the dedicated `document_id_lists` table (one row per metadata field). Each DocumentIdList in Postgres is a cache of the sort order of _all documents_ in the document set. We invalidate these caches when the user modifies a document.
+
+**Sort using DocumentIdLists**. Overview's sort algorithm is dead simple and takes milliseconds: `SELECT` the DocumentIdList matching the user's chosen sort field, and [filter it](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L268) for only the documents in the `idsFilter]. When a cache value exists, the bottleneck is the `SELECT`: it transfers a `DocumentIdList` over the network, which can be 40MB.
+
+**Give feedback when there is no cached value**. Postgres and Lucene don't report progress, so Overview has its own [sort engine](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/sort/Sorter.scala) that streams all Documents in the DocumentSet and produces a `DocumentIdList` that [SortRunner](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/jobhandler/documentset/SortRunner.scala) writes to the database. The sort is a standard [external merge sort](https://en.wikipedia.org/wiki/External_sorting#External_merge_sort): it reads documents and produces sort keys, [sorting 200MB chunks at a time](https://github.com/overview/overview-server/tree/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/sort#L45-L50) and flushing them to disk; then it [merges the sorted pages](https://github.com/overview/overview-server/tree/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/sort#L216-L253), [16 at a time](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/sort/SortConfig.scala#L37-L44), into larger and larger files until at most 16 files remain; finally, it [extracts document IDs](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/sort/Steps.scala#L255-L270) while reading the last files. During these operations, the sorter [sends progress](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/worker/src/main/scala/com/overviewdocs/jobhandler/documentset/SortRunner.scala#L38) back to the `DocumentSelectionBackend`.
+
+Progress reporting is a cross-cutting concern. It's more complex than the actual sort:
+
+* The sort algorithm sends it to `DocumentSelectionBackend`: it sends several `Sorting` messages and then a `SortDone` message to indicate the DocumentIdList is ready in the database.
+* `DocumentSelectionBackend`'s [getSortedIds()](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L145-L164) adapts this sequence of Akka messages by calling an `onCallback` function argument.
+* The `onCallback` argument is defined by [DocumentListController](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/DocumentListController.scala#L111-L117). The HTTP response for a (non-API) search becomes a JSON Array served as an HTTP `chunked` response: a sequence of `{ progress: 0.25 }`-style Objects and then finally a search result at the end.
+* The Overview web interface [streams](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/js/apps/Show/models/DocumentList.coffee#L337-L346) the JSON response and [displays](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/js/apps/Show/views/DocumentListTitle.coffee#L26) the progress.
+
+
 
 # Off-the-shelf software won't solve these problems
 
