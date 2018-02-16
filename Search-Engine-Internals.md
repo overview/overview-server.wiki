@@ -108,6 +108,32 @@ After all that wiring, we have extremely fast sorting in the common case and a u
 
 ## 6. Filter by regular expression
 
+Overview's regular-expression searches operate on document text. That means they can't use an index. There are no shortcuts: it's a very slow operation.
+
+Currently, Overview institutes a failsafe to make sure queries return quickly enough: a [limit](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/conf/application.conf#L129) on the number of documents being searched. It defaults to 2,000.
+
+*Future directions*: an alternate approach would be to show a progressbar and allow users to cancel regex searches. But cancellation is another cross-cutting concern; the limit is simpler.
+
+Remember the original `Query`: a tree of searches. Regex searches are part of that tree. But we don't send them to Lucene, because Lucene doesn't hold the document text. And we don't want to run them in parallel with all the other searches, because that would limit us to a 2,000-document document set.
+
+Overview's solution: defer regular-expression search as long as possible. This is a bit of a hack.
+
+First, a slight revision to the Lucene logic above: `DocumentSetLuceneIndex` simply [ignores](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/searchindex/DocumentSetLuceneIndex.scala#L517) `Regex` search nodes. It treats them as "all documents".
+
+After sorting, `DocumentSelectionBackend` extracts the regex nodes, in [queryToRegexSearchRules()](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/DocumentSelectionBackend.scala#L87-L125). It generates warnings for `Regex` nodes that are inside `OR(...)` or `NOT(AND(...))` nodes: Overview doesn't handle them. (At the time of writing, we have received zero requests for this missing feature.) Overview only works correctly when the search parses to a tree that looks like, `AND(regexes, luceneCompatibleQuery)`.
+
+With the regex nodes in hand, `DocumentSelectionBackend` [filters](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/DocumentSelectionBackend.scala#L384-L399) the already-sorted `DocumentIdList` by streaming documents and applying all filters to all documents. If there are fewer than 2,000 documents to match, the search result is perfect. Otherwise, filtering stops and only the matching documents (a subset of the first 2,000) are returned.
+
+## 7. Caching the result
+
+Now we have a `Selection`: a list of `SelectionWarnings` and a `DocumentIdList`. `SelectionBackend` [writes](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/SelectionBackend.scala#L222-L232) it to Redis in three separate keys:
+
+* The value at `hashKey` (a hash of the SelectionRequest) becomes `selectionId` (a new, unique UUID)
+* The value at `selectionId:document-ids` becomes the `DocumentIdList` (an array of big-endian integers up to 40MB large, stored as a String -- since [Redis Strings can contain binary](https://redis.io/topics/data-types-intro#redis-strings) and its [GETRANGE](https://redis.io/commands/getrange) command lets us query substrings without ever sending the `DocumentIdList` over the wire again)
+* The value at `selectionId:warnings` serializes all the `SelectionWarnings`. (The [serialization format](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/SelectionBackend.scala#L213-L220) is non-standard and may change in the future.)
+
+Now we have a `Selection`. It's up to the caller to use it.
+
 # Off-the-shelf software won't solve these problems
 
 We deliberated for years and finally abandoned [ElasticSearch](https://www.elastic.co/products/elasticsearch) (and its obvious competitor, [Postgres full-text search](https://www.postgresql.org/docs/10/static/textsearch.html)). They had restrictions we couldn't accept.
