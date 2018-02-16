@@ -10,7 +10,7 @@ Overview is built to search documents. The feature list keeps growing; at the ti
 
 This document explains how Overview's search works in broad strokes; then it explains why we couldn't find a pre-existing solution for these problems.
 
-# Broad Strokes (1): Important Pieces
+# Important Pieces
 
 Many callers rely on Search. For instance:
 
@@ -40,26 +40,6 @@ Broadly, the division of responsibilities is:
     * [Show.models.DocumentList](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/models/DocumentList.coffee): communicates with server to execute search
     * [Show.views.DocumentListTitle](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/views/DocumentListTitle.coffee): displays progress of search
     * [Show.views.DocumentList](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/views/DocumentList.coffee): displays results
-
-# Broad Strokes (3): The Call Chain
-
-To summarize, let's draw the call chain.
-
-Search means transforming an HTTP request into a `SelectionRequest`, and a `SelectionRequest` into a `Selection`.
-
-The call chain looks like this: (Signatures and variable names have been simplified.)
-
-* The controller calls `SelectionHelpers#requestToSelection(documentSetId, userEmail, httpRequest, onProgress): Either[HttpResult,Selection]`.
-    * `SelectionHelpers#selectionRequest(documentSetId, httpRequest): Either[HttpResult,SelectionRequest]` creates a `SelectionRequest` which identifies what the user wants. (If the HTTP request specifies an invalid selection, it fails fast.)
-    * `SelectionHelpers#selectFast(selectionRequest, userEmail, maybeSelectionId, refresh)` calls `SelectionBackend.find(documentSetId, selectionId): Future[Option[Selection]]` if the the user's HTTP request included a `selectionId` option. (`selectionId` guarantees that the search engine won't run. That makes an HTTP query with a `selectionId` "fast".) This queries Redis and returns a `Selection` if the `selectionId` is valid or an `HttpResult` otherwise. If `selectionId` wasn't specified...:
-    * `SelectionHelpers#selectSlow(params, onProgress)` tests whether the `selectionRequest` has been searched recently by looking it in Redis based on its hash. (The user can disable this check by setting `refresh=true`.) This is `SelectionBackend#findOrCreate(userEmail, selectionRequest, maybeSelectionId, onProgress)`. If Redis has a `Selection`, it returns it. Otherwise...:
-    * `SelectionBackend#create(userEmail, selectionRequest, onProgress): Future[Selection]` runs the search (and will cache the result when done):
-        * `DocumentSelectionBackend#indexSelectedIds(selectionRequest, onProgress): Future[Selection]` does the heavy lifting:
-            * `DocumentSelectionBackend#indexByDB(selectionRequest): Future[DocumentIdSet]` searches the database
-            * `DocumentSetLuceneIndex#searchForIds(query): Future[(List[SelectionWarning],DocumentIdSet)]` searches the Lucene index
-            * `ViewFilterBackend#resolve(documentSetId, viewFilterSelection): Future[Either[SelectionWarning,DocumentIdSet]]` searches ViewFilters (external plugin servers) by sending HTTP requests
-           * `Sorter#sortIds(documentIdList, onProgress): Future[DocumentIdList]` helps sort the intersected results
-           * `DocumentSelectionBackend#runRegexFilters(documentIdList, query): Future[Selection]` filters the results by regular expression
 
 # Full Specification
 
@@ -191,7 +171,27 @@ Now we have a `Selection`: a list of `SelectionWarnings` and a `DocumentIdList`.
 
 Now we have a `Selection`. It's a handle to a value in Redis that holds up to 40MB of document IDs. Helper methods let the user load a [Page](https://github.com/overview/overview-server/blob/master/web/app/models/pagination/Page.scala) of IDs at a time: that can create a result page, or it can be part of a streaming operation.
 
-# Off-the-shelf software won't solve these problems
+# Summary: The Call Chain
+
+To summarize, let's draw the call chain.
+
+Search means transforming an HTTP request into a `SelectionRequest`, and a `SelectionRequest` into a `Selection`.
+
+The call chain looks like this: (Signatures and variable names have been simplified.)
+
+* The controller calls `SelectionHelpers#requestToSelection(documentSetId, userEmail, httpRequest, onProgress): Either[HttpResult,Selection]`.
+    * `SelectionHelpers#selectionRequest(documentSetId, httpRequest): Either[HttpResult,SelectionRequest]` creates a `SelectionRequest` which identifies what the user wants. (If the HTTP request specifies an invalid selection, it fails fast.)
+    * `SelectionHelpers#selectFast(selectionRequest, userEmail, maybeSelectionId, refresh)` calls `SelectionBackend.find(documentSetId, selectionId): Future[Option[Selection]]` if the the user's HTTP request included a `selectionId` option. (`selectionId` guarantees that the search engine won't run. That makes an HTTP query with a `selectionId` "fast".) This queries Redis and returns a `Selection` if the `selectionId` is valid or an `HttpResult` otherwise. If `selectionId` wasn't specified...:
+    * `SelectionHelpers#selectSlow(params, onProgress)` tests whether the `selectionRequest` has been searched recently by looking it in Redis based on its hash. (The user can disable this check by setting `refresh=true`.) This is `SelectionBackend#findOrCreate(userEmail, selectionRequest, maybeSelectionId, onProgress)`. If Redis has a `Selection`, it returns it. Otherwise...:
+    * `SelectionBackend#create(userEmail, selectionRequest, onProgress): Future[Selection]` runs the search (and will cache the result when done):
+        * `DocumentSelectionBackend#indexSelectedIds(selectionRequest, onProgress): Future[Selection]` does the heavy lifting:
+            * `DocumentSelectionBackend#indexByDB(selectionRequest): Future[DocumentIdSet]` searches the database
+            * `DocumentSetLuceneIndex#searchForIds(query): Future[(List[SelectionWarning],DocumentIdSet)]` searches the Lucene index
+            * `ViewFilterBackend#resolve(documentSetId, viewFilterSelection): Future[Either[SelectionWarning,DocumentIdSet]]` searches ViewFilters (external plugin servers) by sending HTTP requests
+           * `Sorter#sortIds(documentIdList, onProgress): Future[DocumentIdList]` helps sort the intersected results
+           * `DocumentSelectionBackend#runRegexFilters(documentIdList, query): Future[Selection]` filters the results by regular expression
+
+# Off-the-shelf software doesn't address Overview's needs
 
 We deliberated for years and finally abandoned [ElasticSearch](https://www.elastic.co/products/elasticsearch) (and its obvious competitor, [Postgres full-text search](https://www.postgresql.org/docs/10/static/textsearch.html)). They had restrictions we couldn't accept.
 
