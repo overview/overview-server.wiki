@@ -85,16 +85,10 @@ The `document_set` and `document_id_list` tables in Postgres store pre-sorted Do
 
 *Examples*: The [?documentIdsBitSetBase64](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection) API option lets you specify one; plugins can serve them via ViewFilter, too. Mostly, they're used internally.
 
-Let's face reality: sorting is slow.
-
-Sorting 10M IDs takes ~1s on a 3.5Ghz machine. Sorting documents by anything other than ID takes orders of magnitude longer.
-
-**Sorting can take minutes.** If we sort by title, for instance, we need to read every title from the database, build 10M collation keys (say ~100 bytes each), and then sort the resulting 1GB of data. If we sort by a metadata field, it's slower still: we need to parse all the metadata JSON, which takes time; and we're forced to sort on disk, because there may be 100GB of collation keys to sort.
-
-These slowdowns give us two problems to solve:
+`DocumentIdList`s are bad at solving these problems:
 
 1. During search, we receive document IDs from Lucene, from other plugins, and from Postgres. How do we intersect those results, so we have a single set of document IDs? If those search results are all Arrays, we seem doomed to spend several seconds at 100% CPU, just merging results.
-2. How do we sort the final DocumentIdList, given that sorting documents can take minutes?
+2. How do we sort the final DocumentIdList, given that [sorting documents can take minutes[(https://github.com/overview/overview-server/wiki/Search-Engine-Internals)?
 
 The answer involves document ID _sets_: unordered lists. We can make them compact, using a special property of Overview's document IDs.
 
