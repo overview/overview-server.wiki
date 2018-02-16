@@ -14,10 +14,10 @@ This document explains how Overview's search works in broad strokes; then it exp
 
 Many callers rely on Search. For instance:
 
-* The document list in the front-end shows search results. That's [DocumentListController#index](https://github.com/overview/overview-server/blob/master/web/app/controllers/DocumentListController.scala#L97-L134). (For now, this is the only use of search that reports progress. See the Sorting section for more about progress reporting.)
-* We count, add and remove Tags on the document list using search results. That's [TagDocumentsController](https://github.com/overview/overview-server/blob/master/web/app/controllers/TagDocumentController.scala#L20-L57).
-* The user can export a selection of documents. That's [DocumentSetArchiveController](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/DocumentSetArchiveController.scala#L29-L48).
-* API users run [/api/v1/document-sets/:documentSetId/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection/list-all-documents). That's [api.DocumentController#index](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/api/DocumentController.scala#L87-L99).
+* [DocumentListController#index](https://github.com/overview/overview-server/blob/master/web/app/controllers/DocumentListController.scala#L97-L134): The document list in the front-end shows search results. (For now, this is the only use of search that reports progress. See the Sorting section for more about progress reporting.)
+* [TagDocumentsController](https://github.com/overview/overview-server/blob/master/web/app/controllers/TagDocumentController.scala#L20-L57): We count, add and remove Tags on the document list using search results.
+* [DocumentSetArchiveController](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/DocumentSetArchiveController.scala#L29-L48): The user can export a selection of documents.
+* [api.DocumentController#index](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/api/DocumentController.scala#L87-L99): API users can send HTTP requests to [/api/v1/document-sets/:documentSetId/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection/list-all-documents)
 
 Broadly, the division of responsibilities is:
 
