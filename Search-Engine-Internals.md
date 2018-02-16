@@ -33,6 +33,24 @@ In general, the call chain looks like this: (Signatures and variable names have 
            * [`Sorter#sortIds(documentIdList, onProgress): Future[DocumentIdList]`](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/sort/Sorter.scala#L27-L72) helps sort the intersected results
            * [`DocumentSelectionBackend#runRegexFilters(documentIdList, query): Future[Selection]`](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/DocumentSelectionBackend.scala#L370-L382) filters the results by regular expression
 
+Broadly, the division of responsibilities is:
+
+* Web server:
+    * [models.SelectionRequest](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/models/SelectionRequest.scala): the user's query, as sent in an HTTP request
+    * [models.Selection](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/models/Selection.scala): a handle to a [DocumentIdList](https://github.com/overview/overview-server/wiki/Document-Lists-and-Where-They%27re-Stored#documentidlist-0-10m-document-ids-in-order) and a list of [models.SelectionWarnings](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/models/SelectionWarning.scala), stored in Redis.
+    * [controllers.SelectionHelpers](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/SelectionHelpers.scala): convenience methods for controllers
+    * [backend.SelectionBackend](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/SelectionBackend.scala): stores and retrieves `Selection`s from Redis
+    * [backend.DocumentSelectionBackend](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/DocumentSelectionBackend.scala): transforms a `SelectionRequest` into an `InMemorySelection` (which can be written to Redis)
+* Worker(s):
+    * [searchindex.DocumentSetLuceneIndex](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/worker/src/main/scala/com/overviewdocs/searchindex/DocumentSetLuceneIndex.scala): queries a Lucene index of the document set (which it also maintains)
+    * [sort.Sorter](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/worker/src/main/scala/com/overviewdocs/sort/Sorter.scala): runs an external merge sort, _with progress reporting_
+    * [jobhandler.documentset.SortRunner](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/worker/src/main/scala/com/overviewdocs/jobhandler/documentset/SortRunner.scala): updates `document_set.document_ids_sorted` and `document_id_list` rows in the database by invoking `Sorter`.
+* Front-end:
+    * [Show.models.DocumentListParams](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/models/DocumentListParams.js): the client-side analogue to `SelectionRequest`, which plugins may modify
+    * [Show.models.DocumentList](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/models/DocumentList.coffee): communicates with server to execute search
+    * [Show.views.DocumentListTitle](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/views/DocumentListTitle.coffee): displays progress of search
+    * [Show.views.DocumentList](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/views/DocumentList.coffee): displays results
+
 # The Search Steps
 
 It goes like this:
