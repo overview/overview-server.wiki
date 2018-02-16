@@ -6,9 +6,18 @@ Overview is built to search documents. The feature list keeps growing; at the ti
 * [regular-expression search](https://blog.overviewdocs.com/2017/08/08/regular-expression-search/) of the document's full text
 * [sort results by metadata](https://blog.overviewdocs.com/2017/07/21/sort-by-metadata/) in addition to the default, document title
 
+"Search" means transforming an HTTP request into a `SelectionRequest`, and a `SelectionRequest` into a `Selection`. We'll define these soon.
+
 This document explains how Overview's search works in broad strokes; then it explains why we couldn't find a pre-existing solution for these problems.
 
 # Broad Strokes (1): Important Pieces
+
+Many callers rely on Search. For instance:
+
+* The document list in the front-end shows search results. That's [DocumentListController#index](https://github.com/overview/overview-server/blob/master/web/app/controllers/DocumentListController.scala#L97-L134). (For now, this is the only use of search that reports progress. See the Sorting section for more about progress reporting.)
+* We count, add and remove Tags on the document list using search results. That's [TagDocumentsController](https://github.com/overview/overview-server/blob/master/web/app/controllers/TagDocumentController.scala#L20-L57).
+* The user can export a selection of documents. That's [DocumentSetArchiveController](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/DocumentSetArchiveController.scala#L29-L48).
+* API users run [/api/v1/document-sets/:documentSetId/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection/list-all-documents). That's [api.DocumentController#index](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/api/DocumentController.scala#L87-L99).
 
 Broadly, the division of responsibilities is:
 
@@ -30,18 +39,13 @@ Broadly, the division of responsibilities is:
     * [Show.views.DocumentListTitle](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/views/DocumentListTitle.coffee): displays progress of search
     * [Show.views.DocumentList](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/js/apps/Show/views/DocumentList.coffee): displays results
 
-# Broad Strokes (2): The Call Chain
+# Broad Strokes (3): The Call Chain
 
-Search means transforming an HTTP request into a `SelectionRequest`, and a `SelectionRequest` into a `Selection`. We'll define these soon.
+To summarize, let's draw the call chain.
 
-Many callers rely on Search. For instance:
+Search means transforming an HTTP request into a `SelectionRequest`, and a `SelectionRequest` into a `Selection`.
 
-* The document list in the front-end shows search results. That's [DocumentListController#index](https://github.com/overview/overview-server/blob/master/web/app/controllers/DocumentListController.scala#L97-L134). (For now, this is the only use of search that reports progress. See the Sorting section for more about progress reporting.)
-* We count, add and remove Tags on the document list using search results. That's [TagDocumentsController](https://github.com/overview/overview-server/blob/master/web/app/controllers/TagDocumentController.scala#L20-L57).
-* The user can export a selection of documents. That's [DocumentSetArchiveController](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/DocumentSetArchiveController.scala#L29-L48).
-* API users run [/api/v1/document-sets/:documentSetId/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection/list-all-documents). That's [api.DocumentController#index](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/api/DocumentController.scala#L87-L99).
-
-In general, the call chain looks like this: (Signatures and variable names have been simplified.)
+The call chain looks like this: (Signatures and variable names have been simplified.)
 
 * The controller calls [`SelectionHelpers#requestToSelection(documentSetId, userEmail, httpRequest, onProgress): Either[HttpResult,Selection]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/SelectionHelpers.scala#L134-L140).
     * [`SelectionHelpers#selectionRequest(documentSetId, httpRequest): Either[HttpResult,SelectionRequest]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/SelectionHelpers.scala#L21-L71) creates a [`SelectionRequest`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/models/SelectionRequest.scala) which identifies what the user wants. (If the HTTP request specifies an invalid section, it fails fast.)
