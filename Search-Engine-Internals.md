@@ -68,7 +68,7 @@ First, understand a distinction:
 
 A `SelectionRequest` is the search engine's representation of the user's HTTP request. It is completely independent from the database and search index.
 
-A `Selection` is specific to the exact time at which the search occurred. If you search once, then add or edit documents, then search again, the second search's `Selection` may differ from the first search's `Selection`.
+A `Selection` is specific to the user's data at the exact time a search happened. If you search once, then add or edit documents, then search again, the second search's `Selection` may differ from the first search's `Selection` -- even with the same `SelectionRequest`.
 
 We parse the `SelectionRequest` from HTTP `GET` query parameters or `POST` form data. The most complex part is the [Query parser](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/common/src/main/scala/com/overviewdocs/query/QueryParser.scala), which generates the `Query` we send to Lucene. The `Query` is a tree structure of arbitrary depth (to handle `(A OR (B AND C))`-type queries).
 
