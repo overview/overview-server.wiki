@@ -268,7 +268,7 @@ Here's the obvious alternate sort strategy: store a clustered [B-tree index](htt
 
 But this introduces new problems:
 
-* Where to store the B-tree indexes? Maybe in PostgreSQL, but [each index makes file lookup slower](https://www.postgresql.org/message-id/18728.1027611113%40sss.pgh.pa.us)) (and we're discussing perhaps tens of thousands of indexes, across all document sets). Plus, immediately after import the visibility map wouldn't allow index-only scans, so PostgreSQL's implementation risks being too slow to avoid progress reports. (This isn't to say the concept of B-trees is bad: just that PostgreSQL's implementation might not suit Overview's use needs.)
+* Where to store the B-tree indexes? Maybe in PostgreSQL, but [each index makes file lookup slower](https://www.postgresql.org/message-id/18728.1027611113%40sss.pgh.pa.us)) (and we're discussing perhaps tens of thousands of indexes, across all document sets). Plus, immediately after import the visibility map wouldn't allow index-only scans, so PostgreSQL's implementation risks being too slow to avoid progress reports. (This isn't to say the concept of B-trees is bad: just that PostgreSQL's implementation might not suit Overview's use case.)
 * How do we create a new index? When the user adds a Field, the documents' metadata JSON might already contain values. We'd need to create a new index. That could take minutes. And if the user sorted by it, we'd need to report index-creation progress.
 
 These are the exact problems we face with Lucene. So it seems wise to store the sort indexes and search indexes in the same place.
