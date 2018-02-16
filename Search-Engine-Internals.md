@@ -8,9 +8,34 @@ Overview is built to search documents. The feature list keeps growing; at the ti
 
 This document explains how Overview's search works in broad strokes; then it explains why we couldn't find a pre-existing solution for these problems.
 
+# The Callers' Perspectives
+
+Search means transforming an HTTP request into a `SelectionRequest`, and a `SelectionRequest` into a `Selection`. We'll define these soon.
+
+Many callers rely on Search. For instance:
+
+* The document list in the front-end shows search results. That's [DocumentListController#index](https://github.com/overview/overview-server/blob/master/web/app/controllers/DocumentListController.scala#L97-L134). (For now, this is the only use of search that reports progress. See the Sorting section for more about progress reporting.)
+* We count, add and remove Tags on the document list using search results. That's [TagDocumentsController](https://github.com/overview/overview-server/blob/master/web/app/controllers/TagDocumentController.scala#L20-L57).
+* The user can export a selection of documents. That's [DocumentSetArchiveController](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/DocumentSetArchiveController.scala#L29-L48).
+* API users run [/api/v1/document-sets/:documentSetId/documents](https://overviewproject.docs.apiary.io/#reference/documents/documents-collection/list-all-documents). That's [api.DocumentController#index](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/api/DocumentController.scala#L87-L99).
+
+In general, the call chain looks like this: (Signatures and variable names have been simplified.)
+
+* The controller calls [`SelectionHelpers#requestToSelection(documentSetId, userEmail, httpRequest, onProgress): Either[HttpResult,Selection]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/SelectionHelpers.scala#L134-L140).
+    * [`SelectionHelpers#selectionRequest(documentSetId, httpRequest): Either[HttpResult,SelectionRequest]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/SelectionHelpers.scala#L21-L71) creates a [`SelectionRequest`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/models/SelectionRequest.scala) which identifies what the user wants. (If the HTTP request specifies an invalid section, it fails fast.)
+    * [`SelectionHelpers#selectFast(selectionRequest, userEmail, maybeSelectionId, refresh)`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/SelectionHelpers.scala#L85-L104) calls [`SelectionBackend.find(documentSetId, selectionId): Future[Option[Selection]]`] if the the user's HTTP request included a `selectionId` option. (`selectionId` supercedes the `refresh` option and guarantees that the search engine won't run -- so the HTTP response is guaranteed to come fast.) This queries Redis to find a match for `selectionId` and returns a `Selection` if it exists or a `HttpResult` otherwise. If there's no `selectionId`, then....
+    * [`SelectionHelpers#selectSlow(params, onProgress)`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/SelectionHelpers.scala#L106-L117) tests whether the `selectionRequest` has been searched recently by looking it up based on its hash. (The user can disable this check by setting `refresh=true`.) This is [`SelectionBackend#findOrCreate(userEmail, selectionRequest, maybeSelectionId, onProgress)`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/backend/SelectionBackend.scala#L259-L276). If Redis has a `Selection`, it returns quickly. Otherwise...:
+    * [`SelectionBackend#create(userEmail, selectionRequest, onProgress): Future[Selection]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/backend/SelectionBackend.scala#L248-L253) runs the search (and will cache the result when done):
+        * [`DocumentSelectionBackend#indexSelectedIds(selectionRequest, onProgress): Future[Selection]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/backend/DocumentSelectionBackend.scala#L125-L154) does the heavy lifting:
+            * [`DocumentSelectionBackend#indexByDB(selectionRequest): Future[DocumentIdSet]`](https://github.com/overview/overview-server/blob/d13b4f5e401bec0f567db831f0852fada27d7821/web/app/controllers/backend/DocumentSelectionBackend.scala#L110-L123) searches the database
+            * [`DocumentSetLuceneIndex#searchForIds(query): Future[SearchResult]`](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/searchindex/DocumentSetLuceneIndex.scala#L273-L300) searches the Lucene index
+            * [`ViewFilterBackend#resolve(documentSetId, viewFilterSelection): Future[Either[ResolveError,DocumentIdFilter]]`](https://github.com/overview/overview-server/blob/457dbb349599ba10ab5126656d372762792a3f0f/web/app/controllers/backend/ViewFilterBackend.scala#L87-L102) searches ViewFilters (external plugin servers)
+           * [`Sorter#sortIds(documentIdList, onProgress): Future[DocumentIdList]`](https://github.com/overview/overview-server/blob/4943bf3cb168257b8c53b17a0d548dab1ebbead6/worker/src/main/scala/com/overviewdocs/sort/Sorter.scala#L27-L72) helps sort the intersected results
+           * [`DocumentSelectionBackend#runRegexFilters(documentIdList, query): Future[Selection]`](https://github.com/overview/overview-server/blob/a1ec83711b7d47a6d39619be80a1d1701b208b96/web/app/controllers/backend/DocumentSelectionBackend.scala#L370-L382) filters the results by regular expression
+
 # The Search Steps
 
-[The main algorithm](https://github.com/overview/overview-server/blob/4b6b186d0a867ff0e55a5d184dbed67dfbd29229/web/app/controllers/backend/DocumentSelectionBackend.scala#L237-L277) converts a SelectionRequest into a Selection. (We'll define those soon.) It goes like this:
+It goes like this:
 
 1. Parse the `SelectionRequest` from the HTTP request
 1. Check Redis for an existing Selection (result), and return it if it exists
