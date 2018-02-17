@@ -244,9 +244,9 @@ Overview [schedules](https://github.com/overview/overview-server/blob/4b6b186d0a
 
 ### 1d. One Big Index shares term vectors across document sets (which may matter in the future)
 
-Today, Overview's doesn't sort search results by [relevance](https://www.elastic.co/guide/en/elasticsearch/guide/current/relevance-intro.html) (how important each found document is, with respect to the search terms). And today, Overview doesn't expose a document set's [term  vectors](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-termvectors.html) (its counts of how often a term appears).
+Today, Overview's doesn't sort search results by [relevance](https://www.elastic.co/guide/en/elasticsearch/guide/current/relevance-intro.html) (how important each found document is, with respect to the search terms). And today, Overview doesn't expose a document set's [term  vectors](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-termvectors.html) (its counts of how often a term appears in the document set).
 
-But these features seem like plausible directions Overview may take. One Big Index would make them impossible.
+But these features seem like plausible directions Overview may take. One Big Index makes them impossible.
 
 ## Regular-expression search is special
 
