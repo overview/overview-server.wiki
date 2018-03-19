@@ -53,7 +53,9 @@ We also have a legacy AWS deployment system based on a series of scripts. You al
 * [[Architecture Overview]]
 * [[Document Lists and Where They're Stored]]
 * [[Search Engine Internals]]
-* [[Document Processing Pipelines]]
+* Ingesting:
+  * [[Ingest Pipeline]]
+  * (old, but not yet deleted) [[Document Processing Pipelines]]
 * [[Glossary]]
 * [[Internationalization]] (also known as "i18n")
 * Plugins
