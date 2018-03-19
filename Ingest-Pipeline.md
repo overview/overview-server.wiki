@@ -1,9 +1,9 @@
-## Ingesting Documents
+# Ingesting Documents
 
 Overview's unit of analysis is a "Document," but the user uploads "Files." How
 do we convert one to the other?
 
-**What's a Document?**
+### What's a Document?
 
 A single Document is Overview's unit of analysis, presented to the user. It has:
 
@@ -14,7 +14,7 @@ A single Document is Overview's unit of analysis, presented to the user. It has:
 * `metadata`: JSON Object, supplied by the user and supplemented by Overview's
   ingest pipeline steps.
 
-**What's a File?**
+### What's a File?
 
 A File is input provided by the user.
 
@@ -46,7 +46,7 @@ A File (user-input or derived) has:
 * `parentId`, `rootId`: `null` for user-input Files. As for derived files: let's
   look at the tree structure.
 
-# Concept: Files form Trees
+## Concept: Files form Trees
 
 A **Step** runs on a single File and produces zero, one or many **children**
 (derived Files). For example, if the user uploads `Archive.zip` and
@@ -71,7 +71,7 @@ Overview creates a (user-visible) Document from leaf Files that are
 Files with `processingError` set. Overview ignores all other Files. (These
 decisions come at the "ingest" phase of the pipeline.)
 
-# Concept: A File is a State Machine (created; written; processed; ingested)
+## Concept: A File is a State Machine (created; written; processed; ingested)
 
 Processing a single Zipfile full of PDFs that need OCR can take hours (or days).
 Overview is built to crash: it runs on laptops that sometimes lose power, and it
@@ -97,7 +97,7 @@ To make the _Tree_ a state machine, we make each _File_ a state machine:
    An ingested file has reached its terminal state: it should disappear from
    the pipeline's memory.
 
-# Concept: Step as unit of work
+## Concept: Step as unit of work
 
 Finally, we have a definition for **Step**:
 
@@ -114,7 +114,7 @@ runs a Step. For instance, an "unzip" worker waits for files to unzip and then
 unzips them, one at a time. If there are two "unzip" workers, then Overview can
 unzip two files simultaneously.
 
-# Concept: The Tree is a State Machine, too
+## Concept: The Tree is a State Machine, too
 
 Certain rules follow logically:
 
@@ -143,7 +143,7 @@ unzip a file that was mostly-unzipped already, for instance. **Replayed
 database writes must be no-ops.** In-memory, things are different: replaying
 an unzip should make Overview track child Files' states.
 
-# Concept: Scaling with Streams
+## Concept: Scaling with Streams
 
 Overview's ingest pipeline is often idle and often backlogged. To scale, we want
 to **spin up workers per-Step, on demand**.
@@ -173,12 +173,12 @@ purpose.
 By the way: these flow diagrams are event-driven. Conceptually, the whole system
 is evented and single-threaded.
 
-## File Flows
+# File Flows
 
 Streams are demand-driven, and the demand comes from the ingest phase. So let's
 sketch Overview's design, backwards:
 
-# Ingest
+## Ingest
 
                     ╭─────────╮
     ProcessedFile ▶─┤ Ingester├─▶ IngestedFile
@@ -196,7 +196,7 @@ creates Documents and Errors and marks them as "ingested."
 
 Then it asks for more.
 
-# Process
+## Process
 
                    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
                    ┃  ╭───────╮      ╭────────╮ WrittenFile ┃
@@ -217,7 +217,7 @@ and/or processed Files. (It always outputs its input as processed.) Processor
 splits the output into two streams: processed Files are destined for the
 Ingester, and written Files are fed back (recursively) to the processor.
 
-**Step Processor**
+### Step Processor
 
                    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
                    ┃                ╭──────╮              ┃
@@ -244,7 +244,7 @@ hard-coded registry of Steps.) It outputs each file to the correct Step's input.
 runs logic specific to its file type. For instance, "unzip" produces
 written-File children and then its input File, as processed.
 
-**Step Worker**
+### Step Worker
 
                    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
                    ┃ ╭───────╮          ╭──────────╮ ╭───────╮ ┃    WrittenFile or
@@ -292,7 +292,7 @@ Here are the details:
   * The user _cancels_ processing of the WrittenFile, and then a worker sends
     an HTTP request for it.
 
-## Cancel
+### Cancel
 
 In Overview, a user-triggered "cancel" is completely ordinary. The File-Tree
 state machine follows the same rules as always.
@@ -316,7 +316,7 @@ A long-running worker task should send period `HEAD` requests or `POST`
 should end processing of its task. (This pattern doubles as a heartbeat: it
 defers Overview's worker timeout.)
 
-## Progress Reporting
+### Progress Reporting
 
 While converting "root" WrittenFiles to Overview documents, the user expects to
 know: how much work is done, and how much remains?
