@@ -48,4 +48,4 @@ overview-upload \
 
 Browse to the `View at` URL again, and you'll see all the files you uploaded.
 
-**If you want to set metadata on the files as you upload them, use a CSV manifest. Instead of `overview-upload`, see the [overview-upload-csv](https://github.com/overview/overview-upload-directory#overview-upload-csv-upload-from-a-csv-manifest) instructions.
+You can also set metadata on the files as you upload them, by creating a CSV that has document references and plus metadata. See [these instructions](https://github.com/overview/overview-upload-directory#overview-upload-csv-upload-from-a-csv-manifest).
