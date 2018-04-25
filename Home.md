@@ -11,8 +11,8 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 
 ## Developing
 * [[Setting up a development environment]]
-* [[Testing]]
 * [[Developing and deploying converters]]
+* [[Testing]]
 * Writing Plugins
   * [[Overview API Overview]]
   * [[Developing your first Overview Plugin]]
