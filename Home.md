@@ -12,7 +12,7 @@ For user documentation, please see the [Overview blog](https://blog.overviewdocs
 ## Developing
 * [[Setting up a development environment]]
 * [[Testing]]
-* [[Deploying Converters]]
+* [[Developing and deploying converters]]
 * Writing Plugins
   * [[Overview API Overview]]
   * [[Developing your first Overview Plugin]]
