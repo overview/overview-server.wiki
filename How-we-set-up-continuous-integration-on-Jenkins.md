@@ -137,28 +137,28 @@
     1. `Tags`: `role:jenkins-test-slave`, `Name:jenkins-test-slave`, `Environment:ci`
     1. `IAM Profile`: The description of your IAM "instance-profile" Role. This starts with `arn:` and ends with `instance-profile/jenkins-test-slave` -- a role with permission to write to `s3://overview-builds`.
     1. Add this Init script:
-```bash
-#!/bin/bash
+        ```bash
+        #!/bin/bash
 
-set -x
+        set -x
 
-resize2fs /dev/sda1 # expand to the size we set in block-device-mapping
+        resize2fs /dev/sda1 # expand to the size we set in block-device-mapping
 
-# https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
-add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
+        # https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+        curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
+        add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
 
-curl -L https://github.com/kubernetes/kops/releases/download/1.7.0/kops-linux-amd64 > /usr/local/bin/kops
-curl -L https://storage.googleapis.com/kubernetes-release/release/v1.8.0/bin/linux/amd64/kubectl > /usr/local/bin/kubectl
-chmod +x /usr/local/bin/{kops,kubectl}
+        curl -L https://github.com/kubernetes/kops/releases/download/1.7.0/kops-linux-amd64 > /usr/local/bin/kops
+        curl -L https://storage.googleapis.com/kubernetes-release/release/v1.8.0/bin/linux/amd64/kubectl > /usr/local/bin/kubectl
+        chmod +x /usr/local/bin/{kops,kubectl}
 
-apt-get -y -qq update
-DEBIAN_FRONTEND=noninteractive apt-get -y -qq dist-upgrade
-apt-get -y -qq install awscli ca-certificates docker-ce python3-pip openjdk-8-jre-headless
-pip3 install docker-compose
-systemctl start docker
-usermod -G docker ubuntu
-```
+        apt-get -y -qq update
+        DEBIAN_FRONTEND=noninteractive apt-get -y -qq dist-upgrade
+        apt-get -y -qq install awscli ca-certificates docker-ce python3-pip openjdk-8-jre-headless
+        pip3 install docker-compose
+        systemctl start docker
+        usermod -G docker ubuntu
+        ```
     1. Set `Block device mapping` to `/dev/sda1=:24` (because Docker images often grow to greater than 8GB)
     1. Check 'Associate Public IP' (or it won't be able to download things)
 1. Add Docker Hub credentials
