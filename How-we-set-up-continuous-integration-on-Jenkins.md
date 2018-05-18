@@ -121,19 +121,46 @@
     1. Enter a private key (I forget how I generated this....)
     1. Advanced -> "Add" an AMI....
     1. `Description`: `Jenkins-CI`
-    1. `AMI ID`: Build using [[Jenkins-CI Test Slave AMI]] instructions and set the ID here
+    1. `AMI ID`: `ami-7ad76705` (from https://cloud-images.ubuntu.com/locator/ec2/ amd64 ebs-ssd us-east-1 bionic)
     1. `Instance Type`: something big, `Availability Zone`: whatever's best. At time of writing, `C48xlarge` and `us-east-1d` have a good price. (Use the AWS console to find a combination that seems reliable.)
     1. `Spot Max Bid Price`: whatever -- `0.5` means 50 cents per hour. (Expect 3 builds per hour. Jenkins won't build every commit, if you commit lots of commits at the same time.)
     1. `Choose Bid Type`: `persistent`
-    1. `Security group names`: `test-slave` (which grants SSH access to `Jenkins-CI` security group)
+    1. `Security group names`: `test-slave` (which grants SSH access to `Jenkins-CI` security group: Jenkins will SSH into it)
     1. `Remote FS root`: `/home/ubuntu`
-    1. `Remove user`: `ubuntu`
+    1. `Remote user`: `ubuntu`
+    1. `Root command prefix`: `sudo`
+    1. `Slave command prefix`: `sudo`
     1. `Labels`: `test-slave`
     1. `Idle termination time`: `30`
     1. `Advanced` => `Number of Executors`: `1`
     1. Check `Stop/Disconnect on Idle Timeout`
     1. `Tags`: `role:jenkins-test-slave`, `Name:jenkins-test-slave`, `Environment:ci`
     1. `IAM Profile`: The description of your IAM "instance-profile" Role. This starts with `arn:` and ends with `instance-profile/jenkins-test-slave` -- a role with permission to write to `s3://overview-builds`.
+    1. Add this Init script:
+```bash
+#!/bin/bash
+
+set -x
+
+resize2fs /dev/sda1 # expand to the size we set in block-device-mapping
+
+# https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
+add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
+
+curl -L https://github.com/kubernetes/kops/releases/download/1.7.0/kops-linux-amd64 > /usr/local/bin/kops
+curl -L https://storage.googleapis.com/kubernetes-release/release/v1.8.0/bin/linux/amd64/kubectl > /usr/local/bin/kubectl
+chmod +x /usr/local/bin/{kops,kubectl}
+
+apt-get -y -qq update
+DEBIAN_FRONTEND=noninteractive apt-get -y -qq dist-upgrade
+apt-get -y -qq install awscli ca-certificates docker-ce python3-pip openjdk-8-jre-headless
+pip3 install docker-compose
+systemctl start docker
+usermod -G docker ubuntu
+```
+    1. Set `Block device mapping` to `/dev/sda1=:24` (because Docker images often grow to greater than 8GB)
+    1. Check 'Associate Public IP' (or it won't be able to download things)
 1. Add Docker Hub credentials
     1. Make sure you have access to https://hub.docker.com/r/overview/
     1. Browse to Jenkins and click `Credentials` (left sidebar), `(global)`, and then `Add Credentials` (left sidebar)
