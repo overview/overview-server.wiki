@@ -1,7 +1,6 @@
 Stories completed using Overview. (Have you used Overview for something? We only know if you tell us :)
 
 ### OverviewDocs.com
-* [Chaos in the ministries and weaknesses in the electoral system](https://www.nrk.no/norge/skapte-kaos-i-departementene-og-avslorte-svakheter-ved-valgsystemet-1.13678402) Jens Kristensen, NRK, 2017-9-9. Norwegian parliamentary votes had to be counted by hand because of a problem this journalist discovered through a FOI request.
 * [Violated: Exposing Rape at Baylor University amid College Football's Sexual Assault Crisis](https://violatedbook.com/) - Paula Lavigne and Mark Schlabach, June 2017. Overview used extensively for document review.
 * [Hawkins responds to recall criticism](http://www.dentonrc.com/local-news/local-news-headlines/20160419-hawkins-responds-to-recall-criticism.ece) - Peggy Heinkel-Wolfe, Denton Record-Chronicle, 19 April 2016. How she [analyzed email in Overview](http://newsgatheringblog.dentonrc.com/2016/04/analysis-of-email.html/).
 * [St. Lukes documents series](http://www.idahostatesman.com/news/business/health-care/article42048915.html) - Audrey Dutton, Idaho Statesman, May-October 2015. How she [reviewed 8,000 once-secret documents](http://healthjournalism.org/resources-articles-details.php?id=358#.Vx5_xqMrK_B).
