@@ -22,6 +22,7 @@ Variable | Default | Meaning
 `OV_ADMIN_ONLY_EXPORT` | `false` | Allow only admin users to export and share document sets
 `OV_N_DOCUMENT_IDENTIFIERS` | `4` | Maximum number of content-type detections to perform at once. These are usually cheap, but sometimes they involve networking. (worker only)
 `OV_MAX_DOCUMENTS` | `2000000` | Maximum number of documents per document set
+`OV_MAX_CHARS_PER_DOCUMENT` | `655360` | Maximum number of characters to ingest in a document. Subsequent characters will be ignored. To estimate RAM cost, multiply this number by 1,000.
 `OV_CLUSTERING_MEMORY` | `2500m` | Maximum amount of memory to use when building a `Tree`
 `OV_MAX_MB_PER_SORT` | `200` | Maximum amount of memory to use when the user sorts a document set by a metadata field (in MB). Overview will use temporary files when you surpass this; they're a bit slower.
 `OV_N_CONCURRENT_SORTS` | `2` | Maximum number of document sets to sort simultaneously (for multi-user installations). (Maximum system-wide sort memory will be this times `OV_MAX_MB_PER_SORT`.)
