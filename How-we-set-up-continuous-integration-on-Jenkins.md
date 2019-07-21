@@ -12,7 +12,7 @@
         wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
         sudo apt-add-repository 'deb https://pkg.jenkins.io/debian-stable binary/'
         sudo apt-get update
-        sudo apt-get install jenkins 
+        sudo apt-get install openjdk-11-jre-headless jenkins 
         ```
 1. Set up GitHub for authentication: at https://jenkins-ci.overviewdocs.com/securityRealm/finishLogin set up `overview-jenkins-ci` with a URL of `https://jenkins-ci.overviewdocs.com`.
 1. Setup Jenkins:
