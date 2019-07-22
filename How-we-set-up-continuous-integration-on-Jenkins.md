@@ -140,9 +140,7 @@
         ```bash
         #!/bin/bash
 
-        set -x
-
-        resize2fs /dev/xvda1 # expand to the size we set in block-device-mapping
+        set -ex
 
         # https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
