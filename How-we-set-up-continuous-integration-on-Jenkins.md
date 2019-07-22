@@ -121,7 +121,7 @@
     1. Enter a private key (I forget how I generated this....)
     1. Advanced -> "Add" an AMI....
     1. `Description`: `Jenkins-CI`
-    1. `AMI ID`: `ami-7ad76705` (from https://cloud-images.ubuntu.com/locator/ec2/ amd64 ebs-ssd us-east-1 bionic)
+    1. `AMI ID`: `ami-026c8acd92718196b` (from https://cloud-images.ubuntu.com/locator/ec2/ amd64 ebs-ssd us-east-1 bionic)
     1. `Instance Type`: something big, `Availability Zone`: whatever's best. At time of writing, `C48xlarge` and `us-east-1d` have a good price. (Use the AWS console to find a combination that seems reliable.)
     1. `Spot Max Bid Price`: whatever -- `0.5` means 50 cents per hour. (Expect 3 builds per hour. Jenkins won't build every commit, if you commit lots of commits at the same time.)
     1. `Choose Bid Type`: `persistent`
@@ -148,8 +148,8 @@
         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
         add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
 
-        curl -L https://github.com/kubernetes/kops/releases/download/1.7.0/kops-linux-amd64 > /usr/local/bin/kops
-        curl -L https://storage.googleapis.com/kubernetes-release/release/v1.8.0/bin/linux/amd64/kubectl > /usr/local/bin/kubectl
+        curl -L https://github.com/kubernetes/kops/releases/download/1.12.2/kops-linux-amd64 > /usr/local/bin/kops
+        curl -L https://storage.googleapis.com/kubernetes-release/release/v1.15.1/bin/linux/amd64/kubectl > /usr/local/bin/kubectl
         chmod +x /usr/local/bin/{kops,kubectl}
 
         apt-get -y -qq update
