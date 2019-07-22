@@ -142,7 +142,7 @@
 
         set -x
 
-        resize2fs /dev/sda1 # expand to the size we set in block-device-mapping
+        resize2fs /dev/xvda1 # expand to the size we set in block-device-mapping
 
         # https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
