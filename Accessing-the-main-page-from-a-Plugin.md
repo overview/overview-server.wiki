@@ -32,7 +32,7 @@ const message = {
   call: 'refineDocumentListParams', // call
   args: [ { q: 'search' } ],        // arguments
 }
-window.postMessage(message, '*')    // postMessage() with message and origin
+window.parent.postMessage(message, '*')    // postMessage() with message and origin
 ```
 
 * The **call** is one of the messages documented below.
