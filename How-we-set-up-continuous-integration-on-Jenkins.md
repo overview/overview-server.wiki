@@ -118,7 +118,8 @@
     1. "Add New Cloud" => "Amazon EC2"
     1. Check `Use EC2 instance profile to obtain credentials`
     1. Choose region `us-east-1`
-    1. Enter a private key (I forget how I generated this....)
+    1. Create a private key `jenkins-ci` in AWS (EC2 => Key Pairs => Create key pair called `jenkins-ci`. This will download a `jenkins-ci.pem` in your browser)
+    1. Enter the private key in Jenkins by copy/pasting from `jenkins-ci.pem`.
     1. Advanced -> "Add" an AMI....
     1. `Description`: `Jenkins-CI`
     1. `AMI ID`: `ami-026c8acd92718196b` (from https://cloud-images.ubuntu.com/locator/ec2/ amd64 ebs-ssd us-east-1 bionic)
