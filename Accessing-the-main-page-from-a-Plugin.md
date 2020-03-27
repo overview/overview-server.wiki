@@ -4,7 +4,7 @@ Sometimes, a plugin will want to reach outside of its iframe. It will want to:
 * set state
 * listen for state changes
 
-To do this, use [window.postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage).
+To do this, use [window.parent.postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage).
 
 # Example Code
 
@@ -12,7 +12,7 @@ Here's a plugin that documents how to set Overview's selection from within a plu
 
 https://github.com/overview/overview-apps/blob/master/document-list-params/show.html
 
-# Overview's window.postMessage() Interface
+# Overview's postMessage() Interface
 
 ## Message-sending Concepts
 
@@ -37,7 +37,7 @@ window.parent.postMessage(message, '*')    // postMessage() with message and ori
 
 * The **call** is one of the messages documented below.
 * The **args** is an Array of arguments. Most calls accept one argument, so use a single-element Array.
-* `window.postMessage()` requires an "origin" argument, and we passed `'*'` here. That's a red flag, so let's go into detail. The _origin_ security layer lets your plugin prevent itself from sending a message to a server you don't expect. That keeps your plugin's _data_ away from an evil Overview lookalike. If your plugin derives its data from a valid `apiKey` (which an evil Overview lookalike can't guess), and if your plugin is accessible from multiple Overview instances (such as a development instance, a staging instance and a production instance), then it makes sense to pass `'*'` as the origin. Many plugins don't store any data _at all_: for them, an origin of `'*'` is fine.
+* `window.parent.postMessage()` requires an "origin" argument, and we passed `'*'` here. That's a red flag, so let's go into detail. The _origin_ security layer lets your plugin prevent itself from sending a message to a server you don't expect. That keeps your plugin's _data_ away from an evil Overview lookalike. If your plugin derives its data from a valid `apiKey` (which an evil Overview lookalike can't guess), and if your plugin is accessible from multiple Overview instances (such as a development instance, a staging instance and a production instance), then it makes sense to pass `'*'` as the origin. Many plugins don't store any data _at all_: for them, an origin of `'*'` is fine.
 
 ## Automatic "notify:" Messages from Overview
 
@@ -59,7 +59,7 @@ Overview will post these messages to the plugin iframe, each containing `event` 
 
 ### Calls that "return" values
 
-As mentioned above, there is no return value from `window.postMessage()`. But you _can_ request that Overview send a `notify:` message. This is useful when your plugin wants to access information during page load: first your plugin needs to start listening for messages, and _then_ it can request that Overview notify it of what it cares about.
+As mentioned above, there is no return value from `window.parent.postMessage()`. But you _can_ request that Overview send a `notify:` message. This is useful when your plugin wants to access information during page load: first your plugin needs to start listening for messages, and _then_ it can request that Overview notify it of what it cares about.
 
 For instance:
 
@@ -70,7 +70,7 @@ window.addEventListener('message', function(ev) {
   }
 })
 
-window.postMessage({ call: 'notifyDocumentListParams' }, '*')
+window.parent.postMessage({ call: 'notifyDocumentListParams' }, '*')
 // Very soon, Overview will send a 'notify:documentListParams' message.
 ```
 
