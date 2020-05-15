@@ -20,6 +20,7 @@ Variable | Default | Meaning
 `OV_BRAND_LOGO_H40PX_URL` | (internal) | URL for the logo displayed in the navbar. The logo height must be 40px, and it should include the brand name.
 `OV_BRAND_LOGO_H40PX_2X_URL` | (internal) | URL for a "2x" (Retina) logo displayed in the navbar.
 `OV_BRAND_LOGO_H40PX_WIDTH_PX` | (internal) | Width of `OV_BRAND_LOGO_H40PX_URL`. If you set `OV_BRAND_LOGO_H40PX_URL` and do not set `OV_BRAND_LOGO_H40PX_WIDTH_PX`, your logo will appear distorted.
+`OV_BRAND_CONTACT_URL` | [default](https://blog.overviewdocs.com/contact/) | "Contact" link displayed in the navbar and in emailed notifications. 
 `OV_URL` | (unset) | If set, redirect users to this URL if they reached Overview via another URL
 `OV_DOMAIN_NAME` | (unset) | See [overview-local docs](https://github.com/overview/overview-local#free-and-easy-ssl). We encourage you to set `OV_URL` and `OV_MULTI_USER` if you set this, so errors in your configuration won't make all your documents public.
 `OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
