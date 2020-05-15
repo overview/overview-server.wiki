@@ -15,7 +15,11 @@ Variable | Default | Meaning
 -------- | ------- | -------
 `OV_APPLICATION_SECRET` | (a long string) | Set this to a 100-char random string, or a hacker could fake cookies and log in
 `OV_MULTI_USER` | `false` | If `false`, there is only one user, `admin@overviewdocs.com`, who is always logged in
-`OV_WELCOME_BANNER` | (unset) | Message to display on welcome screen (if multi-user). Show a logo if not set.
+`OV_WELCOME_BANNER` | (empty) | Message to display on welcome screen (if multi-user). Show a logo if not set.
+`OV_BRAND_FAVICON_ICO_URL` | (internal) | URL for a `<link rel="shortcut icon" href="..." />`
+`OV_BRAND_LOGO_H40PX_URL` | (internal) | URL for the logo displayed in the navbar. The logo height must be 40px, and it should include the brand name.
+`OV_BRAND_LOGO_H40PX_2X_URL` | (internal) | URL for a "2x" (Retina) logo displayed in the navbar.
+`OV_BRAND_LOGO_H40PX_WIDTH_PX` | (internal) | Width of `OV_BRAND_LOGO_H40PX_URL`. If you set `OV_BRAND_LOGO_H40PX_URL` and do not set `OV_BRAND_LOGO_H40PX_WIDTH_PX`, your logo will appear distorted.
 `OV_URL` | (unset) | If set, redirect users to this URL if they reached Overview via another URL
 `OV_DOMAIN_NAME` | (unset) | See [overview-local docs](https://github.com/overview/overview-local#free-and-easy-ssl). We encourage you to set `OV_URL` and `OV_MULTI_USER` if you set this, so errors in your configuration won't make all your documents public.
 `OV_ALLOW_REGISTRATION` | `true` | Allow anyone to register a new account
