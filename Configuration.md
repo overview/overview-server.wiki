@@ -71,7 +71,7 @@ Variable | Default | Meaning
 -------- | ------- | -------
 `OV_WELCOME_BANNER` | (empty) | Message to display on welcome screen (if multi-user). Must be valid HTML. Show a logo if not set.
 `OV_BRAND_FAVICON_ICO_URL` | (internal) | URL for a `<link rel="shortcut icon" href="..." />`
-`OV_BRAND_LOGO_H40PX_URL` | (internal) | URL for the logo displayed in the navbar. The logo height must be 40px, and it should include the brand name. If you set this, set all three: `OV_BRAND_LOGO_H40PX_URL`, `OV_BRAND_LOGO_H40PX_2X_URL` and `OV_BRAND_LOGO_H40PX_WIDTH_PX`.
+`OV_BRAND_LOGO_H40PX_URL` | (internal) | URL for the logo displayed in the navbar. The logo height must be 40px, and it should show the brand name. If you set this, set all three: `OV_BRAND_LOGO_H40PX_URL`, `OV_BRAND_LOGO_H40PX_2X_URL` and `OV_BRAND_LOGO_H40PX_WIDTH_PX`.
 `OV_BRAND_LOGO_H40PX_2X_URL` | (internal) | URL for a "2x" (Retina) logo displayed in the navbar.
 `OV_BRAND_LOGO_H40PX_WIDTH_PX` | (internal) | Width of `OV_BRAND_LOGO_H40PX_URL`. If you set `OV_BRAND_LOGO_H40PX_URL` and do not set `OV_BRAND_LOGO_H40PX_WIDTH_PX`, your logo will appear distorted.
 `OV_BRAND_CONTACT_URL` | [default](https://blog.overviewdocs.com/contact/) | "Contact" link displayed in the navbar and in emailed notifications.
