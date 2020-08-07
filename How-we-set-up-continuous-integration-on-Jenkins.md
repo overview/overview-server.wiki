@@ -174,7 +174,7 @@
     1. Make `*/master` and `*/feature-*` are the branch specifiers
 1. Add Kubernetes credentials
     1. Browse to Jenkins and click `Credentials` (left sidebar), `(global)`, and then `Add Credentials` (left sidebar)
-    1. Add a `Secret text` with Scope `System`, ID and Description both `overview-production-kubernetes`, and the secret text you get following the instructions in `overview-server/kubernetes/README.md`
+    1. Add a `Secret text` with Scope `Global`, ID and Description both `overview-production-kubernetes`, and the secret text you get following the instructions in `overview-server/kubernetes/README.md`
 
 1. Hook up to GitHub
     1. Add `[![Build Status](http://jenkins-ci.overviewdocs.com/job/overview-server/badge/icon)](http://jenkins-ci.overviewdocs.com/job/overview-server/)` to `README.md`
